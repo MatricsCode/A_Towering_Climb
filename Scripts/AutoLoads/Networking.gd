@@ -11,6 +11,8 @@ var host := false
 
 var ready_players : Dictionary[Player, bool]
 
+var local_spawned_players := []
+
 func _ready():
 	Signals.request_lobby_list.connect(_request_lobby_list)
 	Signals.lobby_start_game.connect(func(): 
@@ -49,6 +51,7 @@ func _ready():
 
 func _physics_process(_delta):
 	Steam.run_callbacks()
+	_player_inputs()
 
 func _host_lobby():
 	host = true
@@ -86,14 +89,15 @@ func _on_lobby_joined(lobby_id : int, _permissions : int, _locked : bool, respon
 		
 		Signals.lobby_joined.emit(lobby_id)
 		
+		_spawn_player.rpc(1, Steam.getSteamID())
+		local_spawned_players.append(1)
+		
 		if Steam.getLobbyOwner(lobby_id) != Steam.getSteamID():
 			peer = SteamMultiplayerPeer.new()
 			peer.server_relay = true
 			peer.create_client(Steam.getLobbyOwner(lobby_id))
 			multiplayer.multiplayer_peer = peer
 			current_lobby = lobby_id
-			
-			Signals.lobby_joined.emit(lobby_id)
 func _on_join_request(lobby_id : int, _steam_id : int) -> void:
 	Steam.joinLobby(lobby_id)
 
@@ -119,14 +123,27 @@ func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id:
 	elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
 		_peer_left.rpc(changed_id)
 
-@rpc("authority", "call_local", "reliable")
-func _start_game():
+func _player_inputs():
+	if Input.is_action_just_pressed("P1_Ability") and !local_spawned_players.has(1):
+		_spawn_player.rpc(1, Steam.getSteamID())
+		local_spawned_players.append(1)
+	elif Input.is_action_just_pressed("P2_Ability") and !local_spawned_players.has(2):
+		_spawn_player.rpc(2, Steam.getSteamID())
+		local_spawned_players.append(2)
+	elif Input.is_action_just_pressed("P3_Ability") and !local_spawned_players.has(3):
+		_spawn_player.rpc(3, Steam.getSteamID())
+		local_spawned_players.append(3)
+	elif Input.is_action_just_pressed("P4_Ability") and !local_spawned_players.has(4):
+		_spawn_player.rpc(4, Steam.getSteamID())
+		local_spawned_players.append(4)
+
+@rpc("authority", "call_local", "reliable")func _spawn_player(input_number, steam_ID):
+	Signals.add_player.emit(input_number, steam_ID)
+@rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()
-@rpc("authority", "call_local", "reliable")
-func _peer_joined(ID : int):
+@rpc("authority", "call_local", "reliable") func _peer_joined(ID : int):
 	Signals.peer_joined.emit(ID)
-@rpc("authority", "call_local", "reliable")
-func _peer_left(ID : int):
+@rpc("authority", "call_local", "reliable") func _peer_left(ID : int):
 	Signals.peer_left.emit(ID)
 
 #@rpc("any_peer", "call_local", "reliable")

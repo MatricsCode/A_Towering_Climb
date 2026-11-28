@@ -24,6 +24,7 @@ extends Node2D
 @warning_ignore("unused_signal") signal peer_joined(ID : int)
 @warning_ignore("unused_signal") signal peer_waiting(ID : int)
 
+@warning_ignore("unused_signal") signal add_player(input_number : int, steam_ID : int)
 @warning_ignore("unused_signal") signal player_created(player : Player)
 @warning_ignore("unused_signal") signal player_deleted(player : Player)
 @warning_ignore("unused_signal") signal player_ready(info : Array)
@@ -40,9 +41,9 @@ extends Node2D
 @warning_ignore("unused_signal") signal camera_zoom(camera : int, zoom_level : float, time : float)
 @warning_ignore("unused_signal") signal text_popup(text : String, text_position : Vector2)
 @warning_ignore("unused_signal") signal respawn_buttons()
+
 ## 0 is button entered, 1 is button exited, 2 is button pressed
 @warning_ignore("unused_signal") signal play_audio(audio : int)
 
 @warning_ignore("unused_signal") signal paused(is_paused : bool)
-
 @warning_ignore("unused_signal") signal debug(is_debug : bool)

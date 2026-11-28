@@ -19,19 +19,12 @@ var lobby : Node2D
 var level : Node2D
 var camera : Node2D
 
-var spawned_players = []
-
 @export var player_placements : Node2D
-
-var is_playing := false
 
 func _ready():
 	lobby = LOBBY.instantiate()
 	add_child(lobby)
 	
-	Signals.lobby_joined.connect(func(_ID): 
-		_spawn_players(1)
-		is_playing = true)
 	Signals.lobby_start_game.connect(_level_select)
 	Signals.lobby_finished_game.connect(func(_winner : Player):
 		await Signals.vignette
@@ -41,16 +34,12 @@ func _ready():
 		add_child(lobby)
 		level.queue_free())
 	
+	Signals.add_player.connect(_spawn_players)
+	
 	#if Networking.peer.get_unique_id() == Steam.getLobbyOwner(Networking.current_lobby):
 	#Signals.lobby_start_game.connect(_spawn_players)
 	await get_tree().create_timer(0.1).timeout
 	move_child(player_placements, get_child_count()-1)
-
-func _physics_process(_delta):
-	if !is_playing:
-		return
-	
-	_spawning_player_inputs()
 
 func _level_select():
 	#for i in GlobalScript.players:
@@ -73,16 +62,7 @@ func _level_select():
 	
 	lobby.queue_free()
 
-func _spawning_player_inputs():
-	if Input.is_action_just_pressed("P1_Ability") and !spawned_players.has(1):
-		_spawn_players(1)
-	elif Input.is_action_just_pressed("P2_Ability") and !spawned_players.has(2):
-		_spawn_players(2)
-	elif Input.is_action_just_pressed("P3_Ability") and !spawned_players.has(3):
-		_spawn_players(3)
-	elif Input.is_action_just_pressed("P4_Ability") and !spawned_players.has(4):
-		_spawn_players(4)
-func _spawn_players(number : int):
+func _spawn_players(number : int, steam_ID):
 	var _owner = Steam.getLobbyOwner(Networking.current_lobby)
 	var _self = Steam.getSteamID()
 	
@@ -105,14 +85,12 @@ func _spawn_players(number : int):
 	
 	player_source.slider_theme = CLIMBER_THEME
 	player_source.sprite_frame = CLIMBER_FRAMES
-	
+	player_source.steam_ID = steam_ID
 	
 	var player = PLAYER.instantiate()
 	player.player_source = player_source
 	
 	player_placements.add_child(player)
-	
-	spawned_players.append(number)
 	
 	player.position.y = -250
 	if !GlobalScript.players.has(Steam.getSteamID()):

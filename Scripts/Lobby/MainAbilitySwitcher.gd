@@ -29,7 +29,8 @@ func _ready():
 		_show_interactables())
 	body_exited.connect(func(body):
 		body.main_vars.other_vars.ability_overide = false
-		local_players_present.erase(body)
+		if body.player_source.steam_ID == Steam.getSteamID():
+			local_players_present.erase(body.player_source.player_number)
 		players.erase(body)
 		_show_interactables())
 	
@@ -79,6 +80,9 @@ func _editing_player(player : Player):
 			var all_sprites = SPRITES.values()
 			var index = all_sprites.find(player.player_source.sprite_frame)
 			player._status_effect_update(false, SPRITES.keys()[index])
+	
+	_show_interactables()
+	_show_inputs()
 func _change_ability(direction : int, player : Player):
 	var counter = func(number : int, size : int):
 		if number + direction > size:
@@ -133,7 +137,8 @@ func _show_normal_text():
 	elif ability == 2: nodes.get("AbilitiesText").text = "[tornado]Outfits"
 func _show_interactables():
 	var inputs : Array[Array] = []
-	for player_inputs in players:
+	
+	for player_inputs in local_players_present.values():
 		if editing_players.find(players) != -1:
 			break
 		
@@ -152,22 +157,63 @@ func _show_interactables():
 		final_text = str(final_text, temp_text, "\n")
 	
 	nodes.get("AbilitiesText").text = final_text
+	
+	if final_text == "":
+		_show_normal_text()
 func _show_inputs():
-	pass
+	var local_editing_players = []
+	var local_players = local_players_present.values()
+	for i in local_players:
+		if editing_players.find(i) != -1:
+			local_editing_players.append(i)
+	
+	var final_left_text = ""
+	var final_right_text = ""
+	
+	for player in local_editing_players:
+		var player_left_input = InputMap.action_get_events(player.inputs.get("Left"))
+		var player_right_input = InputMap.action_get_events(player.inputs.get("Right"))
+		
+		var player_left_array = []
+		var player_right_array = []
+		
+		for i in player_left_input:
+			player_left_array.append(_dissect_input_text(str(i)))
+		for i in player_right_input:
+			player_right_array.append(_dissect_input_text(str(i)))
+		
+		for text in player_left_array:
+			var temp_text = ""
+			temp_text = text if temp_text.is_empthy() else str(temp_text, ", ", text)
+			final_left_text = str(final_left_text, temp_text)
+		for text in player_right_array:
+			var temp_text = ""
+			temp_text = text if temp_text.is_empthy() else str(temp_text, ", ", text)
+			final_right_text = str(final_right_text, temp_text)
+		
+		final_left_text = str(final_left_text, "\n")
+		final_right_text = str(final_right_text, "\n")
+	
+	nodes.get("LeftText").text = final_left_text
+	nodes.get("RightText").text = final_right_text
 
 func _dissect_input_text(input_text : String) -> String:
-	if !input_text.containsn("InputEventJoypad"):
+	if input_text.containsn("InputEventKey"):
 		var temp_array = input_text.split("(")
 		input_text = temp_array.get(1)
 		temp_array = input_text.split(")")
 		input_text = temp_array.get(0)
 		temp_array = input_text.split(",")
 		input_text = temp_array.get(0)
-	else:
+	
+	elif input_text.containsn("InputEventJoypadButton"):
 		var temp_array = input_text.split("=")
 		input_text = temp_array.get(1)
 		temp_array = input_text.split(",")
 		input_text = temp_array.get(0)
 		input_text = str("JoyPad Button : ", input_text)
+	
+	elif input_text.containsn("InputEventJoypadMotion"):
+		input_text = "Help :D"
 	
 	return input_text 
