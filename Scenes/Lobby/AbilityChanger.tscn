@@ -5,9 +5,14 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 
-[node name="StaticBody2D" type="Area2D" unique_id=1142489465]
+[node name="StaticBody2D" type="Area2D" unique_id=1142489465 node_paths=PackedStringArray("nodes")]
 collision_layer = 0
 script = ExtResource("1_p5wee")
+nodes = {
+"AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
+"LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
+"RightText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
+}
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=801540246]
 position = Vector2(0, -82)
@@ -44,6 +49,7 @@ theme_override_font_sizes/bold_italics_font_size = 32
 theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/mono_font_size = 32
 bbcode_enabled = true
+text = "[shake maximum=100]Dave"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

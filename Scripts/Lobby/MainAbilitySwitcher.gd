@@ -1,8 +1,6 @@
 extends Area2D
 
 var players = []
-var player_inputs : Dictionary[Player, String] = {}
-var player_left_right : Dictionary[Player, Array] = {}
 
 const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"), "ClimbersHook" : preload("uid://d1orsl3fcwm7b"),
 	"Punch": preload("uid://dguxchtm12cvo"), "Bean Projectile" : preload("uid://43xq3swqbxdi")}
@@ -15,12 +13,7 @@ const SPRITE_THEME = [preload("uid://d0fl0yg8b5iq2"), preload("uid://c5qlnyqt7ql
 const SECRET_ABILITIES = []
 
 @export_enum("Passive", "Main", "Sprite") var ability : int = 0
-
-@export_group("UI")
-#@export var UI : Control
-#@export var interactables_label : RichTextLabel
-#@export var left_input_text : RichTextLabel
-#@export var right_input_text : RichTextLabel
+@export var nodes : Dictionary[String, Node]
 
 var editing_players = []
 var local_players_present = {}
@@ -30,12 +23,20 @@ func _ready():
 	body_entered.connect(func(body : Player):
 		body.main_vars.other_vars.ability_overide = true
 		body.reset_abilities.emit()
-		local_players_present[body.player_source.player_number] = body)
+		if body.player_source.steam_ID == Steam.getSteamID():
+			local_players_present[body.player_source.player_number] = body
+		players.append(body)
+		_show_interactables())
 	body_exited.connect(func(body):
 		body.main_vars.other_vars.ability_overide = false
-		for i in local_players_present.keys():
-			if local_players_present[i] == body:
-				local_players_present.erase(i))
+		local_players_present.erase(body)
+		players.erase(body)
+		_show_interactables())
+	
+	for i in nodes.values():
+		i.visible = true
+	
+	_show_normal_text()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -56,7 +57,6 @@ func _editing_player(player : Player):
 	if editing_players.has(player):
 		player.current_state = player.States.GROUND
 		editing_players.erase(player)
-		player_left_right.erase(player)
 		
 		player._status_effect_update(false, "")
 	else:
@@ -126,3 +126,48 @@ func _inputs(_event):
 		editing_players.append(local_players.get(3))
 	elif Input.is_action_just_pressed("P4_Ability") and local_players.keys().has(4):
 		editing_players.append(local_players.get(4))
+
+func _show_normal_text():
+	if ability == 0: nodes.get("AbilitiesText").text = "[shake]Passive Abilities"
+	elif ability == 1: nodes.get("AbilitiesText").text = "[wave amp=100.0 intensity=500.0]Main Abilities"
+	elif ability == 2: nodes.get("AbilitiesText").text = "[tornado]Outfits"
+func _show_interactables():
+	var inputs : Array[Array] = []
+	for player_inputs in players:
+		if editing_players.find(players) != -1:
+			break
+		
+		inputs.append([])
+		
+		var interact_text = InputMap.action_get_events(player_inputs.inputs.get("Interact"))
+		for i in interact_text:
+			inputs.get(inputs.size()-1).append(_dissect_input_text(str(i)))
+	
+	var final_text = ""
+	
+	for text in inputs:
+		var temp_text = ""
+		for keys in text:
+			temp_text = str(temp_text, ", ", keys) if temp_text.length() > 0 else keys
+		final_text = str(final_text, temp_text, "\n")
+	
+	nodes.get("AbilitiesText").text = final_text
+func _show_inputs():
+	pass
+
+func _dissect_input_text(input_text : String) -> String:
+	if !input_text.containsn("InputEventJoypad"):
+		var temp_array = input_text.split("(")
+		input_text = temp_array.get(1)
+		temp_array = input_text.split(")")
+		input_text = temp_array.get(0)
+		temp_array = input_text.split(",")
+		input_text = temp_array.get(0)
+	else:
+		var temp_array = input_text.split("=")
+		input_text = temp_array.get(1)
+		temp_array = input_text.split(",")
+		input_text = temp_array.get(0)
+		input_text = str("JoyPad Button : ", input_text)
+	
+	return input_text 

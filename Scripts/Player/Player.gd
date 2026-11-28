@@ -17,7 +17,6 @@ signal reset_abilities()
 @export var steam_name : Label
 @export var status_image : TextureRect
 @export var secondary_text : RichTextLabel
-
 @export_group("States")
 @export var ground : Node
 @export var air : Node
