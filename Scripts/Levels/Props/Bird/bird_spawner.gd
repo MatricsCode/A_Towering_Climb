@@ -3,13 +3,24 @@ extends MultiplayerSpawner
 @export var spawn_positions : Array[SegmentShape2D]
 
 func _ready():
+	spawn_function = _spawn_birds
+	
 	for line in spawn_positions:
-		pass
+		var min_pos = line.a
+		var max_pos = line.b
+		
+		
+		
+		var random_bird_count = (max_pos.x - min_pos.x) / 100
+		random_bird_count = clamp(random_bird_count, 2, 25)
+		
+		random_bird_count += randi_range(-10,  10)
+		
+		
 
 
-
-
-
+func _spawn_birds(data):
+	pass
 
 
 

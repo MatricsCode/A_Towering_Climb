@@ -14,6 +14,9 @@ var appearance = {"color" = "",}
 
 var hop_tweener : Tween
 
+@export var minimum_horizontal : float
+@export var maximum_horizontal : float
+
 func _ready():
 	#region This spawns and sets up all of the required nodes 
 	# This spawns + sets up the sprite with the correct speed and spriteframes
@@ -157,12 +160,14 @@ func _hop_measure(starting_position : float):
 	nodes.get("ray_cast").position.x = starting_position * hopping_vars.get("direction")
 	
 	var new_position = Vector2.ZERO
-	while new_position == Vector2.ZERO:
-		await get_tree().create_timer(0.1).timeout
-		if nodes.get("ray_cast").is_colliding():
-			new_position = nodes.get("ray_cast").get_collision_point()
-		else:
-			nodes.get("ray_cast").position.x -= hopping_vars.get("direction")
+	if starting_position < maximum_horizontal && new_position > minimum_horizontal:
+		new_position = Vector2(starting_position, position.y)
+	else:
+		starting_position = clamp(starting_position, minimum_horizontal, maximum_horizontal)
+	
+	if position.x == maximum_horizontal or position.x == minimum_horizontal:
+		starting_position += randf_range(100, 200) * hopping_vars.get("direction") * -1
+	
 	
 	new_position.y -= 40
 	

@@ -19,7 +19,6 @@ const SECRET_ABILITIES = []
 @export_group("UI")
 @export var UI : Control
 @export var interactables_label : RichTextLabel
-@export var ability_label : Label
 @export var left_input_text : RichTextLabel
 @export var right_input_text : RichTextLabel
 
@@ -183,10 +182,9 @@ func _update_text():
 		for i in player_inputs.values():
 			string = str(string, ", ", i) if string.length() > 0 else i
 		
-		
 		interactables_label.text = str("[wave amp=100]Press : ", string)
 	else:
-		interactables_label.text = ""
+		_match_text()
 	
 	if player_left_right.size() > 0:
 		var array = []
