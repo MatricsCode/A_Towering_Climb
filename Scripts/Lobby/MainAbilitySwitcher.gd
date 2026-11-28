@@ -17,35 +17,25 @@ const SECRET_ABILITIES = []
 @export_enum("Passive", "Main", "Sprite") var ability : int = 0
 
 @export_group("UI")
-@export var UI : Control
-@export var interactables_label : RichTextLabel
-@export var left_input_text : RichTextLabel
-@export var right_input_text : RichTextLabel
+#@export var UI : Control
+#@export var interactables_label : RichTextLabel
+#@export var left_input_text : RichTextLabel
+#@export var right_input_text : RichTextLabel
 
 var editing_players = []
 var local_players_present = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	_match_text()
-	
 	body_entered.connect(func(body : Player):
 		body.main_vars.other_vars.ability_overide = true
 		body.reset_abilities.emit()
-		local_players_present[body.player_source.player_number] = body
-		_show_interact_input(body))
+		local_players_present[body.player_source.player_number] = body)
 	body_exited.connect(func(body):
 		body.main_vars.other_vars.ability_overide = false
 		for i in local_players_present.keys():
 			if local_players_present[i] == body:
-				local_players_present.erase(i)
-				
-		
-		_update_text())
-	
-	interactables_label.visible = true
-	left_input_text.visible = true
-	right_input_text.visible = true
+				local_players_present.erase(i))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -67,10 +57,6 @@ func _editing_player(player : Player):
 		player.current_state = player.States.GROUND
 		editing_players.erase(player)
 		player_left_right.erase(player)
-		_update_text()
-		
-		if editing_players.is_empty():
-			_match_text()
 		
 		player._status_effect_update(false, "")
 	else:
@@ -78,8 +64,6 @@ func _editing_player(player : Player):
 		editing_players.append(player)
 		player._status_effect_update(true, null)
 		Networking._send_data(player, false)
-		
-		_show_switching_input(player)
 		
 		## These lines search for the correct ability/sprite name in and show it on
 		## The players secondary text field
@@ -128,39 +112,6 @@ func _change_ability(direction : int, player : Player):
 	
 	player.update_source.emit()
 
-func _show_interact_input(body : Player):
-	var action = body.inputs.Interact
-	var current_input_event = InputMap.action_get_events(action)
-	var input = str(current_input_event).split("(")[1]
-	input = input.split(")")[0]
-	
-	player_inputs[body] = input
-	
-	_update_text()
-func _show_switching_input(body : Player):
-	var left_action = body.inputs.Left
-	var right_action = body.inputs.Right
-	
-	var left_input = str(InputMap.action_get_events(left_action))
-	var right_input = str(InputMap.action_get_events(right_action))
-	
-	left_input = left_input.split("(")[1]
-	right_input = right_input.split("(")[1]
-	
-	left_input = left_input.split(")")[0]
-	right_input = right_input.split(")")[0]
-	
-	
-	player_inputs.erase(body)
-	player_left_right[body] = [left_input, right_input]
-	
-	_update_text()
-	#var action = body.inputs.Interact
-	#var current_input_events = InputMap.action_get_events(action)
-	#var input = str(current_input_event).split("(")[1]
-	#input = input.split(")")[0]
-	#
-	#interactables_label.text = str("[wave]Press : ", input)
 func _inputs(_event):
 	var local_players = {}
 	for i in players:
@@ -175,40 +126,3 @@ func _inputs(_event):
 		editing_players.append(local_players.get(3))
 	elif Input.is_action_just_pressed("P4_Ability") and local_players.keys().has(4):
 		editing_players.append(local_players.get(4))
-
-func _update_text():
-	if player_inputs.size() > 0:
-		var string := ""
-		for i in player_inputs.values():
-			string = str(string, ", ", i) if string.length() > 0 else i
-		
-		interactables_label.text = str("[wave amp=100]Press : ", string)
-	else:
-		_match_text()
-	
-	if player_left_right.size() > 0:
-		var array = []
-		for i in player_left_right.values():
-			array.append(i)
-		
-		
-		
-		
-		var left_string : String = ""
-		var right_string : String = ""
-		
-		for i in array:
-			left_string = (str(left_string, "\n", i[0]) if left_string.length() > 0 
-				else str("[wave amp=100]", i[0]))
-			right_string = (str(right_string, "\n", i[1]) if right_string.length() > 0 
-				else str("[wave amp=100]",i[1]))
-		left_input_text.text = left_string
-		right_input_text.text = right_string
-	else:
-		left_input_text.text = ""
-		right_input_text.text = ""
-
-func _match_text():
-	if ability == 1: interactables_label.text = "[wave amp=200]Main Abilities:"
-	elif ability == 0: interactables_label.text = "[wave amp=50]Passive Abilities:"
-	else: interactables_label.text = "[tornado]Character:"
