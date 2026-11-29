@@ -29,7 +29,7 @@ func _stick_player(player : Player):
 	
 	player.position.y = interactable.position.y
 	
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.02).timeout
 	if interactable.players.find(player) != -1:
 		stop_vars.call()
 func _unstick_player(player : Player):

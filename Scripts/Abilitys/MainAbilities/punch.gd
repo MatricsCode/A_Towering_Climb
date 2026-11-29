@@ -21,6 +21,7 @@ var reset = false
 var tween : Tween
 
 func _ability_ready():
+	tween = get_tree().create_tween()
 	punch_timer = Timer.new()
 	add_child(punch_timer)
 	punch_timer.wait_time = windup_time

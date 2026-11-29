@@ -41,6 +41,8 @@ func _start():
 func _finish(_body):
 	visible = false
 	
+	has_started = false
+	
 	for i in players.get_children():
 		i.queue_free()
 	for i in objects.get_children():

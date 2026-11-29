@@ -9,18 +9,33 @@ func _ready():
 		var min_pos = line.a
 		var max_pos = line.b
 		
-		
-		
-		var random_bird_count = (max_pos.x - min_pos.x) / 100
-		random_bird_count = clamp(random_bird_count, 2, 25)
+		var random_bird_count = int((max_pos.x - min_pos.x) / 100)
 		
 		random_bird_count += randi_range(-10,  10)
 		
+		random_bird_count = random_bird_count if random_bird_count > 1 && random_bird_count < 50 else 10 
 		
+		print(random_bird_count)
+		
+		while random_bird_count > 0:
+			random_bird_count -= 1
+			spawn([min_pos, max_pos])
 
 
 func _spawn_birds(data):
-	pass
+	var bird = Bird.new()
+	var min_pos = data[0]
+	var max_pos = data[1]
+	
+	bird.position.y = min_pos.y
+	bird.position.x = randf_range(min_pos.x, max_pos.x)
+	
+	bird.minimum_horizontal = min_pos.x
+	bird.maximum_horizontal = max_pos.x
+	
+	print("Spawn bird")
+	
+	return bird
 
 
 

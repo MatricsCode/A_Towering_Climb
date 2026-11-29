@@ -12,6 +12,8 @@ var hopping_vars = {"direction" = 0, "end_point" = Vector2.ZERO, "is_hopping" = 
 	"curve_peak" = Vector2.ZERO, "difference" = 0.0, "hop_time" = 0.5, "minTime" = 1.0, "maxTime" = 10.0}
 var appearance = {"color" = "",}
 
+var is_active := false
+
 var hop_tweener : Tween
 
 @export var minimum_horizontal : float
@@ -87,19 +89,20 @@ func _ready():
 	# Here it sets up it's appearance
 	appearance["color"] = COLORS[randi_range(0, COLORS.size()-1)]
 	nodes.get("sprite").play(str(appearance["color"], "Idle"))
+	
+	hop_tweener = get_tree().create_tween()
+	is_active = true
 
 func _physics_process(_delta):
-	if flying_vars.get("is_flying"):
+	if flying_vars.get("is_flying") and is_active:
 		nodes.get("sprite").play(str(appearance.get("color"), "Fly"))
 		_flying()
-	elif hopping_vars.get("is_hopping"):
+	elif hopping_vars.get("is_hopping") and is_active:
 		nodes.get("sprite").play(str(appearance.get("color"), "Fly"))
-	else:
-		print(str(appearance.get("color"), "Idle"))
+	elif is_active:
 		nodes.get("sprite").play(str(appearance.get("color"), "Idle"))
 
 func _player_entered(body : PhysicsBody2D):
-	print(body.name)
 	_change_direction(flying_vars.get("direction"))
 	if body.position.x < position.x:
 		flying_vars["direction"] = 1
@@ -131,7 +134,7 @@ func _hop_execute():
 	while hopping_vars.get("direction") == 0:
 		hopping_vars.set("direction", randi_range(-1,1))
 	
-	await _hop_measure(randf_range(50.0,300.0))
+	await _hop_measure()
 	
 	hopping_vars.set("is_hopping", true)
 	
@@ -146,38 +149,27 @@ func _hop_execute():
 	hop_tweener.kill()
 	hop_tweener = get_tree().create_tween()
 	if flying_vars.get("is_flying"):
-		
 		return
 	hop_tweener.tween_property(self, "position", hopping_vars.get("end_point"), hopping_vars.get("hop_time"))
 	_setup_node(nodes.get("hop_timer"))
 	
 	await hop_tweener.finished
-	nodes.get("ray_cast").position = Vector2.ZERO
 	await get_tree().create_timer(0.1).timeout
 	hopping_vars.set("is_hopping", false)
-func _hop_measure(starting_position : float):
-	nodes.get("ray_cast").position.y = 0
-	nodes.get("ray_cast").position.x = starting_position * hopping_vars.get("direction")
+func _hop_measure():
+	var jump_position := Vector2(position.x + randf_range(25.0,300.0) * hopping_vars.get("direction"), position.y)
 	
-	var new_position = Vector2.ZERO
-	if starting_position < maximum_horizontal && new_position > minimum_horizontal:
-		new_position = Vector2(starting_position, position.y)
-	else:
-		starting_position = clamp(starting_position, minimum_horizontal, maximum_horizontal)
+	jump_position.x = clamp(jump_position.x, minimum_horizontal, maximum_horizontal)
 	
-	if position.x == maximum_horizontal or position.x == minimum_horizontal:
-		starting_position += randf_range(100, 200) * hopping_vars.get("direction") * -1
+	print(jump_position)
 	
+	hopping_vars.set("end_point", jump_position)
 	
-	new_position.y -= 40
-	
-	hopping_vars.set("end_point", new_position)
-	
-	var difference = (new_position.x - position.x)
+	var difference = (jump_position.x - position.x)
 	var curve_peak := Vector2.ZERO
 	curve_peak.x = position.x + (difference / 2)
 	curve_peak.y = position.y
-	curve_peak.y += difference if difference < 0 else difference * -1
+	curve_peak.y += (difference / 3) if (difference / 3) < 0 else (difference / 3) * -1
 	
 	hopping_vars["curve_peak"] = curve_peak
 	hopping_vars["difference"] = difference

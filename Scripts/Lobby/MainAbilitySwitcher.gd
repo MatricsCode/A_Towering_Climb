@@ -3,9 +3,9 @@ extends Area2D
 var players = []
 
 const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"), "ClimbersHook" : preload("uid://d1orsl3fcwm7b"),
-	"Punch": preload("uid://dguxchtm12cvo"), "Bean Projectile" : preload("uid://43xq3swqbxdi")}
+	"Punch": preload("uid://dguxchtm12cvo")}#, "Bean Projectile" : preload("uid://43xq3swqbxdi")}
 const PASS_ABILITIES = {"Glide" : preload("uid://d0y0w2hbe3jwq"), "DrumKey" : preload("uid://cx4jckeql12mb"), 
-	"Eating Beans" : preload("uid://clix5xqay4du2"), "Spilling Beans" : preload("uid://1pvjkp0rf4rn")}
+	"Eating Beans" : preload("uid://clix5xqay4du2")}#, "Spilling Beans" : preload("uid://1pvjkp0rf4rn")}
 const SPRITES = {"Baker" : preload("uid://bl7fd60qs8x7s"), "Climber" : preload("uid://c2turr7b108g7"), 
 	"Climber 2" : preload("uid://cfoxbudysmmgk")}
 const SPRITE_THEME = [preload("uid://d0fl0yg8b5iq2"), preload("uid://c5qlnyqt7qlc3"), 
@@ -184,11 +184,11 @@ func _show_inputs():
 		
 		for text in player_left_array:
 			var temp_text = ""
-			temp_text = text if temp_text.is_empthy() else str(temp_text, ", ", text)
+			temp_text = text if temp_text.is_empty() else str(temp_text, ", ", text)
 			final_left_text = str(final_left_text, temp_text)
 		for text in player_right_array:
 			var temp_text = ""
-			temp_text = text if temp_text.is_empthy() else str(temp_text, ", ", text)
+			temp_text = text if temp_text.is_empty() else str(temp_text, ", ", text)
 			final_right_text = str(final_right_text, temp_text)
 		
 		final_left_text = str(final_left_text, "\n")

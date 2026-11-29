@@ -205,7 +205,7 @@ detectors = NodePath("../Detectors")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=448814101]
 offset_left = -180.0
-offset_top = -383.0
+offset_top = -409.0
 offset_right = 180.0
 offset_bottom = -186.0
 

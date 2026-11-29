@@ -66,7 +66,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3yqq0"]
-size = Vector2(250.423, 40)
+size = Vector2(274.7362, 40)
 
 [node name="Liquid Drum" type="Node2D" unique_id=160526860 node_paths=PackedStringArray("effects", "area", "sprite")]
 scale = Vector2(1.0046, 0.996686)
@@ -87,7 +87,7 @@ scale = Vector2(1, 1.0000001)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=242577447]
 position = Vector2(0, -20.000004)
-scale = Vector2(1, 1.0000002)
+scale = Vector2(1, 1.0000005)
 shape = SubResource("RectangleShape2D_3yqq0")
 
 [node name="SpillEffect" type="Node" parent="." unique_id=923365891 node_paths=PackedStringArray("interactable", "nodes")]
