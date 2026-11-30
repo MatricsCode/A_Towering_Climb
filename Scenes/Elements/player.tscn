@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ck5jp4kr670ps" path="res://Scripts/Player/Player.gd" id="1_nn08x"]
 [ext_resource type="Script" uid="uid://cfhqtcjpmpt2f" path="res://Scripts/Player/StateMachine/Ground.gd" id="2_bhhdu"]
+[ext_resource type="Texture2D" uid="uid://dnkw8e5bhrkib" path="res://Art/Markers/Drum.png" id="2_er752"]
 [ext_resource type="Script" uid="uid://b0cyxdudk1n30" path="res://Scripts/Player/StateMachine/Air.gd" id="3_megsn"]
 [ext_resource type="Script" uid="uid://cpewpue8xd833" path="res://Scripts/Player/StateMachine/Climb.gd" id="4_yoq75"]
 [ext_resource type="Script" uid="uid://qbo6p8gv1xdl" path="res://Scripts/Player/StateMachine/Pause.gd" id="5_ksbbd"]
@@ -10,6 +11,24 @@
 [ext_resource type="Script" uid="uid://uiuqna3h4o6m" path="res://Scripts/Player/StateMachine/Debug.gd" id="7_bu0hs"]
 [ext_resource type="SpriteFrames" uid="uid://c2turr7b108g7" path="res://Components/SpriteFrames/Players/Climber1.tres" id="7_f1ek2"]
 [ext_resource type="Script" uid="uid://5ld7a65652d1" path="res://Scripts/Player/Detectors.gd" id="8_tx1dd"]
+
+[sub_resource type="Curve" id="Curve_kyi1y"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.39814818, -24), -933.1194, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fqgfk"]
+curve = SubResource("Curve_kyi1y")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqh25"]
+particle_flag_disable_z = true
+direction = Vector3(-100, 0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 11.5999975
+linear_accel_max = 30.389997
+linear_accel_curve = SubResource("CurveTexture_fqgfk")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(80, 160)
@@ -28,7 +47,7 @@ properties/3/path = NodePath("Sprite:flip_h")
 properties/3/spawn = true
 properties/3/replication_mode = 1
 
-[node name="Player" type="CharacterBody2D" unique_id=399334221 node_paths=PackedStringArray("sprite", "detectors", "animations", "steam_name", "status_image", "secondary_text", "ground", "air", "climb", "pause") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=399334221 node_paths=PackedStringArray("sprite", "detectors", "animations", "sound_effects", "steam_name", "status_image", "secondary_text", "ground", "air", "climb", "pause") groups=["Player"]]
 process_mode = 3
 z_index = 3
 collision_layer = 21
@@ -37,6 +56,7 @@ script = ExtResource("1_nn08x")
 sprite = NodePath("Sprite")
 detectors = NodePath("Detectors")
 animations = NodePath("Animations")
+sound_effects = NodePath("SFX")
 steam_name = NodePath("HBoxContainer/HBoxContainer/SteamName")
 status_image = NodePath("HBoxContainer/HBoxContainer/TextureRect")
 secondary_text = NodePath("HBoxContainer/SecondaryText")
@@ -44,6 +64,11 @@ ground = NodePath("States/Ground")
 air = NodePath("States/Air")
 climb = NodePath("States/Climb")
 pause = NodePath("States/Pause")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=527827237]
+emitting = false
+texture = ExtResource("2_er752")
+process_material = SubResource("ParticleProcessMaterial_hqh25")
 
 [node name="States" type="Node" parent="." unique_id=542146053]
 
@@ -134,11 +159,13 @@ collision_mask = 2
 position = Vector2(-39, 0)
 target_position = Vector2(0, 10)
 collision_mask = 2
+hit_from_inside = true
 
 [node name="GroundDetector2" type="RayCast2D" parent="Detectors/FloorDetectors" unique_id=577187749]
 position = Vector2(39, 0)
 target_position = Vector2(0, 10)
 collision_mask = 2
+hit_from_inside = true
 
 [node name="WallDetectors" type="Node2D" parent="Detectors" unique_id=44892161]
 position = Vector2(0, -71)
@@ -176,13 +203,9 @@ player = NodePath("..")
 sprite = NodePath("../Sprite")
 detectors = NodePath("../Detectors")
 
-[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1387906588]
-volume_db = 5.0
-bus = &"Player"
-
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=448814101]
 offset_left = -180.0
-offset_top = -383.0
+offset_top = -409.0
 offset_right = 180.0
 offset_bottom = -186.0
 
@@ -223,3 +246,5 @@ size_flags_vertical = 4
 stretch_mode = 2
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2129214025]
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=62276811]

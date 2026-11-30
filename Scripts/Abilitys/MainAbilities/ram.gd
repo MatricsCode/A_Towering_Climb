@@ -9,7 +9,7 @@ var fall_speed := 25.0
 var fall_gravity := 10.0
 var fall_increase := 25.0
 
-func _ready():
+func _ability_ready():
 	activation_state = player.States.GROUND
 	
 	detectors.on_ground.connect(func(is_true : bool):
@@ -36,6 +36,7 @@ func _physics_process(_delta):
 	if (player.current_state != activation_state and player.current_state != player.States.ABILITY 
 		or player.main_vars.other_vars.ability_overide):
 		current_state = false
+		_reset_vars()
 		return
 	elif player.current_state == activation_state or player.current_state == player.States.ABILITY:
 		current_state = true
@@ -63,112 +64,6 @@ func _ram():
 	player.velocity.x = ram_speed * player._get_sprite_rotation()
 	
 	sprite.play("ram")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#var flying = false
-#var current_speed = 0
-#
-#var gravity = 100
-#var timer = 0
-#
-#var position = Vector2.ZERO
-#
-#func _physics_process(_delta):
-	#if Input.is_action_pressed("Ability") and player.current_state == activation_state and player.is_on_floor():
-		#player.set_collision_mask_value(3, false)
-		#flying = false
-		#
-		#player.velocity.x += 100 * player._get_sprite_rotation()
-		#current_speed = player.velocity.x
-		#
-		##if player.velocity.x * direction < 0:
-			##player.velocity.x *= direction
-		#$"../../Sprite".play("ram")
-		#
-		#overide()
-	#
-	#if Input.is_action_pressed("Ability") and in_action and !flying:
-		#var range
-		#
-		#range = player.position.x - position.x
-		#
-		#if range < 10 and range > -10 and player.velocity.x == 0:
-			#flying = true
-			#
-			#player.position.y += -50
-			#player.position.x += -70 * player._get_sprite_rotation()
-			#
-			#player.velocity.y = -2 * current_speed * player._get_sprite_rotation()
-			#player.velocity.x = 1.5 * current_speed
-			#
-			#clamp(player.velocity.y, -10000, 100000)
-			#clamp(player.velocity.x, -10000, 100000)
-			#
-			#if player._get_sprite_rotation() == -1:
-				#player.sprite.flip_h = false
-			#else:
-				#player.sprite.flip_h = true
-		#
-		#var direction = player._get_sprite_rotation()
-		#current_speed = lerp(current_speed, 1500.0 * float(direction), 0.02)
-		#player.velocity.x = current_speed
-		#
-		#position = player.position
-	#
-	#if not Input.is_action_pressed("Ability") and in_action and !flying:
-		#reset()
-		#timer = 0
-		#player.velocity.x = 0
-		#player.set_collision_mask_value(3, true)
-	#
-	#elif not player.is_on_floor() and in_action and !flying:
-		#reset()
-		#timer = 0
-		#player.set_collision_mask_value(3, true)
-	#
-	#if flying:
-		#fly()
-		#timer += 0.1
-		#if player.velocity.x != -1.5 * current_speed:
-			#player.velocity.x = -1.5 * current_speed
-#
-#func fly():
-	#if player.velocity.y < player.MAX_GRAVITY: # Checks and adjusts the current gravity
-			#player.velocity.y += gravity
-			#gravity += 10
-	#
-	#if player.velocity.y > -500 and player.velocity.y < 0:
-			#player.velocity.y = 100 
-	#
-	#if player.velocity.x != -1.5 * current_speed:
-		#player.velocity.x = -1.5 * current_speed
-	#
-	#if player.is_on_floor() and timer > 1:
-		#gravity = 100
-		#timer = 0
-		#flying = false
-		#current_speed = player.velocity.x
-	#
-	#position = player.position
 func _fall():
 	sprite.play("fall")
 	
@@ -185,6 +80,9 @@ func _reset_vars():
 	fall_speed = 25.0
 	fall_gravity = 10.0
 	fall_increase = 25.0
-	
-	
-	
+func _reset_ability():
+	if detectors.is_on_ground:
+		player.velocity = Vector2.ZERO
+		_switch_to_state(false, player.States.GROUND, "RamStopped")
+	else:
+		_switch_to_state(false, player.States.AIR, "RamStopped")

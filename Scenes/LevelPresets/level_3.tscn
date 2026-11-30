@@ -3,9 +3,15 @@
 [ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_bov8p"]
 [ext_resource type="PackedScene" uid="uid://cbujddwjermfm" path="res://Scenes/Elements/Props/Goal.tscn" id="2_a0ufr"]
 [ext_resource type="PackedScene" uid="uid://qcca3v04ibwv" path="res://Scenes/Elements/Interactables/LiquidDrum.tscn" id="3_a0ufr"]
+[ext_resource type="PackedScene" uid="uid://b4hy0x2gtnjq6" path="res://Scenes/Elements/Props/Beans.tscn" id="4_xk1gt"]
+[ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="5_0tbu8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_b4cut"]
+a = Vector2(613, -408)
+b = Vector2(1287, -408)
 
 [node name="Level3" type="Node2D" unique_id=1795007488]
 
@@ -16,6 +22,7 @@ tile_set = ExtResource("1_bov8p")
 
 [node name="Goal2" parent="." unique_id=1097038857 instance=ExtResource("2_a0ufr")]
 position = Vector2(685, -8480)
+level_height = 9000.0
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1993585470]
 collision_layer = 2
@@ -136,3 +143,9 @@ bbcode_enabled = true
 text = "[tornado] [color=gold] congratulations! You made it to the top! [/color] [/tornado]
 [wave][color=darkgray]but please don't win yet, it isn't implemented and [color=red]WILL[color=darkgray] softlock you :D"
 scroll_active = false
+
+[node name="Beans" parent="." unique_id=446458985 instance=ExtResource("4_xk1gt")]
+position = Vector2(-762, -1441)
+
+[node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
+spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])

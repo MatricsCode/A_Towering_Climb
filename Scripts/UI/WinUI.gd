@@ -1,9 +1,9 @@
 extends MarginContainer
 
-const MAIN_ABILITIES = {preload("uid://b0imh5jcjfvpr") : "Ram", preload("uid://dguxchtm12cvo") : "Punch",
-	preload("uid://bpmhsc3tdcpqq") : "DummyAbility1", preload("uid://dvnr5lwr2t2n8") : "DummyAbility2"}
-const PASS_ABILITIES = {preload("uid://d0y0w2hbe3jwq") : "Glide", preload("uid://cx4jckeql12mb") : "DrumKey", 
-	preload("uid://bpmhsc3tdcpqq") : "DummyAbility1", preload("uid://dvnr5lwr2t2n8") : "DummyAbility2"}
+const MAIN_ABILITIES = {preload("uid://b0imh5jcjfvpr") :"Ram",preload("uid://d1orsl3fcwm7b") : "ClimbersHook",
+	preload("uid://dguxchtm12cvo") : "Punch",preload("uid://43xq3swqbxdi") : "Bean Projectile"}
+const PASS_ABILITIES = {preload("uid://d0y0w2hbe3jwq") : "Glide",preload("uid://cx4jckeql12mb") : "DrumKey", 
+	preload("uid://clix5xqay4du2") : "Eating Beans",preload("uid://1pvjkp0rf4rn") : "Spilling Beans"}
 
 @export var center_point : Control
 @export var sprite : AnimatedSprite2D
