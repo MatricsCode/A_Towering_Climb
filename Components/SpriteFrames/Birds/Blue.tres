@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://dntjmt4a4fj27"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dntjmt4a4fj27"]
 
 [ext_resource type="Texture2D" uid="uid://q1l1clpdw3vv" path="res://Art/Bird/Bird2.png" id="1_bvpg7"]
 [ext_resource type="Texture2D" uid="uid://ckrb8wkunj0hl" path="res://Art/Bird/Bird3.png" id="2_a4qva"]
