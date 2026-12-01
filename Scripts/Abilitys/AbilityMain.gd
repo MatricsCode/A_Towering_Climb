@@ -4,6 +4,7 @@ class_name Ability
 @export var player : Player
 @export var sprite : AnimatedSprite2D
 @export var detectors : Node2D
+@export var particle_effects : Node2D
 
 var activation_state := 0
 var current_state := false

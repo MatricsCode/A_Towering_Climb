@@ -4,13 +4,6 @@ signal finished()
 
 enum States {SPAWN, CHARACTER, ABILITIES, FINISHED}
 
-const CLIMBER_1 = preload("uid://c2turr7b108g7")
-const GLIDE = preload("uid://d0y0w2hbe3jwq")
-const RAM = preload("uid://b0imh5jcjfvpr")
-
-#const RAM = preload("uid://b0imh5jcjfvpr")
-const CLIMBER_SECRET = preload("uid://dbqffofmlv0yn")
-
 var current_state =  States.SPAWN
 
 @export var selected_character : PlayerSource
@@ -73,10 +66,10 @@ func _start():
 	
 	start_button.visible = false
 	selected_character = PlayerSource.new()
-	selected_character.sprite_frame = CLIMBER_1
-	selected_character.main_ability = RAM
-	selected_character.passive_ability = GLIDE
-	selected_character.secret_ability = CLIMBER_SECRET
+	selected_character.sprite_frame = GlobalScript.SPRITES.get("Climber")
+	selected_character.main_ability = GlobalScript.MAIN_ABILITIES.get("Ram")
+	selected_character.passive_ability = GlobalScript.PASS_ABILITIES.get("Glide")
+	selected_character.secret_ability = GlobalScript.SECRET_ABILITIES.get("Climber")
 	
 	animations.play("SpawnIn")
 	

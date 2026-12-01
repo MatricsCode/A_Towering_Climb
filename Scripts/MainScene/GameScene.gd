@@ -4,13 +4,6 @@ const PLAYER = preload("uid://c2kbb3vdndd4g")
 const LOBBY = preload("uid://cefq6hcwel7wc")
 const CAMERA = preload("uid://n84h7ds41dm6")
 
-const RAM = preload("uid://b0imh5jcjfvpr")
-const GLIDE = preload("uid://d0y0w2hbe3jwq")
-const CLIMBER_SECRET = preload("uid://dbqffofmlv0yn")
-
-const CLIMBER_THEME = preload("uid://c5qlnyqt7qlc3")
-const CLIMBER_FRAMES = preload("uid://c2turr7b108g7")
-
 var levels = [preload("uid://cn8yrub2tv3vi")] #[preload("uid://bb64cr50jmhs8"),
 	#preload("uid://c04puj7j1jrp"),
 	#preload("uid://cn8yrub2tv3vi"),]
@@ -79,12 +72,12 @@ func _spawn_players(number : int, steam_ID):
 	player_source.player_name = str(Steam.getPersonaName(), "_", number)
 	player_source.player_number = number
 	
-	player_source.main_ability = RAM
-	player_source.passive_ability = GLIDE
-	player_source.secret_ability = CLIMBER_SECRET
+	player_source.main_ability = GlobalScript.MAIN_ABILITIES.get("Ram")
+	player_source.passive_abilities.append(GlobalScript.PASS_ABILITIES.get("Glide"))
+	player_source.secret_ability = GlobalScript.SECRET_ABILITIES.get("Climber")
 	
-	player_source.slider_theme = CLIMBER_THEME
-	player_source.sprite_frame = CLIMBER_FRAMES
+	player_source.slider_theme = GlobalScript.THEMES.get("Climber")
+	player_source.sprite_frame = GlobalScript.SPRITES.get("Climber")
 	player_source.steam_ID = steam_ID
 	
 	var player = PLAYER.instantiate()

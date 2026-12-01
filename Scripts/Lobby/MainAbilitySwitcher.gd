@@ -2,17 +2,12 @@ extends Area2D
 
 var players = []
 
-const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"), "ClimbersHook" : preload("uid://d1orsl3fcwm7b"),
-	"Punch": preload("uid://dguxchtm12cvo")}#, "Bean Projectile" : preload("uid://43xq3swqbxdi")}
-const PASS_ABILITIES = {"Glide" : preload("uid://d0y0w2hbe3jwq"), "DrumKey" : preload("uid://cx4jckeql12mb"), 
-	"Eating Beans" : preload("uid://clix5xqay4du2")}#, "Spilling Beans" : preload("uid://1pvjkp0rf4rn")}
-const SPRITES = {"Baker" : preload("uid://bl7fd60qs8x7s"), "Climber" : preload("uid://c2turr7b108g7"), 
-	"Climber 2" : preload("uid://cfoxbudysmmgk")}
 const SPRITE_THEME = [preload("uid://d0fl0yg8b5iq2"), preload("uid://c5qlnyqt7qlc3"), 
 	preload("uid://s0cgft0kbrqu")]
 const SECRET_ABILITIES = []
 
 @export_enum("Passive", "Main", "Sprite") var ability : int = 0
+@export_range(1,2) var passive_ability_count : int = 0
 @export var nodes : Dictionary[String, Node]
 
 var editing_players = []
@@ -20,6 +15,9 @@ var local_players_present = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if passive_ability_count > GlobalScript.ability_count:
+		queue_free()
+	
 	body_entered.connect(func(body : Player):
 		body.main_vars.other_vars.ability_overide = true
 		body.reset_abilities.emit()
@@ -69,17 +67,17 @@ func _editing_player(player : Player):
 		## These lines search for the correct ability/sprite name in and show it on
 		## The players secondary text field
 		if ability == 1:
-			var all_abilities = MAIN_ABILITIES.values()
+			var all_abilities = GlobalScript.MAIN_ABILITIES.values()
 			var index = all_abilities.find(player.player_source.main_ability)
-			player._status_effect_update(false, MAIN_ABILITIES.keys()[index])
+			player._status_effect_update(false, GlobalScript.MAIN_ABILITIES.keys()[index])
 		elif ability == 0:
-			var all_abilities = PASS_ABILITIES.values()
-			var index = all_abilities.find(player.player_source.passive_ability)
-			player._status_effect_update(false, PASS_ABILITIES.keys()[index])
+			var all_abilities = GlobalScript.PASS_ABILITIES.values()
+			var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count-1])
+			player._status_effect_update(false, GlobalScript.PASS_ABILITIES.keys()[index])
 		else:
-			var all_sprites = SPRITES.values()
+			var all_sprites = GlobalScript.SPRITES.values()
 			var index = all_sprites.find(player.player_source.sprite_frame)
-			player._status_effect_update(false, SPRITES.keys()[index])
+			player._status_effect_update(false, GlobalScript.SPRITES.keys()[index])
 	
 	_show_interactables()
 	_show_inputs()
@@ -94,24 +92,26 @@ func _change_ability(direction : int, player : Player):
 		return number
 	
 	if ability == 1:
-		var all_abilities = MAIN_ABILITIES.values()
+		var all_abilities = GlobalScript.MAIN_ABILITIES.values()
 		var index = all_abilities.find(player.player_source.main_ability)
-		var current_ability = MAIN_ABILITIES.keys().get(counter.call(index, MAIN_ABILITIES.size()-1))
-		player.player_source.main_ability = MAIN_ABILITIES[current_ability]
+		var current_ability = GlobalScript.MAIN_ABILITIES.keys().get(counter.call(index, GlobalScript.MAIN_ABILITIES.size()-1))
+		player.player_source.main_ability = GlobalScript.MAIN_ABILITIES[current_ability]
 		player._status_effect_update(false, current_ability)
+	
 	elif ability == 0:
-		var all_abilities = PASS_ABILITIES.values()
-		var index = all_abilities.find(player.player_source.passive_ability)
-		var current_ability = PASS_ABILITIES.keys().get(counter.call(index, PASS_ABILITIES.size()-1))
-		player.player_source.passive_ability = PASS_ABILITIES[current_ability]
+		var all_abilities = GlobalScript.PASS_ABILITIES.values()
+		var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count-1])
+		var current_ability = GlobalScript.PASS_ABILITIES.keys().get(counter.call(index, GlobalScript.PASS_ABILITIES.size()-1))
+		player.player_source.passive_abilities[passive_ability_count-1] = GlobalScript.PASS_ABILITIES[current_ability]
 		player._status_effect_update(false, current_ability)
+	
 	else:
-		var all_sprites = SPRITES.values()
+		var all_sprites = GlobalScript.SPRITES.values()
 		var index = all_sprites.find(player.player_source.sprite_frame)
-		index = counter.call(index, SPRITES.size()-1)
-		var current_sprite = SPRITES.keys().get(index)
-		player.player_source.sprite_frame = SPRITES[current_sprite]
-		player.player_source.slider_theme = SPRITE_THEME[index]
+		index = counter.call(index, GlobalScript.SPRITES.size()-1)
+		var current_sprite = GlobalScript.SPRITES.keys().get(index)
+		player.player_source.sprite_frame = GlobalScript.SPRITES[current_sprite]
+		player.player_source.slider_theme = GlobalScript.THEMES[current_sprite]
 		player._status_effect_update(false, current_sprite)
 	
 	player.update_source.emit()

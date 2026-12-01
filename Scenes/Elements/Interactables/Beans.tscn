@@ -1,102 +1,144 @@
 [gd_scene format=3 uid="uid://dp06o4fd4o2h"]
 
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans1.png" id="1_cp3cy"]
 [ext_resource type="Script" uid="uid://ctch4x8xi88xm" path="res://Scripts/Levels/Interactables/Beans/Beans.gd" id="1_vmle7"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans2.png" id="2_vmle7"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans3.png" id="3_ma1m0"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans4.png" id="4_sraw2"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans5.png" id="5_qoyee"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans6.png" id="6_1ui1t"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans7.png" id="7_5alkh"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans8.png" id="8_ka5aq"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans9.png" id="9_i2x5n"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans10.png" id="10_a1p2r"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans11.png" id="11_ucurw"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans12.png" id="12_bn7cm"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans13.png" id="13_cj3yu"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans14.png" id="14_xk4ks"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans15.png" id="15_hxbi6"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans16.png" id="16_l6nwq"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans17.png" id="17_02hqu"]
-[ext_resource type="Texture2D" path="res://Art/Beans/Beans18.png" id="18_dt3mf"]
+[ext_resource type="Script" uid="uid://clix5xqay4du2" path="res://Scripts/Abilitys/SecondaryAbilities/BeanOpener.gd" id="2_wsh7b"]
+[ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/SecondaryAbilities/BeanSpill.gd" id="3_3i5gf"]
+[ext_resource type="Script" uid="uid://43xq3swqbxdi" path="res://Scripts/Abilitys/MainAbilities/BeanThrow.gd" id="4_kggwm"]
+[ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Wiggle.gdshader" id="5_b5l4q"]
+[ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="6_cdgv2"]
+[ext_resource type="Script" uid="uid://dnmg5xdc8i5qc" path="res://Scripts/Levels/Interactables/Beans/Eaten.gd" id="7_k0rx5"]
+[ext_resource type="Script" uid="uid://ds7yl1dce34hu" path="res://Scripts/Levels/Interactables/Beans/Spilled.gd" id="8_0ws4o"]
+[ext_resource type="Script" uid="uid://dmxd0xaqem23e" path="res://Scripts/Levels/Interactables/Beans/Collected.gd" id="9_m7hhw"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nswjj"]
+shader = ExtResource("5_b5l4q")
+shader_parameter/position_x = 10.0
+shader_parameter/position_y = 30.0
+shader_parameter/offset_x = 10.0
+shader_parameter/offset_y = 2.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi6eu"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(0, 0, 86, 96)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_w1vs8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w81i"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(86, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad6yg"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(172, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt1e6"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(258, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3ue3"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(344, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anhw2"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(430, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k5v8"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(516, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nswjj"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(602, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mxyu"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(688, 0, 86, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_cp3cy")
+"texture": SubResource("AtlasTexture_wi6eu")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_vmle7")
+"texture": SubResource("AtlasTexture_4w81i")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_ma1m0")
+"texture": SubResource("AtlasTexture_ad6yg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_sraw2")
+"texture": SubResource("AtlasTexture_rt1e6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_qoyee")
+"texture": SubResource("AtlasTexture_s3ue3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_1ui1t")
+"texture": SubResource("AtlasTexture_anhw2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_5alkh")
+"texture": SubResource("AtlasTexture_4k5v8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_ka5aq")
+"texture": SubResource("AtlasTexture_nswjj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_i2x5n")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_a1p2r")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_ucurw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_bn7cm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_cj3yu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_xk4ks")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_hxbi6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_l6nwq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_02hqu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_dt3mf")
+"texture": SubResource("AtlasTexture_0mxyu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp3cy"]
-size = Vector2(40, 202)
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqh25"]
+radius = 36.345562
 
-[node name="Beans" type="StaticBody2D"]
-collision_layer = 16777216
-collision_mask = 0
+[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("effects", "area", "sprite")]
 script = ExtResource("1_vmle7")
+activators = Array[Script]([ExtResource("2_wsh7b"), ExtResource("3_3i5gf"), ExtResource("4_kggwm")])
+effects = [NodePath("Eaten"), NodePath("Spilled"), NodePath("Projectile")]
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_w1vs8")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099315335]
+material = SubResource("ShaderMaterial_nswjj")
+sprite_frames = SubResource("SpriteFrames_hqh25")
 autoplay = "default"
-frame_progress = 0.0534087
-speed_scale = 3.0
+frame_progress = 0.31874844
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_cp3cy")
+[node name="Area2D" type="Area2D" parent="." unique_id=176521851]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=275128021]
+shape = SubResource("CircleShape2D_hqh25")
+
+[node name="Eaten" type="Node" parent="." unique_id=404004818 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("7_k0rx5")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Spilled" type="Node" parent="." unique_id=244354415 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("8_0ws4o")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Projectile" type="Node" parent="." unique_id=1068241467 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("9_m7hhw")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Label" type="Label" parent="." unique_id=1439095113]
+visible = false
+offset_left = -10.0
+offset_top = -114.0
+offset_right = 30.0
+offset_bottom = -69.0
+theme_override_font_sizes/font_size = 32
+text = "E"

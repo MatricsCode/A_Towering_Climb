@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://bvbtl0crw1lud"]
+
+[ext_resource type="Texture2D" uid="uid://l5ciqi18p0us" path="res://Art/Markers/ClimberIcon2.png" id="1_0y31k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bk0ex"]
+
+[resource]
+VSlider/icons/grabber = ExtResource("1_0y31k")
+VSlider/icons/grabber_disabled = ExtResource("1_0y31k")
+VSlider/icons/grabber_highlight = ExtResource("1_0y31k")
+VSlider/styles/slider = SubResource("StyleBoxEmpty_bk0ex")

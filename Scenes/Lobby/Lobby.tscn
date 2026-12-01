@@ -3,12 +3,15 @@
 [ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_a15b7"]
 [ext_resource type="PackedScene" uid="uid://bguy4wdeg25k6" path="res://Scenes/Lobby/AbilityChanger.tscn" id="2_t6nvb"]
 [ext_resource type="Script" uid="uid://bprgq2cddpma5" path="res://Scripts/Tutorial/TutorialLabel.gd" id="3_1pw17"]
-[ext_resource type="Texture2D" uid="uid://cjg64eyyotllh" path="res://Art/Sandwich/Sandwich/Sandwich1.png" id="3_dy3e7"]
 [ext_resource type="Script" uid="uid://mu3t7gesquvk" path="res://Scripts/Lobby/ReadyUpArea.gd" id="3_qy7bc"]
 [ext_resource type="Texture2D" uid="uid://840aay6lblgc" path="res://Art/Markers/Test.png" id="4_2dfve"]
-[ext_resource type="Texture2D" uid="uid://b7pr8b6dvxdb2" path="res://Art/Sandwich/Sandwich/Sandwich2.png" id="4_qy7bc"]
-[ext_resource type="Texture2D" uid="uid://dah4htacvndyf" path="res://Art/Sandwich/Sandwich/Sandwich3.png" id="5_2dfve"]
-[ext_resource type="Texture2D" uid="uid://ucstx68cn55j" path="res://Art/Sandwich/Sandwich/Sandwich4.png" id="6_1pw17"]
+[ext_resource type="Texture2D" uid="uid://d0ipodc0dawvt" path="res://Art/Tilemap/Finish1.png" id="6_e46jn"]
+[ext_resource type="Texture2D" uid="uid://rmhu6l8corh4" path="res://Art/Tilemap/Finish2.png" id="7_pk7kb"]
+[ext_resource type="Texture2D" uid="uid://flo16nqhigxf" path="res://Art/Tilemap/Finish3.png" id="8_1v33s"]
+[ext_resource type="Texture2D" uid="uid://jf1f2roimsxl" path="res://Art/Tilemap/Finish4.png" id="9_c6iqe"]
+[ext_resource type="Texture2D" uid="uid://658gbahojf81" path="res://Art/Tilemap/Finish5.png" id="10_l4j0v"]
+[ext_resource type="Texture2D" uid="uid://02lsioewivt8" path="res://Art/Tilemap/Finish6.png" id="11_imdcy"]
+[ext_resource type="Texture2D" uid="uid://b4n076qartmlm" path="res://Art/Tilemap/Finish7.png" id="12_u2wfh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6nvb"]
 size = Vector2(7186, 10)
@@ -17,16 +20,25 @@ size = Vector2(7186, 10)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_dy3e7")
+"texture": ExtResource("6_e46jn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_qy7bc")
+"texture": ExtResource("7_pk7kb")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_2dfve")
+"texture": ExtResource("8_1v33s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_1pw17")
+"texture": ExtResource("9_c6iqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l4j0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_imdcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_u2wfh")
 }],
 "loop": 1,
 "name": &"default",
@@ -51,7 +63,7 @@ collision_mask = 2
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_t6nvb")
 
-[node name="StaticBody2D" parent="." unique_id=1142489465 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
+[node name="Passive_Abilities1" parent="." unique_id=1142489465 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-289, 0)
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
@@ -59,7 +71,16 @@ nodes = {
 "RightText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
 }
 
-[node name="StaticBody2D2" parent="." unique_id=1023322715 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
+[node name="Passive_Abilities2" parent="." unique_id=309416732 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
+position = Vector2(288, 0)
+passive_ability_count = 2
+nodes = {
+"AbilitiesText": NodePath("../Passive_Abilities1/UI/VBoxContainer/RichTextLabel"),
+"LeftText": NodePath("../Passive_Abilities1/UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
+"RightText": NodePath("../Passive_Abilities1/UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
+}
+
+[node name="Main_Abilities" parent="." unique_id=1023322715 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-914, -400)
 ability = 1
 nodes = {
@@ -68,7 +89,7 @@ nodes = {
 "RightText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
 }
 
-[node name="StaticBody2D3" parent="." unique_id=504689651 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
+[node name="Costumes" parent="." unique_id=504689651 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(430, 0)
 ability = 2
 nodes = {
@@ -85,6 +106,7 @@ offset_top = -797.0
 offset_right = 751.1343
 offset_bottom = -257.0
 script = ExtResource("3_1pw17")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label5" type="RichTextLabel" parent="Label4" unique_id=355299114]
 layout_mode = 0
@@ -99,6 +121,7 @@ theme_override_font_sizes/mono_font_size = 48
 bbcode_enabled = true
 text = "If you press CTRL, a second player will appear"
 scroll_active = false
+metadata/_edit_use_anchors_ = true
 
 [node name="Label3" type="RichTextLabel" parent="Label4" unique_id=795832922]
 layout_mode = 0
@@ -117,6 +140,7 @@ text = "Please Interact [color=black](E/CTRL)[/color] with everything here :D!
 It all works (especially the flying sandwiches, interact with them!!!)
 "
 scroll_active = false
+metadata/_edit_use_anchors_ = true
 
 [node name="Label8" type="RichTextLabel" parent="Label4" unique_id=226743769]
 layout_mode = 0
@@ -133,6 +157,7 @@ theme_override_font_sizes/mono_font_size = 32
 bbcode_enabled = true
 text = "And if you interact within the sandwiches, then you say your ready to play (all players need to be ready)"
 scroll_active = false
+metadata/_edit_use_anchors_ = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=981998392]
 position = Vector2(964, -116)
@@ -141,27 +166,11 @@ script = ExtResource("3_qy7bc")
 TEST = ExtResource("4_2dfve")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1460861219]
-position = Vector2(65, 15)
+position = Vector2(0, -7.6293945e-06)
 rotation = -0.0040706396
 sprite_frames = SubResource("SpriteFrames_aghgu")
 autoplay = "default"
 frame_progress = 0.6158679
-speed_scale = 3.0
-
-[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Area2D" unique_id=521726469]
-position = Vector2(-62, 44)
-rotation = -0.27104655
-sprite_frames = SubResource("SpriteFrames_aghgu")
-autoplay = "default"
-frame_progress = 0.4474851
-speed_scale = 3.0
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Area2D" unique_id=1258685471]
-position = Vector2(-7, -63)
-rotation = 0.16900739
-sprite_frames = SubResource("SpriteFrames_aghgu")
-autoplay = "default"
-frame_progress = 0.8189457
 speed_scale = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1417673844]

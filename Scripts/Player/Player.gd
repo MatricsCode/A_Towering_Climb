@@ -13,6 +13,7 @@ signal reset_abilities()
 @export var detectors : Node2D
 @export var animations : Node
 @export var sound_effects : AudioStreamPlayer
+@export var particle_effects : Node2D
 @export_subgroup("UI tags")
 @export var steam_name : Label
 @export var status_image : TextureRect
@@ -108,44 +109,8 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 			print(new_state))
 
 func _physics_process(_delta):  ## Runs every physics frames
-	#GlobalScript.player_attributes.get(ID)["Position"] = position
-	#
-	#if wall_detector.touching_wall():
-		#set_collision_layer_value(2,true)
-	#else:
-		#set_collision_layer_value(2,false)
-	
 	if not is_multiplayer_authority():
 		return ## Checks if you are this player, and grants/denies you control acordingly
-	
-	#if Input.is_action_just_pressed("Dev1"):
-		#Signals.text_popup.emit("[wave][color=white]Yea!", position)
-	
-	#match current_state:
-		#States.GROUND:
-			#ground()
-		#States.AIR:
-			#air()
-		#States.CLIMB:
-			#climb()
-		#States.PAUSED:
-			#paused()
-		#States.OVERIDDEN:
-			#overidden()
-		#States.EMPTY:
-			#pass
-		#_:
-			#printerr("A unidentified state has been entered")
-	
-	#if camera_changing.is_running() == false and current_state != States.PAUSED:
-		#camera_move()
-	#
-	#if shaking_camera != 0:
-		#camera_shake(shaking_camera)
-	#
-	#if shaking_camera == 0:
-		#cam.offset = lerp(cam.offset, Vector2.ZERO, 0.002)
-	
 	
 	GlobalScript.player_positions.set(self, position)
 	move_and_slide()

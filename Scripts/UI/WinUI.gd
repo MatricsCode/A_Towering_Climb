@@ -1,10 +1,5 @@
 extends MarginContainer
 
-const MAIN_ABILITIES = {preload("uid://b0imh5jcjfvpr") :"Ram",preload("uid://d1orsl3fcwm7b") : "ClimbersHook",
-	preload("uid://dguxchtm12cvo") : "Punch",preload("uid://43xq3swqbxdi") : "Bean Projectile"}
-const PASS_ABILITIES = {preload("uid://d0y0w2hbe3jwq") : "Glide",preload("uid://cx4jckeql12mb") : "DrumKey", 
-	preload("uid://clix5xqay4du2") : "Eating Beans",preload("uid://1pvjkp0rf4rn") : "Spilling Beans"}
-
 @export var center_point : Control
 @export var sprite : AnimatedSprite2D
 @export var main_ability : Label
@@ -31,10 +26,12 @@ func _winner(player : Player):
 	sprite.sprite_frames = player.player_source.sprite_frame
 	sprite.play("walk")
 	sprite.position = center_point.global_position
-	main_ability.text = MAIN_ABILITIES[player.player_source.main_ability]
-	pass_ability.text = PASS_ABILITIES[player.player_source.passive_ability]
+	var main_index = GlobalScript.MAIN_ABILITIES.values().find([player.player_source.main_ability])
+	main_ability.text = GlobalScript.MAIN_ABILITIES.keys().get(main_index)
+	var pass_index = GlobalScript.PASS_ABILITIES.values().find([player.player_source.passive_ability])
+	pass_ability.text = GlobalScript.PASS_ABILITIES.keys().get(pass_index)
 	name_label.text = player.player_source.player_name
-	
+
 func _return_to_lobby():
 	await get_tree().create_timer(1).timeout
 	anim_player.play("WinUI_Open")

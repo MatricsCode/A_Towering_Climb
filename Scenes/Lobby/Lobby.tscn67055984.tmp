@@ -1,0 +1,153 @@
+[gd_scene format=4 uid="uid://cefq6hcwel7wc"]
+
+[ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_a15b7"]
+[ext_resource type="PackedScene" uid="uid://bguy4wdeg25k6" path="res://Scenes/Lobby/AbilityChanger.tscn" id="2_t6nvb"]
+[ext_resource type="Script" uid="uid://bprgq2cddpma5" path="res://Scripts/Tutorial/TutorialLabel.gd" id="3_1pw17"]
+[ext_resource type="Texture2D" uid="uid://cjg64eyyotllh" path="res://Art/Sandwich/Sandwich/Sandwich1.png" id="3_dy3e7"]
+[ext_resource type="Script" uid="uid://mu3t7gesquvk" path="res://Scripts/Lobby/ReadyUpArea.gd" id="3_qy7bc"]
+[ext_resource type="Texture2D" uid="uid://840aay6lblgc" path="res://Art/Markers/Test.png" id="4_2dfve"]
+[ext_resource type="Texture2D" uid="uid://b7pr8b6dvxdb2" path="res://Art/Sandwich/Sandwich/Sandwich2.png" id="4_qy7bc"]
+[ext_resource type="Texture2D" uid="uid://dah4htacvndyf" path="res://Art/Sandwich/Sandwich/Sandwich3.png" id="5_2dfve"]
+[ext_resource type="Texture2D" uid="uid://ucstx68cn55j" path="res://Art/Sandwich/Sandwich/Sandwich4.png" id="6_1pw17"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6nvb"]
+size = Vector2(7186, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aghgu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dy3e7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qy7bc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2dfve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1pw17")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqh25"]
+radius = 94.20191
+
+[node name="Lobby" type="Node2D" unique_id=1207337759]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=902387967]
+z_index = 3
+tile_map_data = PackedByteArray("AADx//n/AAAAAAEAAADx//j/AAAAAAEAAADx//b/AAAAAAEAAADx//f/AAAAAAEAAADx//X/AAAAAAEAAADx//T/AAAAAAEAAADx//P/AAAAAAEAAADx//L/AAAAAAEAAADx//H/AAAAAAEAAADx//D/AAAAAAAAAAAMAPD/AAABAAAAAAALAPD/AAABAAAAAAAKAPD/AAABAAAAAAAJAPD/AAABAAAAAAAIAPD/AAABAAAAAAAHAPD/AAABAAAAAAAGAPD/AAABAAAAAAAFAPD/AAABAAAAAAAEAPD/AAABAAAAAAADAPD/AAABAAAAAAACAPD/AAABAAAAAAABAPD/AAABAAAAAAAAAPD/AAABAAAAAAD///D/AAABAAAAAAD+//D/AAABAAAAAAD9//D/AAABAAAAAAD8//D/AAABAAAAAAD7//D/AAABAAAAAAD6//D/AAABAAAAAAD5//D/AAABAAAAAAD4//D/AAABAAAAAAD3//D/AAABAAAAAAD2//D/AAABAAAAAAD1//D/AAABAAAAAAD0//D/AAABAAAAAADz//D/AAABAAAAAADy//D/AAABAAAAAAAOAP7/AAAAAAEAAAAOAP3/AAAAAAEAAAAOAPz/AAAAAAEAAAAOAPv/AAAAAAEAAAAOAPr/AAAAAAEAAAAOAPn/AAAAAAEAAAAOAPj/AAAAAAEAAAAOAPf/AAAAAAEAAAAOAPb/AAAAAAEAAAAOAPX/AAAAAAEAAAAOAPT/AAAAAAEAAAAOAPP/AAAAAAEAAAAOAPL/AAAAAAEAAAAOAPH/AAAAAAEAAAAOAP//AAAAAAEAAAANAPD/AAABAAAAAAAOAPD/AAACAAAAAADx//v/AAAAAAIAAADx//r/AAAAAAEAAAD2//v/AAACAAAAAAD1//v/AAABAAAAAAD0//v/AAABAAAAAADz//v/AAABAAAAAADy//v/AAABAAAAAAD2////AAAAAAEAAAD2//7/AAAAAAEAAAD2//3/AAAAAAEAAAD2//z/AAAAAAEAAAA=")
+tile_set = ExtResource("1_a15b7")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=591789038]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=937546885]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_t6nvb")
+
+[node name="StaticBody2D" parent="." unique_id=1142489465 instance=ExtResource("2_t6nvb")]
+position = Vector2(-289, 0)
+
+[node name="StaticBody2D2" parent="." unique_id=1023322715 instance=ExtResource("2_t6nvb")]
+position = Vector2(-914, -400)
+ability = 1
+
+[node name="StaticBody2D3" parent="." unique_id=504689651 instance=ExtResource("2_t6nvb")]
+position = Vector2(430, 0)
+ability = 2
+
+[node name="Label4" type="Control" parent="." unique_id=227182616]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -482.0
+offset_top = -797.0
+offset_right = 751.1343
+offset_bottom = -257.0
+script = ExtResource("3_1pw17")
+
+[node name="Label5" type="RichTextLabel" parent="Label4" unique_id=355299114]
+layout_mode = 0
+offset_top = 273.0
+offset_right = 1102.0
+offset_bottom = 351.0
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "If you press CTRL, a second player will appear"
+scroll_active = false
+
+[node name="Label3" type="RichTextLabel" parent="Label4" unique_id=795832922]
+layout_mode = 0
+offset_left = 160.0
+offset_top = -81.0
+offset_right = 1027.0049
+offset_bottom = 346.53143
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "Please Interact [color=black](E/CTRL)[/color] with everything here :D!
+
+It all works (especially the flying sandwiches, interact with them!!!)
+"
+scroll_active = false
+
+[node name="Label8" type="RichTextLabel" parent="Label4" unique_id=226743769]
+layout_mode = 0
+offset_left = 1052.0
+offset_top = 560.9999
+offset_right = 1636.0
+offset_bottom = 696.99994
+rotation = -0.38857928
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "And if you interact within the sandwiches, then you say your ready to play (all players need to be ready)"
+scroll_active = false
+
+[node name="Area2D" type="Area2D" parent="." unique_id=981998392]
+position = Vector2(964, -116)
+collision_layer = 0
+script = ExtResource("3_qy7bc")
+TEST = ExtResource("4_2dfve")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1460861219]
+position = Vector2(65, 15)
+rotation = -0.0040706396
+sprite_frames = SubResource("SpriteFrames_aghgu")
+autoplay = "default"
+frame_progress = 0.6158679
+speed_scale = 3.0
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Area2D" unique_id=521726469]
+position = Vector2(-62, 44)
+rotation = -0.27104655
+sprite_frames = SubResource("SpriteFrames_aghgu")
+autoplay = "default"
+frame_progress = 0.4474851
+speed_scale = 3.0
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Area2D" unique_id=1258685471]
+position = Vector2(-7, -63)
+rotation = 0.16900739
+sprite_frames = SubResource("SpriteFrames_aghgu")
+autoplay = "default"
+frame_progress = 0.8189457
+speed_scale = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1417673844]
+shape = SubResource("CircleShape2D_hqh25")
