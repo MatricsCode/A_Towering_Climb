@@ -128,12 +128,14 @@ attractor_interaction_enabled = false
 scale_max = 1.25
 scale_curve = SubResource("CurveTexture_aghgu")
 
-[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("effects", "area", "sprite")]
+[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "effects", "area", "sprite", "target")]
 script = ExtResource("1_vmle7")
+collected_VFX = NodePath("Collected")
 activators = Array[Script]([ExtResource("2_wsh7b"), ExtResource("3_3i5gf"), ExtResource("4_kggwm")])
 effects = [NodePath("Eaten"), NodePath("Spilled"), NodePath("Projectile")]
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
+target = NodePath("Collected")
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099315335]
@@ -141,7 +143,7 @@ material = SubResource("ShaderMaterial_nswjj")
 sprite_frames = SubResource("SpriteFrames_hqh25")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.75048167
+frame_progress = 0.5615723
 speed_scale = 3.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=176521851]
@@ -182,8 +184,10 @@ offset_bottom = -69.0
 theme_override_font_sizes/font_size = 32
 text = "E"
 
-[node name="Walking" type="GPUParticles2D" parent="." unique_id=750670874]
+[node name="Collected" type="GPUParticles2D" parent="." unique_id=750670874]
+emitting = false
 amount = 16
 texture = ExtResource("11_kggwm")
+one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_hqh25")

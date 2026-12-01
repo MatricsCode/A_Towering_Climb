@@ -5,9 +5,9 @@ class_name Effect
 @export var nodes : Dictionary[String, Node]
 
 func _ready():
-	set_process_mode(PROCESS_MODE_DISABLED)
 	interactable.player_entered.connect(_player_entered)
 	interactable.player_exited.connect(_player_exited)
+	set_process_mode(PROCESS_MODE_DISABLED)
 	
 	_effect_ready()
 
