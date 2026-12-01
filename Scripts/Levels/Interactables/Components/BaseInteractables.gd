@@ -76,7 +76,7 @@ func _check_abilities(player : Player) -> int:
 	## This line just checks if any of the ability scripts of the player matches the activator
 	for i in activators:
 		if (player_stats.main_ability == i or
-		 player_stats.passive_ability == i or player_stats.secret_ability == i):
+		 player_stats.passive_abilities.find(i) != -1 or player_stats.secret_ability == i):
 			if index == -1:
 				index = activators.find(i)
 			else:

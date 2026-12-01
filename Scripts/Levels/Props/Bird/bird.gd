@@ -90,6 +90,8 @@ func _ready():
 	appearance["color"] = COLORS[randi_range(0, COLORS.size()-1)]
 	nodes.get("sprite").play(str(appearance["color"], "Idle"))
 	
+	hop_tweener = get_tree().create_tween()
+	
 	is_active = true
 
 func _physics_process(_delta):

@@ -73,7 +73,8 @@ func _spawn_players(number : int, steam_ID):
 	player_source.player_number = number
 	
 	player_source.main_ability = GlobalScript.MAIN_ABILITIES.get("Ram")
-	player_source.passive_abilities.append(GlobalScript.PASS_ABILITIES.get("Glide"))
+	for i in GlobalScript.ability_count:
+		player_source.passive_abilities.append(GlobalScript.PASS_ABILITIES.get("Glide"))
 	player_source.secret_ability = GlobalScript.SECRET_ABILITIES.get("Climber")
 	
 	player_source.slider_theme = GlobalScript.THEMES.get("Climber")

@@ -7,7 +7,7 @@ const SPRITE_THEME = [preload("uid://d0fl0yg8b5iq2"), preload("uid://c5qlnyqt7ql
 const SECRET_ABILITIES = []
 
 @export_enum("Passive", "Main", "Sprite") var ability : int = 0
-@export_range(1,2) var passive_ability_count : int = 0
+@export_range(0,1) var passive_ability_count : int
 @export var nodes : Dictionary[String, Node]
 
 var editing_players = []
@@ -72,7 +72,7 @@ func _editing_player(player : Player):
 			player._status_effect_update(false, GlobalScript.MAIN_ABILITIES.keys()[index])
 		elif ability == 0:
 			var all_abilities = GlobalScript.PASS_ABILITIES.values()
-			var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count-1])
+			var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count])
 			player._status_effect_update(false, GlobalScript.PASS_ABILITIES.keys()[index])
 		else:
 			var all_sprites = GlobalScript.SPRITES.values()
@@ -100,9 +100,9 @@ func _change_ability(direction : int, player : Player):
 	
 	elif ability == 0:
 		var all_abilities = GlobalScript.PASS_ABILITIES.values()
-		var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count-1])
+		var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count])
 		var current_ability = GlobalScript.PASS_ABILITIES.keys().get(counter.call(index, GlobalScript.PASS_ABILITIES.size()-1))
-		player.player_source.passive_abilities[passive_ability_count-1] = GlobalScript.PASS_ABILITIES[current_ability]
+		player.player_source.passive_abilities[passive_ability_count] = GlobalScript.PASS_ABILITIES[current_ability]
 		player._status_effect_update(false, current_ability)
 	
 	else:

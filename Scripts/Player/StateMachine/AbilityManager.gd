@@ -23,6 +23,8 @@ func _update():
 	for i in get_children():
 		i.queue_free()
 	
+	await get_tree().create_timer(0.01).timeout
+	
 	_add_ability(player.player_source.main_ability, "Main")
 	for ability in player.player_source.passive_abilities:
 		_add_ability(ability, "Passive")

@@ -71,13 +71,13 @@ nodes = {
 "RightText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
 }
 
-[node name="Passive_Abilities2" parent="." unique_id=309416732 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
-position = Vector2(288, 0)
-passive_ability_count = 2
+[node name="Passive_Abilities2" parent="." unique_id=1386939753 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
+position = Vector2(268, -18)
+passive_ability_count = 1
 nodes = {
-"AbilitiesText": NodePath("../Passive_Abilities1/UI/VBoxContainer/RichTextLabel"),
-"LeftText": NodePath("../Passive_Abilities1/UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
-"RightText": NodePath("../Passive_Abilities1/UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
+"AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
+"LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
+"RightText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer2/RichTextLabel")
 }
 
 [node name="Main_Abilities" parent="." unique_id=1023322715 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
