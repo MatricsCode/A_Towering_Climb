@@ -1,7 +1,7 @@
 extends Node
 
 const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"),
-	"ClimbersHook" : preload("uid://d1orsl3fcwm7b"), "Punch": preload("uid://dguxchtm12cvo")}
+	"Climbers Hook" : preload("uid://d1orsl3fcwm7b"), "Punch" : preload("uid://dguxchtm12cvo")}
 const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
 	"DrumKey" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2")}
 const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
@@ -9,7 +9,7 @@ const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
 const SPRITES = {"Climber" : preload("uid://c2turr7b108g7"),
 	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),}
 const THEMES = {"Climber" : preload("uid://bdjgx5pmdia66"),
-	"Climber2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud")}
+	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud")}
 
 @export var button_hover : AudioStreamPlayer
 @export var button_exited : AudioStreamPlayer

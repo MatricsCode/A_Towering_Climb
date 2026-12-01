@@ -12,6 +12,10 @@ var active := false
 var did_switch := false
 
 func _ready():
+	player.start_ability.connect(func(ability : Script, data : Array):
+		if ability != self.get_script():
+			return
+		_signal_ability(ability, data))
 	player.reset_abilities.connect(func():
 		active = false
 		did_switch = false
@@ -29,12 +33,6 @@ func _switch_to_state(overide := true, new_state := 0, additional := ""):
 		player._switch_ability(player.States.ABILITY, additional)
 	else:
 		player._switch_ability(new_state, additional)
-
-func _reset_ability():
-	pass
-
-func _reset_vars():
-	pass
 
 #func overide():
 	#current = true
@@ -77,3 +75,11 @@ func _reset_vars():
 	#scanner.add_child(hit_area)
 	#
 	#return scanner
+
+func _signal_ability(ability : Script, data : Array):
+	pass
+
+func _reset_ability():
+	pass
+func _reset_vars():
+	pass

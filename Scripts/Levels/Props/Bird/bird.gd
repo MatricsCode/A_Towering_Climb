@@ -141,6 +141,8 @@ func _hop_execute():
 	
 	_change_direction(hopping_vars.get("direction")*-1)
 	
+	hop_tweener.kill()
+	
 	hop_tweener = get_tree().create_tween()
 	hop_tweener.set_ease(Tween.EASE_IN)
 	hop_tweener.set_trans(Tween.TRANS_SINE)
@@ -161,8 +163,6 @@ func _hop_measure():
 	var jump_position := Vector2(position.x + randf_range(25.0,300.0) * hopping_vars.get("direction"), position.y)
 	
 	jump_position.x = clamp(jump_position.x, minimum_horizontal, maximum_horizontal)
-	
-	print(jump_position)
 	
 	hopping_vars.set("end_point", jump_position)
 	

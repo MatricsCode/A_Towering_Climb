@@ -2,9 +2,12 @@ extends CharacterBody2D
 class_name Player
 
 signal start()
-signal update_source()
 signal switched(new_state : int)
-signal reset_abilities()
+@warning_ignore("unused_signal") signal start_ability(ability : Script, data : Array)
+signal update_source()
+@warning_ignore("unused_signal") signal reset_abilities()
+signal reset_variables()
+signal change_main_vars()
 
 @export var player_source : PlayerSource
 
@@ -247,6 +250,26 @@ func _reset_main_vars(key : int = -1): ## 0 = Ground, 1 = Air, 2 = Climb
 			
 			
 			current_item += 1
+	
+	reset_variables.emit()
+func _change_main_vars(variable : String, new_value : Variant):
+	var count := 0
+	var found := false
+	
+	for dict : Dictionary in main_vars:
+		if found:
+			return
+		
+		for value : String in dict.keys():
+			count += 1
+			if value == variable:
+				dict.set(value, new_value)
+				found = true
+				return
+	
+	main_vars_reset[count] = new_value
+	
+	change_main_vars.emit()
 
 func _play_sound(sound : Resource):
 	sound_effects.stream = sound

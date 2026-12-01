@@ -72,7 +72,7 @@ nodes = {
 }
 
 [node name="Passive_Abilities2" parent="." unique_id=1386939753 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
-position = Vector2(268, -18)
+position = Vector2(237, 0)
 passive_ability_count = 1
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),

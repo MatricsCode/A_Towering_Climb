@@ -321,7 +321,7 @@ text = "Quit"
 script = ExtResource("4_npa51")
 metadata/_custom_type_script = "uid://c8ngd8ierrftp"
 
-[node name="WinMenu" type="MarginContainer" parent="." unique_id=1770758432 node_paths=PackedStringArray("center_point", "sprite", "main_ability", "pass_ability", "name_label", "continue_button", "anim_player")]
+[node name="WinMenu" type="MarginContainer" parent="." unique_id=1770758432 node_paths=PackedStringArray("center_point", "sprite", "name_label", "main_vbox", "continue_button", "anim_player")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,12 +332,11 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("3_fe2yh")
 script = ExtResource("5_fe2yh")
-center_point = NodePath("MarginContainer/VBoxContainer/MarginContainer/Panel/CenterPoint")
+center_point = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/CenterPoint")
 sprite = NodePath("Sprite")
-main_ability = NodePath("MarginContainer/VBoxContainer/MainAbility")
-pass_ability = NodePath("MarginContainer/VBoxContainer/PassAbility")
-name_label = NodePath("MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/Name")
-continue_button = NodePath("MarginContainer/VBoxContainer/HoverButton")
+name_label = NodePath("MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/Name")
+main_vbox = NodePath("MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2")
+continue_button = NodePath("MarginContainer/VBoxContainer/Continue")
 anim_player = NodePath("AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="WinMenu" unique_id=488739746]
@@ -349,26 +348,28 @@ layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="WinMenu" unique_id=678525609]
 layout_mode = 2
-theme_override_constants/margin_left = 250
-theme_override_constants/margin_right = 250
 
-[node name="VBoxContainer" type="VBoxContainer" parent="WinMenu/MarginContainer" unique_id=254751148]
+[node name="VBoxContainer" type="VBoxContainer" parent="WinMenu/MarginContainer" unique_id=713549643]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=433255080]
+[node name="HBoxContainer" type="HBoxContainer" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=710507545]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 0
 
-[node name="Panel" type="Panel" parent="WinMenu/MarginContainer/VBoxContainer/MarginContainer" unique_id=123100839]
+[node name="VBoxContainer" type="VBoxContainer" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=254751148]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=433255080]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=123100839]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_tog36")
 
-[node name="CenterPoint" type="Control" parent="WinMenu/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=2108749897]
+[node name="CenterPoint" type="Control" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel" unique_id=2108749897]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -378,14 +379,14 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="WinMenu/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=1491645743]
+[node name="MarginContainer" type="MarginContainer" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel" unique_id=1491645743]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 107.0
 grow_horizontal = 2
 
-[node name="Name" type="Label" parent="WinMenu/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=1727966330]
+[node name="Name" type="Label" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=1727966330]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_intyv")
@@ -393,19 +394,17 @@ text = "Dave Won"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainAbility" type="Label" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=1801504536]
+[node name="MarginContainer" type="MarginContainer" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1187664609]
 layout_mode = 2
-text = "Main Ability: "
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="PassAbility" type="Label" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=1421940316]
+[node name="VBoxContainer2" type="VBoxContainer" parent="WinMenu/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=404147988]
 layout_mode = 2
-text = "Main Ability: "
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 3
+alignment = 1
 
-[node name="HoverButton" type="Button" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=387946388]
+[node name="Continue" type="Button" parent="WinMenu/MarginContainer/VBoxContainer" unique_id=387946388]
 layout_mode = 2
 text = "Continue"
 script = ExtResource("4_npa51")
