@@ -13,10 +13,13 @@ var ready_players : Dictionary[Player, bool]
 
 var local_spawned_players := []
 
+var is_playing := false
+
 func _ready():
 	Signals.request_lobby_list.connect(_request_lobby_list)
 	Signals.lobby_start_game.connect(func(): 
-		Steam.setLobbyJoinable(current_lobby, false))
+		Steam.setLobbyJoinable(current_lobby, false)
+		is_playing = true)
 	#Signals.readied_peer.connect(_check_peers)
 	Signals.player_ready.connect(func(info : Array):
 		ready_players[info[0]] = info[1]
@@ -37,7 +40,8 @@ func _ready():
 		if all_ready:
 			_start_game.rpc())
 	Signals.lobby_finished_game.connect(func(_body):
-		ready_players.clear())
+		ready_players.clear()
+		is_playing = false)
 	
 	Steam.initRelayNetworkAccess()
 	Steam.lobby_created.connect(_on_lobby_created)
@@ -124,16 +128,16 @@ func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id:
 		_peer_left.rpc(changed_id)
 
 func _player_inputs():
-	if Input.is_action_just_pressed("P1_Ability") and !local_spawned_players.has(1):
+	if Input.is_action_just_pressed("P1_Ability") && !local_spawned_players.has(1) && !is_playing:
 		_spawn_player.rpc(1, Steam.getSteamID())
 		local_spawned_players.append(1)
-	elif Input.is_action_just_pressed("P2_Ability") and !local_spawned_players.has(2):
+	elif Input.is_action_just_pressed("P2_Ability") && !local_spawned_players.has(2) && !is_playing:
 		_spawn_player.rpc(2, Steam.getSteamID())
 		local_spawned_players.append(2)
-	elif Input.is_action_just_pressed("P3_Ability") and !local_spawned_players.has(3):
+	elif Input.is_action_just_pressed("P3_Ability") && !local_spawned_players.has(3) && !is_playing:
 		_spawn_player.rpc(3, Steam.getSteamID())
 		local_spawned_players.append(3)
-	elif Input.is_action_just_pressed("P4_Ability") and !local_spawned_players.has(4):
+	elif Input.is_action_just_pressed("P4_Ability") and !local_spawned_players.has(4) and !is_playing:
 		_spawn_player.rpc(4, Steam.getSteamID())
 		local_spawned_players.append(4)
 

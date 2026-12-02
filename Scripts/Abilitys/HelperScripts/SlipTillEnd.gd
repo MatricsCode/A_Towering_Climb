@@ -22,7 +22,7 @@ func _physics_process(_delta):
 func _on_ground(is_true : bool):
 	if !is_true:
 		return
-	player.position.x -= data[0] * player._get_sprite_rotation() * 0.05
+	player.position.x -= 25 * player._get_sprite_rotation() * 0.05
 	_switch_back()
 func _on_wall(is_true : bool):
 	if !is_true:

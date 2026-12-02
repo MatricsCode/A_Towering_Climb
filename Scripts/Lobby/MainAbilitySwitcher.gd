@@ -56,7 +56,7 @@ func _editing_player(player : Player):
 	if editing_players.has(player):
 		player.current_state = player.States.GROUND
 		editing_players.erase(player)
-		
+		player.main_vars.get("other_vars").set("camera_follow", true)
 		player._status_effect_update(false, "")
 	else:
 		player.current_state = player.States.PAUSED
@@ -78,6 +78,8 @@ func _editing_player(player : Player):
 			var all_sprites = GlobalScript.SPRITES.values()
 			var index = all_sprites.find(player.player_source.sprite_frame)
 			player._status_effect_update(false, GlobalScript.SPRITES.keys()[index])
+		
+		player.main_vars.get("other_vars").set("camera_follow", false)
 	
 	_show_interactables()
 	_show_inputs()
