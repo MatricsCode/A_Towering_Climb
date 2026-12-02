@@ -1,6 +1,6 @@
 extends Effect
 
-var slip_time := 0.5
+var slip_time := 5
 
 func _effect_ready():
 	nodes.get("sprite").play("spilled")
@@ -19,4 +19,4 @@ func _player_entered(player : Player):
 	
 	tween.tween_property(player, "position", new_pos, slip_time)
 func _player_exited(player : Player):
-	player.stop_slip()
+	pass

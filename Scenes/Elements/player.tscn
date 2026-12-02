@@ -12,6 +12,7 @@
 [ext_resource type="SpriteFrames" uid="uid://c2turr7b108g7" path="res://Components/SpriteFrames/Players/Climber1.tres" id="7_f1ek2"]
 [ext_resource type="Script" uid="uid://5ld7a65652d1" path="res://Scripts/Player/Detectors.gd" id="8_tx1dd"]
 [ext_resource type="Script" uid="uid://bb615p7kivk5g" path="res://Scripts/Player/ParticleEffects.gd" id="11_kyi1y"]
+[ext_resource type="Script" uid="uid://dwxqebke4vall" path="res://Scripts/Player/AbilityHelper.gd" id="11_ojo2w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(80, 160)
@@ -280,6 +281,15 @@ player = NodePath("..")
 sprite = NodePath("../Sprite")
 detectors = NodePath("../Detectors")
 particle_effects = NodePath("../ParticleEffects")
+
+[node name="AbilityHelpers" type="Node" parent="." unique_id=600148647 node_paths=PackedStringArray("player", "nodes")]
+script = ExtResource("11_ojo2w")
+player = NodePath("..")
+nodes = {
+"detector": NodePath("../Detectors"),
+"particle_effects": NodePath("../ParticleEffects"),
+"sprite": NodePath("../Sprite")
+}
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=448814101]
 offset_left = -180.0
