@@ -18,7 +18,8 @@ func _physics_process(_delta) -> void:
 	move_and_slide()
 
 func _body_entered(body : Node2D) -> void:
-	body.velocity.x = speed * 2 * direction * -1
-	body.velocity.y = -speed
+	body.current_state = body.States.AIR
+	body.velocity.x += speed * direction
+	body.velocity.y += -speed * 5
 func _wall_entered(_nothing) -> void:
 	queue_free()

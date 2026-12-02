@@ -2,7 +2,7 @@ extends Node
 
 const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"),
 	"Climbers Hook" : preload("uid://d1orsl3fcwm7b"), "Punch" : preload("uid://dguxchtm12cvo"),
-	"Sandwich" : preload("uid://dm3jvtcmp62ii")}
+	"Sandwich Throw" : preload("uid://dm3jvtcmp62ii")}
 const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
 	"DrumKey" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2"),
 	"Spill da beanz" : preload("uid://1pvjkp0rf4rn")}
