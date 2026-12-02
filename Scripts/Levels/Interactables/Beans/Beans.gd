@@ -4,6 +4,7 @@ extends Interactable
 
 func _interactable_ready():
 	area.set_collision_layer_value(1,false)
+	_stick_to_ground()
 
 func _player_entered(player : Player):
 	var effect_amount = _check_abilities(player)

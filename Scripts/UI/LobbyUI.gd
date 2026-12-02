@@ -108,7 +108,7 @@ func _lobby_match_list(lobbies : Array):
 		lobby_list.add_child(button)
 		
 		button.visible = false
-		button.disabled = true
+		#button.disabled = true
 func _search_request(new_text : String):
 	#var lobby_id = new_text.substr(2,-1)
 	

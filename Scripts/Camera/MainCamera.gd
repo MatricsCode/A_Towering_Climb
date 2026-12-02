@@ -50,16 +50,14 @@ func _ready():
 		current_state = States.FINISHED
 		viewing_player = winner
 		_finished(winner)
+		
 		await Signals.vignette
 		await get_tree().create_timer(1.0).timeout
 		viewing_player = player
 		current_state = States.FOLLOWING_PLAYER
 		
-		var end_anim = get_tree().create_tween()
-		end_anim.set_parallel()
-		end_anim.set_ease(Tween.EASE_OUT)
-		end_anim.tween_property(cam, "zoom", Vector2(0.5,0.5), 0.5)
-		end_anim.tween_property(cam, "position", indicator_center.position, 0.5))
+		cam.zoom = Vector2(0.5,0.5)
+		cam.position = indicator_center.position)
 
 func _physics_process(_delta):
 	match current_state:
@@ -163,10 +161,10 @@ func _finished(winner : Player):
 	var tweener = get_tree().create_tween()
 	tweener.set_parallel()
 	tweener.set_ease(Tween.EASE_OUT)
-	tweener.tween_property(self, "position", winner.position, 1.5)
+	tweener.tween_property(self, "position", winner.position, 0.5)
 	tweener.tween_property(cam, "position", Vector2(indicator_center.position.x,
-		indicator_center.position.y + 50) , 1.5)
-	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 1.5)
+		indicator_center.position.y + 50) , 0.5)
+	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 0.5)
 	
 	pass
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbd4mefv24ifl"]
 
-[ext_resource type="Script" uid="uid://dy32smmeh3nm4" path="res://Scripts/Levels/Props/Bird/bird_spawner.gd" id="1_b4cut"]
+[ext_resource type="Script" uid="uid://dy32smmeh3nm4" path="res://Scripts/Levels/Visuals/Bird/bird_spawner.gd" id="1_b4cut"]
+
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_b4cut"]
 

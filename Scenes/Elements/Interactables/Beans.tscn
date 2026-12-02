@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dp06o4fd4o2h"]
 
 [ext_resource type="Script" uid="uid://ctch4x8xi88xm" path="res://Scripts/Levels/Interactables/Beans/Beans.gd" id="1_vmle7"]
-[ext_resource type="Script" uid="uid://clix5xqay4du2" path="res://Scripts/Abilitys/SecondaryAbilities/BeanOpener.gd" id="2_wsh7b"]
-[ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/SecondaryAbilities/BeanSpill.gd" id="3_3i5gf"]
+[ext_resource type="Script" uid="uid://clix5xqay4du2" path="res://Scripts/Abilitys/PassiveAbilities/BeanOpener.gd" id="2_wsh7b"]
+[ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/PassiveAbilities/BeanSpill.gd" id="3_3i5gf"]
 [ext_resource type="Script" uid="uid://43xq3swqbxdi" path="res://Scripts/Abilitys/MainAbilities/BeanThrow.gd" id="4_kggwm"]
 [ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Wiggle.gdshader" id="5_b5l4q"]
 [ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="6_cdgv2"]
@@ -140,6 +140,7 @@ metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099315335]
 material = SubResource("ShaderMaterial_nswjj")
+position = Vector2(0, -200)
 sprite_frames = SubResource("SpriteFrames_hqh25")
 animation = &"idle"
 autoplay = "idle"
