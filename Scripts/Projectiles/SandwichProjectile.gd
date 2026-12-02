@@ -1,0 +1,24 @@
+extends Projectile
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func projectile_ready() -> void:
+	var player_source : PlayerSource 
+	player_source = data[0]
+	
+	var sprite_name_index : int = GlobalScript.SPRITES.values().find(player_source.sprite_frame)
+	var sprite_name : String = GlobalScript.SPRITES.keys().get(sprite_name_index)
+	
+	
+	nodes.get("sprite").play(sprite_name)
+	
+	if direction == -1:
+		nodes.get("sprite").flip_h = true
+
+func _physics_process(_delta) -> void:
+	move_and_slide()
+
+func _body_entered(body : Node2D) -> void:
+	body.velocity.x = speed * 2 * direction * -1
+	body.velocity.y = -speed
+func _wall_entered(_nothing) -> void:
+	queue_free()

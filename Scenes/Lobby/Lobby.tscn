@@ -172,7 +172,8 @@ script = ExtResource("3_qy7bc")
 TEST = ExtResource("4_2dfve")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1460861219]
-position = Vector2(0, -7.6293945e-06)
+z_index = 3
+position = Vector2(-6.1035156e-05, -7.6293945e-06)
 rotation = -0.0040706396
 sprite_frames = SubResource("SpriteFrames_aghgu")
 autoplay = "default"
@@ -183,9 +184,49 @@ speed_scale = 3.0
 shape = SubResource("CircleShape2D_hqh25")
 
 [node name="Car" type="CharacterBody2D" parent="." unique_id=1202928191]
+z_index = 10
+position = Vector2(8955, 0)
 script = ExtResource("13_pk7kb")
 metadata/_custom_type_script = "uid://di1yp5wbgfahf"
 
 [node name="Car2" type="CharacterBody2D" parent="." unique_id=655825057]
+z_index = 10
+position = Vector2(8955, 0)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car3" type="CharacterBody2D" parent="." unique_id=390590267]
+z_index = 10
+position = Vector2(8564, 0)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car4" type="CharacterBody2D" parent="." unique_id=2068551321]
+z_index = 10
+position = Vector2(8564, 0)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car5" type="CharacterBody2D" parent="." unique_id=1584637382]
+z_index = 10
+position = Vector2(8816, -153)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car6" type="CharacterBody2D" parent="." unique_id=1138801816]
+z_index = 10
+position = Vector2(8816, -153)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car7" type="CharacterBody2D" parent="." unique_id=325134933]
+z_index = 10
+position = Vector2(8816, 5)
+script = ExtResource("13_pk7kb")
+metadata/_custom_type_script = "uid://di1yp5wbgfahf"
+
+[node name="Car8" type="CharacterBody2D" parent="." unique_id=1303945378]
+z_index = 10
+position = Vector2(8816, 5)
 script = ExtResource("13_pk7kb")
 metadata/_custom_type_script = "uid://di1yp5wbgfahf"

@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bbp13fc5trd3u"]
+[gd_scene format=3 uid="uid://bbp13fc5trd3u"]
 
-[ext_resource type="Script" uid="uid://bxjl61umx10xr" path="res://Scripts/Projectiles/Projectile Spawner/projectile_spawner.gd" id="1_841er"]
+[ext_resource type="Script" uid="uid://bxjl61umx10xr" path="res://Scripts/Projectiles/Projectile Spawner/ProjectileSpawner.gd" id="1_841er"]
 
-[node name="ProjectileSpawner" type="MultiplayerSpawner"]
+[node name="ProjectileSpawner" type="MultiplayerSpawner" unique_id=1563063404]
 spawn_path = NodePath(".")
 script = ExtResource("1_841er")
