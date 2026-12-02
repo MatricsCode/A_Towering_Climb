@@ -13,20 +13,24 @@ func _helper_ready():
 	nodes.get("detector").half_on_ground.connect(_on_ground)
 	nodes.get("detector").on_wall.connect(_on_wall)
 
+func _physics_process(_delta):
+	player.velocity.x -= data[1] * player._get_sprite_rotation()
+	
+	if player.velocity.x > -50 and player.velocity.x < 50:
+		_switch_back()
+
 func _on_ground(is_true : bool):
 	if !is_true:
 		return
-	
-	player.current_state = player.States.GROUND
-	player.main_vars.other_vars.can_switch = true
-	player.main_vars.other_vars.ability_overide = false
-	queue_free()
+	player.position.x -= data[0] * player._get_sprite_rotation() * 0.05
+	_switch_back()
 func _on_wall(is_true : bool):
 	if !is_true:
 		pass
 	
-	player.position.x -= 5 * player._get_sprite_rotation()
+	_switch_back()
+func _switch_back():
 	player.current_state = player.States.GROUND
-	player._switch_timeout(0.05)
+	player.main_vars.other_vars.can_switch = true
 	player.main_vars.other_vars.ability_overide = false
 	queue_free()
