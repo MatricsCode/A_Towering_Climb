@@ -89,8 +89,8 @@ func _ready():
 	# Here it sets up it's appearance
 	appearance["color"] = COLORS[randi_range(0, COLORS.size()-1)]
 	nodes.get("sprite").play(str(appearance["color"], "Idle"))
-	
-	hop_tweener = get_tree().create_tween()
+	nodes.get("hop_timer").stop()
+	nodes.get("hop_timer").timeout.emit()
 	
 	is_active = true
 
@@ -140,8 +140,6 @@ func _hop_execute():
 	hopping_vars.set("is_hopping", true)
 	
 	_change_direction(hopping_vars.get("direction")*-1)
-	
-	hop_tweener.kill()
 	
 	hop_tweener = get_tree().create_tween()
 	hop_tweener.set_ease(Tween.EASE_IN)

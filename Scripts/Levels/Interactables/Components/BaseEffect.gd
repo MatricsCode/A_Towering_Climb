@@ -4,6 +4,8 @@ class_name Effect
 @export var interactable : Interactable = null
 @export var nodes : Dictionary[String, Node]
 
+var active = false
+
 func _ready():
 	interactable.player_entered.connect(_player_entered)
 	interactable.player_exited.connect(_player_exited)

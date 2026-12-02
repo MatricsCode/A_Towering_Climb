@@ -9,8 +9,9 @@ func _player_entered(player : Player):
 	var effect_amount = _check_abilities(player)
 	
 	if effect_amount < 10:
-		var node_name = effects.get(_check_abilities(player)).name
-		effects.get(_check_abilities(player)).set_process_mode(PROCESS_MODE_INHERIT)
+		var effect = effects.get(effect_amount)
+		effect.set_process_mode(PROCESS_MODE_INHERIT)
+		effect.active = true
 
 func _turn_invisible():
 	area.set_collision_mask_value(1,false)

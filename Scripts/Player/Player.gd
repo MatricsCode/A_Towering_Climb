@@ -7,7 +7,7 @@ signal switched(new_state : int)
 signal update_source()
 @warning_ignore("unused_signal") signal reset_abilities()
 signal reset_variables()
-@warning_ignore("unused_signal") signal add_helper(helper_script : HelperScript)
+@warning_ignore("unused_signal") signal add_helper(helper_script : HelperScript, data : Array)
 signal change_main_vars()
 
 @export var player_source : PlayerSource
