@@ -1,22 +1,13 @@
 extends Effect
 
-var slip_time := 5
+const BEANSLIP_HELPER = preload("uid://divido06nj2lw")
 
 func _effect_ready():
 	nodes.get("sprite").play("spilled")
+	interactable.area.body_entered.connect(_no_ability_player_entered)
 
-func _player_entered(player : Player):
-	player.current_state = player.States.OVERIDDEN
-	var new_pos := Vector2.ZERO
-	
-	if player.position.x > interactable.position.x:
-		pass
-	else:
-		pass
-	
-	var tween = get_tree().create_tween()
-	
-	
-	tween.tween_property(player, "position", new_pos, slip_time)
-func _player_exited(player : Player):
-	pass
+func _player_entered(_player : Player):
+	interactable.sprite.play("spilled")
+
+func _no_ability_player_entered(player : Player):
+	player.add_helper.emit(BEANSLIP_HELPER)

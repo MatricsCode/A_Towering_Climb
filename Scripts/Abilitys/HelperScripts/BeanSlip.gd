@@ -1,7 +1,4 @@
-extends Node
-
-var player : Player
-var nodes := {}
+extends HelperScript
 
 func _ready():
 	pass

@@ -6,3 +6,12 @@ var reset_vars : Array
 
 func _player_entered(player : Player):
 	player.start_ability.emit(SCRIPT, [])
+	
+	interactable.area.queue_free()
+	interactable.sprite.queue_free()
+	
+	nodes.get("collected").emitting = true
+	
+	await nodes.get("collected").finished
+	
+	interactable.queue_free()
