@@ -16,7 +16,6 @@ func _ability_ready():
 		active = false
 		_switch_to_state(false, player.States.CLIMB, "Glide"))
 
-
 func _physics_process(_delta):
 	if (player.current_state != activation_state and player.current_state != player.States.ABILITY 
 		or player.main_vars.other_vars.ability_overide):
@@ -57,12 +56,6 @@ func _glide():
 	
 	turn()
 
-func turn():
-	if player.velocity.x > 0:
-		sprite.flip_h = false
-	elif player.velocity.x < 0:
-		sprite.flip_h = true
-
 func _air_movement():
 	var direction = Input.get_axis(player.inputs.Left, player.inputs.Right)
 	var movement_direction : int
@@ -85,3 +78,8 @@ func _air_movement():
 		player.velocity.x += 25 * direction * increased_power
 	
 	player.velocity.x = clamp(player.velocity.x, -player.main_vars.ground_vars.speed, player.main_vars.ground_vars.speed)
+func turn():
+	if player.velocity.x > 0:
+		sprite.flip_h = false
+	elif player.velocity.x < 0:
+		sprite.flip_h = true

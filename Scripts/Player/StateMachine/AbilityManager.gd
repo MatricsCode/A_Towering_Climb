@@ -5,8 +5,6 @@ extends Node
 @export var detectors : Node2D
 @export var particle_effects : Node2D
 
-var double_abilities := {}
-
 func _ready():
 	player.update_source.connect(_update)
 	
@@ -20,22 +18,15 @@ func _update():
 	for i in get_children():
 		i.queue_free()
 	
-	await get_tree().create_timer(0.01).timeout
+	await get_tree().create_timer(0.05).timeout
 	
 	_add_ability(player.player_source.main_ability, "Main")
 	for script in player.player_source.passive_abilities:
 		_add_ability(script, "Passive")
 	_add_ability(player.player_source.secret_ability, "Secret")
 	
-	var to_delete := []
-	
-	for i in get_children():
-		if i.name.contains("2"):
-			to_delete.append(i)
-	
-	for i in get_children():
-		if to_delete.has(i):
-			i.queue_free()
+	_sort_abilities()
+
 
 func _add_ability(script : Script, ability_type : String):
 	var ability = Ability.new()
@@ -66,3 +57,39 @@ func _add_ability(script : Script, ability_type : String):
 	add_child(ability)
 	
 	ability.name = ability_name
+
+## This is most definetly the most overcomplicated system in my entire game (to date) 
+## but I don't have the headroom to make it preaty right now. First make it work, then look away!
+func _sort_abilities():
+	var kill_list := []
+	
+	var current_ability_scripts := []
+	var current_ability_nodes := []
+	var scripts_to_delete := []
+	
+	for nodes in get_children():
+		current_ability_scripts.append(nodes.get_script())
+		current_ability_nodes.append(nodes)
+	
+	for script in current_ability_scripts:
+		if current_ability_scripts.count(script) > 1 && !scripts_to_delete.has(script):
+			scripts_to_delete.append(script)
+	
+	var delete_index = []
+	
+	for script in scripts_to_delete:
+		var first_index = current_ability_scripts.find(script)
+		var index_count = 0
+		for y in current_ability_scripts:
+			if y == script && index_count != first_index:
+				delete_index.append(index_count)
+			index_count += 1
+	
+	for i in delete_index:
+		kill_list.append(current_ability_nodes.get(i))
+		current_ability_scripts.remove_at(i)
+		current_ability_nodes.remove_at(i)
+	
+	for node in kill_list:
+		node.queue_free()
+	
