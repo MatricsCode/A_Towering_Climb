@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://clix5xqay4du2" path="res://Scripts/Abilitys/PassiveAbilities/BeanOpener.gd" id="2_wsh7b"]
 [ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/PassiveAbilities/BeanSpill.gd" id="3_3i5gf"]
 [ext_resource type="Script" uid="uid://43xq3swqbxdi" path="res://Scripts/Abilitys/MainAbilities/BeanThrow.gd" id="4_kggwm"]
-[ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Wiggle.gdshader" id="5_b5l4q"]
+[ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Circle.gdshader" id="5_kggwm"]
 [ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="6_cdgv2"]
 [ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="7_3i5gf"]
 [ext_resource type="Script" uid="uid://dnmg5xdc8i5qc" path="res://Scripts/Levels/Interactables/Beans/Eaten.gd" id="7_k0rx5"]
@@ -13,10 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://cwwdbeturt22m" path="res://Art/Markers/Beans.png" id="11_kggwm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nswjj"]
-shader = ExtResource("5_b5l4q")
+shader = ExtResource("5_kggwm")
 shader_parameter/position_x = 25.0
 shader_parameter/position_y = 25.0
-shader_parameter/offset_x = 2.0
+shader_parameter/offset_x = 4.0
 shader_parameter/offset_y = 2.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wi6eu"]
@@ -99,7 +99,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqh25"]
-radius = 36.345562
+radius = 54.00926
 
 [sub_resource type="Curve" id="Curve_b5l4q"]
 _data = [Vector2(0, 1), 0.0, -1.6887643, 0, 0, Vector2(1, 0), -3.877901, 0.0, 0, 0]
@@ -140,7 +140,7 @@ metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099315335]
 material = SubResource("ShaderMaterial_nswjj")
-position = Vector2(0, -200)
+position = Vector2(0, -129)
 sprite_frames = SubResource("SpriteFrames_hqh25")
 animation = &"idle"
 autoplay = "idle"
@@ -150,6 +150,7 @@ speed_scale = 3.0
 [node name="Area2D" type="Area2D" parent="." unique_id=176521851]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=275128021]
+position = Vector2(0, -129)
 shape = SubResource("CircleShape2D_hqh25")
 
 [node name="Eaten" type="Node" parent="." unique_id=404004818 node_paths=PackedStringArray("interactable", "nodes")]
@@ -177,15 +178,6 @@ nodes = {
 "sprite": NodePath("../AnimatedSprite2D")
 }
 metadata/_custom_type_script = "uid://c3tn80405xpof"
-
-[node name="Label" type="Label" parent="." unique_id=1439095113]
-visible = false
-offset_left = -10.0
-offset_top = -114.0
-offset_right = 30.0
-offset_bottom = -69.0
-theme_override_font_sizes/font_size = 32
-text = "E"
 
 [node name="Collected" type="GPUParticles2D" parent="." unique_id=750670874]
 emitting = false

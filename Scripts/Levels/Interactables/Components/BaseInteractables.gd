@@ -1,8 +1,8 @@
 extends Node2D
 class_name Interactable
 
-signal player_entered(body : Player)
-signal player_exited(body : Player)
+signal player_entered(body : Player, ability : Node)
+signal player_exited(body : Player, ability : Node)
 
 @export_group("Main")
 ## All of the different Scripts which cause this interactable be interacted with go here.

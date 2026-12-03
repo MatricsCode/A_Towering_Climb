@@ -78,7 +78,7 @@ func _switch_to_state(overide := true, new_state := 0, additional := ""):
 	#
 	#return scanner
 
-func _signal_ability(ability : Script, data : Array):
+func _signal_ability(_ability : Script, data : Array):
 	pass
 
 func _reset_ability():

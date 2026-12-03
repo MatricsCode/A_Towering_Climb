@@ -13,7 +13,8 @@ func _effect_ready():
 
 func _player_entered(player : Player):
 	if spilled: _stick_player(player)
-	else: nodes.get("sprite").play("Emptying")
+	else: 
+		nodes.get("sprite").play("Emptying")
 func _player_exited(player : Player):
 	if spilled: _unstick_player(player)
 

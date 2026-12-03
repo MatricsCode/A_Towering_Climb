@@ -18,7 +18,7 @@ func _update():
 	for i in get_children():
 		i.queue_free()
 	
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.1).timeout
 	
 	_add_ability(player.player_source.main_ability, "Main")
 	for script in player.player_source.passive_abilities:
@@ -92,4 +92,3 @@ func _sort_abilities():
 	
 	for node in kill_list:
 		node.queue_free()
-	

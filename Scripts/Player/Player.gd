@@ -126,6 +126,7 @@ func _switch_ground(new_state : States, additional := ""):
 	
 	if new_state == States.AIR:
 		if additional == "Jump":
+			particle_effects.start.emit("Jumping")
 			air._jump()
 		elif additional == "Fall":
 			air._coyote_time()
@@ -151,10 +152,12 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		velocity = Vector2.ZERO
 		current_state = States.OVERIDDEN
 		
+		particle_effects.stop.emit("Jumping")
+		particle_effects.start.emit("Landing")
+		
 		await get_tree().create_timer(crouch_time).timeout
 		animations.overide = false
 		
-		_reset_main_vars()
 	
 	_reset_main_vars()
 	

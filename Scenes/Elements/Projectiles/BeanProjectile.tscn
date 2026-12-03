@@ -80,7 +80,7 @@ radius = 50.0
 [node name="BeansProjectile" type="CharacterBody2D" unique_id=1887183688 node_paths=PackedStringArray("nodes")]
 script = ExtResource("1_3erua")
 nodes = {
-"body_collision": NodePath("PlayerCollision"),
+"body_area": NodePath("PlayerCollision"),
 "sprite": NodePath("AnimatedSprite2D"),
 "wall_area": NodePath("WallCollision")
 }
@@ -89,7 +89,7 @@ metadata/_custom_type_script = "uid://dkeltefg04d8w"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=435403564]
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_hqh25")
-frame_progress = 0.45080927
+frame_progress = 0.94116145
 speed_scale = 3.0
 
 [node name="PlayerCollision" type="Area2D" parent="." unique_id=2029457556]

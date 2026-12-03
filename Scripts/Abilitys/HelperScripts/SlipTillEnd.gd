@@ -30,6 +30,8 @@ func _on_wall(is_true : bool):
 	
 	_switch_back()
 func _switch_back():
+	await get_tree().create_timer(data[2])
+	
 	player.current_state = player.States.GROUND
 	player.main_vars.other_vars.can_switch = true
 	player.main_vars.other_vars.ability_overide = false
