@@ -11,6 +11,8 @@ var current_state := false
 var active := false
 var did_switch := false
 
+var increased_power : float = 1.0 ## Variable for passive abilities, which can have more than 1 instance
+
 func _ready():
 	player.start_ability.connect(func(ability : Script, data : Array):
 		if ability != self.get_script():

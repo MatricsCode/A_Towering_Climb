@@ -1,7 +1,7 @@
 extends Projectile
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func projectile_ready() -> void:
+func _projectile_ready() -> void:
 	var player_source : PlayerSource 
 	player_source = data[0]
 	
@@ -10,6 +10,7 @@ func projectile_ready() -> void:
 	
 	
 	nodes.get("sprite").play(sprite_name)
+	nodes.get("sprite").visible = true
 	
 	if direction == -1:
 		nodes.get("sprite").flip_h = true

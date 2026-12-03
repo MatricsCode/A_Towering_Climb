@@ -44,6 +44,7 @@ func _ready():
 		is_playing = false)
 	
 	Steam.initRelayNetworkAccess()
+	
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)
 	Steam.join_requested.connect(_on_join_request)
@@ -141,6 +142,9 @@ func _player_inputs():
 		_spawn_player.rpc(4, Steam.getSteamID())
 		local_spawned_players.append(4)
 
+func _send_data(player : Player, is_ready : bool):
+	_send_data_rpc.rpc(player, is_ready)
+
 @rpc("authority", "call_local", "reliable")func _spawn_player(input_number, steam_ID):
 	Signals.add_player.emit(input_number, steam_ID)
 @rpc("authority", "call_local", "reliable") func _start_game():
@@ -149,22 +153,6 @@ func _player_inputs():
 	Signals.peer_joined.emit(ID)
 @rpc("authority", "call_local", "reliable") func _peer_left(ID : int):
 	Signals.peer_left.emit(ID)
-
-#@rpc("any_peer", "call_local", "reliable")
-#func _peer_ready(player_prefabs : Array):
-	#var ID = Steam.getSteamID()
-	#
-	#if player_prefabs.size() == 0:
-		#GlobalScript.peers_ready.erase(ID)
-		#Signals.peer_waiting.emit(ID)
-		#return
-	#
-	#GlobalScript.peers_ready.append(ID)
-	#GlobalScript.players[Steam.getSteamID()] = player_prefabs
-	#Signals.readied_peer.emit(ID)
-
-func _send_data(player : Player, is_ready : bool):
-	_send_data_rpc.rpc(player, is_ready)
 
 @rpc("any_peer", "call_local", "reliable")
 func _send_data_rpc(player : Player, is_ready : bool):

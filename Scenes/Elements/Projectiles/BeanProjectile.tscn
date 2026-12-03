@@ -1,3 +1,106 @@
 [gd_scene format=3 uid="uid://braksrjkmjujf"]
 
-[node name="Beans" type="Node2D" unique_id=1238970518]
+[ext_resource type="Script" uid="uid://c26aaek6yy8qu" path="res://Scripts/Projectiles/BeanProjectile.gd" id="1_3erua"]
+[ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="1_k0apo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3erua"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(0, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ujc"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(86, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2bwp"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(172, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avvar"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(258, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jys8i"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(344, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjiup"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(430, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw0ux"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(516, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4snm7"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(602, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jwgi"]
+atlas = ExtResource("1_k0apo")
+region = Rect2(688, 0, 86, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3erua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ujc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2bwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avvar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jys8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjiup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw0ux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4snm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jwgi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3erua"]
+radius = 50.0
+
+[node name="BeansProjectile" type="CharacterBody2D" unique_id=1887183688 node_paths=PackedStringArray("nodes")]
+script = ExtResource("1_3erua")
+nodes = {
+"body_collision": NodePath("PlayerCollision"),
+"sprite": NodePath("AnimatedSprite2D"),
+"wall_area": NodePath("WallCollision")
+}
+metadata/_custom_type_script = "uid://dkeltefg04d8w"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=435403564]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_hqh25")
+frame_progress = 0.45080927
+speed_scale = 3.0
+
+[node name="PlayerCollision" type="Area2D" parent="." unique_id=2029457556]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision" unique_id=546343175]
+shape = SubResource("CircleShape2D_3erua")
+
+[node name="WallCollision" type="Area2D" parent="." unique_id=772457285]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCollision" unique_id=534891177]
+shape = SubResource("CircleShape2D_3erua")

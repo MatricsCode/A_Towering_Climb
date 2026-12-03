@@ -18,6 +18,11 @@ func _start_emitting(emitter : String, data : Array):
 	emitters.get(emitter).emitting = true
 	if data.size() > 0:
 		print("Array Recieved")
+	
+	if emitter == "Effects":
+		emitters.get("Effects").texture = data[0]
+	
+	emitters.get(emitter).emitting = true
 func _stop_emitting(emitter : String, data : Array):
 	emitters.get(emitter).emitting = false
 	if data.size() > 0:

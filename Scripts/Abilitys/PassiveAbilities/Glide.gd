@@ -57,7 +57,7 @@ func _glide():
 		if (direction == player.main_vars.air_vars.movement_direction and 
 			player.main_vars.air_vars.movement_direction != 0 and 
 			player.velocity.x * direction <= player.main_vars.ground_vars.speed):
-				player.velocity.x = player.main_vars.ground_vars.speed * direction
+				player.velocity.x = player.main_vars.ground_vars.speed * direction * increased_power
 		
 		elif direction != player.main_vars.air_vars.movement_direction and direction != 0:
 			player.velocity.x = lerp(player.velocity.x, 
@@ -68,7 +68,7 @@ func _glide():
 	
 	air_movement.call()
 	sprite.play("glide")
-	player.velocity.y = min_gliding_speed
+	player.velocity.y = min_gliding_speed / increased_power
 	
 	turn()
 

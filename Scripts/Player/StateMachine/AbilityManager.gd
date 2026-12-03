@@ -5,12 +5,9 @@ extends Node
 @export var detectors : Node2D
 @export var particle_effects : Node2D
 
-var main : Script
-var passive : Array[Script]
-var secret : Script
+var double_abilities := {}
 
 func _ready():
-	_update()
 	player.update_source.connect(_update)
 	
 	Signals.lobby_start_game.connect(func():
@@ -26,9 +23,19 @@ func _update():
 	await get_tree().create_timer(0.01).timeout
 	
 	_add_ability(player.player_source.main_ability, "Main")
-	for ability in player.player_source.passive_abilities:
-		_add_ability(ability, "Passive")
+	for script in player.player_source.passive_abilities:
+		_add_ability(script, "Passive")
 	_add_ability(player.player_source.secret_ability, "Secret")
+	
+	var to_delete := []
+	
+	for i in get_children():
+		if i.name.contains("2"):
+			to_delete.append(i)
+	
+	for i in get_children():
+		if to_delete.has(i):
+			i.queue_free()
 
 func _add_ability(script : Script, ability_type : String):
 	var ability = Ability.new()
@@ -53,8 +60,9 @@ func _add_ability(script : Script, ability_type : String):
 		if search_dict.values().get(i) == script:
 			ability_name = search_dict.keys().get(i)
 	
+	ability.increased_power = player.player_source.passive_abilities.count(script)
+	
+	
 	add_child(ability)
 	
 	ability.name = ability_name
-
-# pass

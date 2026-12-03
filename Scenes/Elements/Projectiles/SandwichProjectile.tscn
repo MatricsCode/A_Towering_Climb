@@ -136,6 +136,7 @@ nodes = {
 metadata/_custom_type_script = "uid://dkeltefg04d8w"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1189257458]
+visible = false
 sprite_frames = SubResource("SpriteFrames_g7352")
 animation = &"Climber"
 autoplay = "Climber"
@@ -158,6 +159,3 @@ shape = SubResource("CircleShape2D_if25b")
 replication_config = SubResource("SceneReplicationConfig_if25b")
 
 [node name="Timer" type="Timer" parent="." unique_id=1287496310]
-
-[connection signal="body_entered" from="PlayerCollision" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="WallCollision" to="." method="_on_area_2d_body_entered"]

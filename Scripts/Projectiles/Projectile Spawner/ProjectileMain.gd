@@ -11,7 +11,7 @@ func _ready() -> void:
 	velocity.x = direction * speed
 	await get_tree().create_timer(0.1).timeout
 	
-	projectile_ready()
+	_projectile_ready()
 	
 	nodes.get("body_area").body_entered.connect(_body_entered)
 	nodes.get("body_area").body_exited.connect(_body_exited)
@@ -19,7 +19,7 @@ func _ready() -> void:
 	nodes.get("wall_area").body_entered.connect(_wall_entered)
 	nodes.get("wall_area").body_exited.connect(_wall_exited)
 
-func projectile_ready() -> void:
+func _projectile_ready() -> void:
 	pass
 
 func _body_entered(body : Node2D) -> void:

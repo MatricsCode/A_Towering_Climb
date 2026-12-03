@@ -9,14 +9,18 @@ var timer : Timer
 func _ability_ready():
 	timer = Timer.new()
 	timer.wait_time = 5
+	timer.one_shot = true
 	add_child(timer)
+	
+	can_throw = true
+	particle_effects.start.emit("Effects", [preload("uid://cjg64eyyotllh")])
+	
 	timer.timeout.connect(func(): 
 		can_throw = true
-		player._status_effect_update(true, IMAGE))
-	timer.start()
+		particle_effects.start.emit("Effects", [preload("uid://cjg64eyyotllh")]))
 
 func _physics_process(_delta):
-	if Input.is_action_pressed(player.inputs.get("Ability")) && can_throw:
+	if Input.is_action_pressed(player.inputs.get("Ability")) && can_throw && !player.main_vars.other_vars.ability_overide:
 		timer.start()
 		can_throw = false
 		player._status_effect_update(true)
