@@ -42,7 +42,7 @@ var ID
 var main_vars = { ## Main variables
 	"ground_vars" : {"speed" : 600},
 	"air_vars" : {"jump_strength" : 1250, "jump_increase" : 1, 
-		"gravity" : 0, "gravity_increase" : 2, "movement_direction" : 0},
+		"gravity" : 0, "gravity_increase" : 2},
 	"climbing_vars" : {"climbing_speed" : 300},
 	
 	"other_vars" : {"can_switch" : true, "ability_overide" : false, "camera_follow" : true},}

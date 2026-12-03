@@ -25,7 +25,7 @@ func _physics_process(_delta):
 	elif player.current_state == activation_state or player.current_state == player.States.ABILITY:
 		current_state = true
 	
-	if player.velocity.y < min_gliding_speed:
+	if player.velocity.y < min_gliding_speed / increased_power:
 		return
 	
 	if !active and Input.is_action_pressed(player.inputs.Jump):
@@ -51,22 +51,7 @@ func _physics_process(_delta):
 		#_overide(false)
 
 func _glide():
-	var air_movement = func air_movement():
-		var direction = Input.get_axis(player.inputs.Left, player.inputs.Right)
-		
-		if (direction == player.main_vars.air_vars.movement_direction and 
-			player.main_vars.air_vars.movement_direction != 0 and 
-			player.velocity.x * direction <= player.main_vars.ground_vars.speed):
-				player.velocity.x = player.main_vars.ground_vars.speed * direction * increased_power
-		
-		elif direction != player.main_vars.air_vars.movement_direction and direction != 0:
-			player.velocity.x = lerp(player.velocity.x, 
-				player.main_vars.ground_vars.speed * direction, 0.1)
-		
-		elif direction == 0 and player.velocity.x != 0:
-			player.velocity.x = lerpf(player.velocity.x, 0.0, 0.01)
-	
-	air_movement.call()
+	_air_movement()
 	sprite.play("glide")
 	player.velocity.y = min_gliding_speed / increased_power
 	
@@ -78,61 +63,25 @@ func turn():
 	elif player.velocity.x < 0:
 		sprite.flip_h = true
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	#if player.is_on_floor() and in_action:
-		#reset()
-	#
-	#elif Input.is_action_pressed("Jump") and player.current_state == activation_state and player.velocity.y > min_gliding_speed:
-		#overide()
-		#player.velocity.y = lerp(player.velocity.y, float(min_gliding_speed), 0.002)
-	#
-	#elif in_action and Input.is_action_pressed("Jump"):
-		#$"../../Sprite".play("glide")
-		#player.main_vars.air_vars.gravity += 1
-		#player.velocity.y += 1
-		#
-		#air_movement()
-		#
-		#turn()
-	#
-	#elif in_action:
-		#reset()
-#
-#func air_movement():
-	#var direction = Input.get_axis("Left", "Right")
-	#var current_direction = 0
-	#
-	#
-	#if player.velocity.x == 0:
-		#current_direction = 0
-	#elif player.velocity.x > 0:
-		#current_direction = 1
-	#elif player.velocity.x < 0:
-		#current_direction = -1
-	#
-	#if direction == current_direction:
-		#player.velocity.x = lerp(player.velocity.x, player.main_vars.ground_vars.speed * direction, 0.3)
-	#elif direction != current_direction:
-		#player.velocity.x = lerp(player.velocity.x, player.main_vars.ground_vars.speed * direction, 0.05)
+func _air_movement():
+	var direction = Input.get_axis(player.inputs.Left, player.inputs.Right)
+	var movement_direction : int
+	
+	if player.velocity.x < 0:
+		movement_direction = -1
+	elif player.velocity.x > 0:
+		movement_direction = 1
+	else:
+		movement_direction = 0
+	
+	if direction == 0:
+		if player.velocity.x > -50 and player.velocity.x < 50:
+			player.velocity.x = 0
+		else:
+			player.velocity.x -= 25 * movement_direction
+	elif direction == movement_direction:
+		player.velocity.x += 50 * direction * increased_power
+	elif direction != movement_direction:
+		player.velocity.x += 25 * direction * increased_power
+	
+	player.velocity.x = clamp(player.velocity.x, -player.main_vars.ground_vars.speed, player.main_vars.ground_vars.speed)
