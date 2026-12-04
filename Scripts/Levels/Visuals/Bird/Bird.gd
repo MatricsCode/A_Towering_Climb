@@ -89,8 +89,9 @@ func _ready():
 	# Here it sets up it's appearance
 	appearance["color"] = COLORS[randi_range(0, COLORS.size()-1)]
 	nodes.get("sprite").play(str(appearance["color"], "Idle"))
+	nodes.get("hop_timer").stop()
+	nodes.get("hop_timer").timeout.emit()
 	
-	hop_tweener = get_tree().create_tween()
 	is_active = true
 
 func _physics_process(_delta):
@@ -160,8 +161,6 @@ func _hop_measure():
 	var jump_position := Vector2(position.x + randf_range(25.0,300.0) * hopping_vars.get("direction"), position.y)
 	
 	jump_position.x = clamp(jump_position.x, minimum_horizontal, maximum_horizontal)
-	
-	print(jump_position)
 	
 	hopping_vars.set("end_point", jump_position)
 	

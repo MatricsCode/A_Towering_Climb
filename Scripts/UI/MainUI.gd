@@ -15,8 +15,11 @@ func _ready():
 	lobby_UI.visible = false
 	settings_UI.visible = false
 	
+	multiplayer_button.grab_focus()
+	
 	multiplayer_button.pressed.connect(func(): 
 		lobby_UI.visible = true
+		lobby_UI.host_button.grab_focus()
 		main_UI.visible = false
 		Signals.respawn_buttons.emit())
 	

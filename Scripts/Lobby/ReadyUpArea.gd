@@ -32,6 +32,8 @@ func _physics_process(_delta):
 		_make_ready(local_players_present.get(2))
 	elif Input.is_action_just_pressed("P3_Interact") and local_players_present.keys().has(3):
 		_make_ready(local_players_present.get(3))
+	elif Input.is_action_just_pressed("P4_Interact") and local_players_present.keys().has(4):
+		_make_ready(local_players_present.get(4))
 
 func _make_ready(player : Player):
 	player._status_effect_update(true, TEST)

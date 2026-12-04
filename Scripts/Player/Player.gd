@@ -2,9 +2,13 @@ extends CharacterBody2D
 class_name Player
 
 signal start()
-signal update_source()
 signal switched(new_state : int)
-signal reset_abilities()
+@warning_ignore("unused_signal") signal start_ability(ability : Script, data : Array)
+signal update_source()
+@warning_ignore("unused_signal") signal reset_abilities()
+signal reset_variables()
+@warning_ignore("unused_signal") signal add_helper(helper_script : HelperScript, data : Array)
+signal change_main_vars()
 
 @export var player_source : PlayerSource
 
@@ -13,6 +17,7 @@ signal reset_abilities()
 @export var detectors : Node2D
 @export var animations : Node
 @export var sound_effects : AudioStreamPlayer
+@export var particle_effects : Node2D
 @export_subgroup("UI tags")
 @export var steam_name : Label
 @export var status_image : TextureRect
@@ -37,10 +42,10 @@ var ID
 var main_vars = { ## Main variables
 	"ground_vars" : {"speed" : 600},
 	"air_vars" : {"jump_strength" : 1250, "jump_increase" : 1, 
-		"gravity" : 0, "gravity_increase" : 2, "movement_direction" : 0},
+		"gravity" : 0, "gravity_increase" : 2},
 	"climbing_vars" : {"climbing_speed" : 300},
 	
-	"other_vars" : {"can_switch" : true, "ability_overide" : false},}
+	"other_vars" : {"can_switch" : true, "ability_overide" : false, "camera_follow" : true},}
 
 var main_vars_reset = []
 
@@ -108,44 +113,8 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 			print(new_state))
 
 func _physics_process(_delta):  ## Runs every physics frames
-	#GlobalScript.player_attributes.get(ID)["Position"] = position
-	#
-	#if wall_detector.touching_wall():
-		#set_collision_layer_value(2,true)
-	#else:
-		#set_collision_layer_value(2,false)
-	
 	if not is_multiplayer_authority():
 		return ## Checks if you are this player, and grants/denies you control acordingly
-	
-	#if Input.is_action_just_pressed("Dev1"):
-		#Signals.text_popup.emit("[wave][color=white]Yea!", position)
-	
-	#match current_state:
-		#States.GROUND:
-			#ground()
-		#States.AIR:
-			#air()
-		#States.CLIMB:
-			#climb()
-		#States.PAUSED:
-			#paused()
-		#States.OVERIDDEN:
-			#overidden()
-		#States.EMPTY:
-			#pass
-		#_:
-			#printerr("A unidentified state has been entered")
-	
-	#if camera_changing.is_running() == false and current_state != States.PAUSED:
-		#camera_move()
-	#
-	#if shaking_camera != 0:
-		#camera_shake(shaking_camera)
-	#
-	#if shaking_camera == 0:
-		#cam.offset = lerp(cam.offset, Vector2.ZERO, 0.002)
-	
 	
 	GlobalScript.player_positions.set(self, position)
 	move_and_slide()
@@ -157,6 +126,7 @@ func _switch_ground(new_state : States, additional := ""):
 	
 	if new_state == States.AIR:
 		if additional == "Jump":
+			particle_effects.start.emit("Jumping")
 			air._jump()
 		elif additional == "Fall":
 			air._coyote_time()
@@ -182,10 +152,12 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		velocity = Vector2.ZERO
 		current_state = States.OVERIDDEN
 		
+		particle_effects.stop.emit("Jumping")
+		particle_effects.start.emit("Landing")
+		
 		await get_tree().create_timer(crouch_time).timeout
 		animations.overide = false
 		
-		_reset_main_vars()
 	
 	_reset_main_vars()
 	
@@ -282,6 +254,26 @@ func _reset_main_vars(key : int = -1): ## 0 = Ground, 1 = Air, 2 = Climb
 			
 			
 			current_item += 1
+	
+	reset_variables.emit()
+func _change_main_vars(variable : String, new_value : Variant):
+	var count := 0
+	var found := false
+	
+	for dict : Dictionary in main_vars:
+		if found:
+			return
+		
+		for value : String in dict.keys():
+			count += 1
+			if value == variable:
+				dict.set(value, new_value)
+				found = true
+				return
+	
+	main_vars_reset[count] = new_value
+	
+	change_main_vars.emit()
 
 func _play_sound(sound : Resource):
 	sound_effects.stream = sound

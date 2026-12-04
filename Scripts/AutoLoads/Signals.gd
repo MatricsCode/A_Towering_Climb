@@ -35,6 +35,13 @@ extends Node2D
 @warning_ignore("unused_signal") signal start_camera_zoom_finished()
 @warning_ignore("unused_signal") signal start_anim_finished()
 
+## Data must be comprised out of 5 parts
+## Part 1 is the projectile scene itself
+## Part 2 is the position
+## Part 3 is the direction in which the projectile travels
+## part 4 is the horizonal speed at which the projectile travels
+## Part 5 is extra data (which is also stored in an array)
+@warning_ignore("unused_signal") signal spawn_projectile(data : Array)
 
 
 @warning_ignore("unused_signal") signal vignette(trans_time : float, wait_time : float)

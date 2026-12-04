@@ -43,8 +43,6 @@ func _ready():
 	Signals.lobby_left.connect(_left_lobby)
 	Signals.lobby_start_game.connect(_game_started)
 	Signals.lobby_finished_game.connect(_game_stopped)
-	
-	host_button.grab_focus()
 
 func _host_pressed():
 	Signals.vignette.emit(0.5,0.25)
@@ -110,6 +108,7 @@ func _lobby_match_list(lobbies : Array):
 		lobby_list.add_child(button)
 		
 		button.visible = false
+		#button.disabled = true
 func _search_request(new_text : String):
 	#var lobby_id = new_text.substr(2,-1)
 	

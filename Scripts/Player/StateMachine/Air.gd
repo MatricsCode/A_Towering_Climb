@@ -74,20 +74,6 @@ func _physics_process(_delta):
 	_air()
 
 func _air():
-	var air_movement = func air_movement():
-		var direction = Input.get_axis(player.inputs.Left, player.inputs.Right)
-		
-		if (direction == player.main_vars.air_vars.movement_direction and 
-			player.main_vars.air_vars.movement_direction != 0 and 
-			player.velocity.x * direction <= player.main_vars.ground_vars.speed):
-				player.velocity.x = player.main_vars.ground_vars.speed * direction
-		
-		elif direction != player.main_vars.air_vars.movement_direction and direction != 0:
-			player.velocity.x = lerp(player.velocity.x, 
-				player.main_vars.ground_vars.speed * direction, 0.1)
-		
-		elif direction == 0 and player.velocity.x != 0:
-			player.velocity.x = lerpf(player.velocity.x, 0.0, 0.05)
 	var drop = func drop():
 		if fall_speed < player.TERMINAL_VELOCITY: # Checks and adjusts the current gravity
 			fall_speed += player.main_vars.air_vars.gravity
@@ -103,7 +89,7 @@ func _air():
 	
 	if can_control:
 		player.main_vars.other_vars.ability_overide = false
-		air_movement.call()
+		_air_movement()
 	else:
 		player.velocity.x = lerpf(player.velocity.x, 0.0, 0.05)
 	drop.call()
@@ -133,3 +119,26 @@ func _input_delay(time : float):
 	can_control = false
 	await get_tree().create_timer(time).timeout
 	can_control = true
+
+func _air_movement():
+	var direction = Input.get_axis(player.inputs.Left, player.inputs.Right)
+	var movement_direction : int
+	
+	if player.velocity.x < 0:
+		movement_direction = -1
+	elif player.velocity.x > 0:
+		movement_direction = 1
+	else:
+		movement_direction = 0
+	
+	if direction == 0:
+		if player.velocity.x > -50 and player.velocity.x < 50:
+			player.velocity.x = 0
+		else:
+			player.velocity.x -= 25 * movement_direction
+	elif direction == movement_direction:
+		player.velocity.x += 50 * direction
+	elif direction != movement_direction:
+		player.velocity.x += 25 * direction
+	
+	player.velocity.x = clamp(player.velocity.x, -player.main_vars.ground_vars.speed, player.main_vars.ground_vars.speed)

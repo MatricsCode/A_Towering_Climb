@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_bov8p"]
 [ext_resource type="PackedScene" uid="uid://cbujddwjermfm" path="res://Scenes/Elements/Props/Goal.tscn" id="2_a0ufr"]
 [ext_resource type="PackedScene" uid="uid://qcca3v04ibwv" path="res://Scenes/Elements/Interactables/LiquidDrum.tscn" id="3_a0ufr"]
-[ext_resource type="PackedScene" uid="uid://b4hy0x2gtnjq6" path="res://Scenes/Elements/Props/Beans.tscn" id="4_xk1gt"]
+[ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="4_xk1gt"]
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="5_0tbu8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
@@ -53,71 +53,11 @@ text = "[wave]Hey, your going the [color=red][shake]WRONG[/shake][/color] way
 "
 scroll_active = false
 
-[node name="Label4" type="RichTextLabel" parent="Notes" unique_id=600358793]
-offset_left = 2958.0002
-offset_top = -3811.0
-offset_right = 3709.1545
-offset_bottom = -3453.1682
-rotation = -0.15118332
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-theme_override_font_sizes/bold_italics_font_size = 48
-theme_override_font_sizes/italics_font_size = 48
-theme_override_font_sizes/mono_font_size = 48
-bbcode_enabled = true
-text = "[tornado] [color=darkred] THIS IS YOUR FINAL WARNING, HEAD BACK OR PERISH IN THE OUT-OF-BOUNDS"
-scroll_active = false
-
-[node name="Label5" type="RichTextLabel" parent="Notes" unique_id=73665941]
-offset_left = -2979.0002
-offset_top = -3516.0
-offset_right = -2227.846
-offset_bottom = -3158.1682
-rotation = 0.16064431
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-theme_override_font_sizes/bold_italics_font_size = 48
-theme_override_font_sizes/italics_font_size = 48
-theme_override_font_sizes/mono_font_size = 48
-bbcode_enabled = true
-text = "[tornado] [color=darkred] THIS IS YOUR FINAL WARNING, HEAD BACK OR PERISH IN THE OUT-OF-BOUNDS"
-scroll_active = false
-
-[node name="Label7" type="RichTextLabel" parent="Notes" unique_id=1314728410]
-offset_left = -1133.0
-offset_top = -1687.0
-offset_right = -381.8457
-offset_bottom = -1329.1685
-rotation = -0.08532968
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-theme_override_font_sizes/bold_italics_font_size = 48
-theme_override_font_sizes/italics_font_size = 48
-theme_override_font_sizes/mono_font_size = 48
-bbcode_enabled = true
-text = "Oh yea, if you hold [color=black] E [/color] then you can [tornado]RAM"
-scroll_active = false
-
-[node name="Label8" type="RichTextLabel" parent="Notes" unique_id=12750366]
-offset_left = -2442.0002
-offset_top = -1405.0001
-offset_right = -1690.846
-offset_bottom = -1047.1686
-rotation = 0.14083223
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-theme_override_font_sizes/bold_italics_font_size = 48
-theme_override_font_sizes/italics_font_size = 48
-theme_override_font_sizes/mono_font_size = 48
-bbcode_enabled = true
-text = "And if you don't want to fall so fast, keep holding space [color=black] [wave]to glide"
-scroll_active = false
-
 [node name="Label9" type="RichTextLabel" parent="Notes" unique_id=835355952]
-offset_left = -499.0
-offset_top = -5265.0
-offset_right = 252.1543
-offset_bottom = -4907.1685
+offset_left = -2272.0
+offset_top = -1424.0002
+offset_right = -1520.8457
+offset_bottom = -1066.1687
 rotation = -0.038886636
 theme_override_font_sizes/normal_font_size = 48
 theme_override_font_sizes/bold_font_size = 48
@@ -145,7 +85,10 @@ text = "[tornado] [color=gold] congratulations! You made it to the top! [/color]
 scroll_active = false
 
 [node name="Beans" parent="." unique_id=446458985 instance=ExtResource("4_xk1gt")]
-position = Vector2(-762, -1441)
+position = Vector2(-590, -1293)
+
+[node name="Beans2" parent="." unique_id=1459939905 instance=ExtResource("4_xk1gt")]
+position = Vector2(-993, -1293)
 
 [node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])

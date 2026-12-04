@@ -37,10 +37,6 @@ var last_state
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	#finish_tweener = get_tree().create_tween()
-	#finish_tweener2 = get_tree().create_tween()
-	#finish_tweener3 = get_tree().create_tween()
-	
 	current_state = States.OVERIDDEN
 	
 	Signals.paused.connect(func(is_paused : bool):
@@ -54,10 +50,14 @@ func _ready():
 		current_state = States.FINISHED
 		viewing_player = winner
 		_finished(winner)
+		
 		await Signals.vignette
 		await get_tree().create_timer(1.0).timeout
 		viewing_player = player
-		current_state = States.FOLLOWING_PLAYER)
+		current_state = States.FOLLOWING_PLAYER
+		
+		cam.zoom = Vector2(0.5,0.5)
+		cam.position = indicator_center.position)
 
 func _physics_process(_delta):
 	match current_state:
@@ -127,19 +127,24 @@ func _following_player():
 	var target_x : float = 0
 	var target_y : float = 0
 	
-	if input_direction.x == 0:
-		target_x = indicator_center.position.x
-	elif input_direction.x > 0:
-		target_x = indicator_right.position.x
-	elif input_direction.x < 0:
-		target_x = indicator_left.position.x
-	
-	if input_direction.y == 0:
+	if player.main_vars.other_vars.camera_follow:
+		if input_direction.x == 0:
+			target_x = indicator_center.position.x
+		elif input_direction.x > 0:
+			target_x = indicator_right.position.x
+		elif input_direction.x < 0:
+			target_x = indicator_left.position.x
+		
+		if input_direction.y == 0:
+			target_y = indicator_center.position.y
+		elif input_direction.y > 0:
+			target_y = indicator_down.position.y
+		elif input_direction.y < 0:
+			target_y = indicator_up.position.y
+	else:
 		target_y = indicator_center.position.y
-	elif input_direction.y > 0:
-		target_y = indicator_down.position.y
-	elif input_direction.y < 0:
-		target_y = indicator_up.position.y
+		target_x = indicator_center.position.x
+	
 	
 	if target_x != cam_x or target_y != cam_y:
 		var cam_movement
@@ -156,10 +161,10 @@ func _finished(winner : Player):
 	var tweener = get_tree().create_tween()
 	tweener.set_parallel()
 	tweener.set_ease(Tween.EASE_OUT)
-	tweener.tween_property(self, "position", winner.position, 1.5)
+	tweener.tween_property(self, "position", winner.position, 0.5)
 	tweener.tween_property(cam, "position", Vector2(indicator_center.position.x,
-		indicator_center.position.y + 50) , 1.5)
-	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 1.5)
+		indicator_center.position.y + 50) , 0.5)
+	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 0.5)
 	
 	pass
 

@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://bdjgx5pmdia66"]
 
-[ext_resource type="Texture2D" uid="uid://g3go1fgefanm" path="res://Art/Markers/ClimberIcon.png" id="1_6p7o2"]
+[ext_resource type="Texture2D" uid="uid://g3go1fgefanm" path="res://Art/Markers/ClimberIcon.png" id="1_8tdi1"]
 
 [sub_resource type="Gradient" id="Gradient_6p7o2"]
 offsets = PackedFloat32Array(1)
@@ -41,9 +41,9 @@ corner_detail = 6
 [resource]
 VSlider/constants/center_grabber = 0
 VSlider/constants/grabber_offset = 0
-VSlider/icons/grabber = ExtResource("1_6p7o2")
-VSlider/icons/grabber_disabled = ExtResource("1_6p7o2")
-VSlider/icons/grabber_highlight = ExtResource("1_6p7o2")
+VSlider/icons/grabber = ExtResource("1_8tdi1")
+VSlider/icons/grabber_disabled = ExtResource("1_8tdi1")
+VSlider/icons/grabber_highlight = ExtResource("1_8tdi1")
 VSlider/icons/tick = SubResource("GradientTexture2D_b0138")
 VSlider/styles/grabber_area = SubResource("StyleBoxFlat_ouqe5")
 VSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_86a7s")

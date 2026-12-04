@@ -1,5 +1,18 @@
 extends Node
 
+const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"),
+	"Climbers Hook" : preload("uid://d1orsl3fcwm7b"), "Punch" : preload("uid://dguxchtm12cvo"),
+	"Sandwiches" : preload("uid://dm3jvtcmp62ii"), "Bean Toot" : preload("uid://43xq3swqbxdi")}
+const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
+	"DrumKey" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2"),
+	"Bean Spill" : preload("uid://1pvjkp0rf4rn")}
+const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
+	"Climber2" : preload("uid://b7mnofa2oprer"), "Baker" : preload("uid://c4txelvibyrbp")}
+const SPRITES = {"Climber" : preload("uid://c2turr7b108g7"),
+	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),}
+const THEMES = {"Climber" : preload("uid://bdjgx5pmdia66"),
+	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud")}
+
 @export var button_hover : AudioStreamPlayer
 @export var button_exited : AudioStreamPlayer
 @export var button_pressed : AudioStreamPlayer
@@ -22,6 +35,8 @@ var debug_unlock := "DEBUG"
 var paused : bool = false
 
 var no_internet := false
+
+var ability_count = 2
 
 func _ready():
 	Signals.start_anim_finished.connect(func(): can_debug = true)

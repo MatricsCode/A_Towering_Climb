@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://dp06o4fd4o2h"]
+
+[ext_resource type="Script" uid="uid://ctch4x8xi88xm" path="res://Scripts/Levels/Interactables/Beans/Beans.gd" id="1_vmle7"]
+[ext_resource type="Script" uid="uid://clix5xqay4du2" path="res://Scripts/Abilitys/SecondaryAbilities/BeanOpener.gd" id="2_wsh7b"]
+[ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/SecondaryAbilities/BeanSpill.gd" id="3_3i5gf"]
+[ext_resource type="Script" uid="uid://43xq3swqbxdi" path="res://Scripts/Abilitys/MainAbilities/BeanThrow.gd" id="4_kggwm"]
+[ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Wiggle.gdshader" id="5_b5l4q"]
+[ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="6_cdgv2"]
+[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="7_3i5gf"]
+[ext_resource type="Script" uid="uid://dnmg5xdc8i5qc" path="res://Scripts/Levels/Interactables/Beans/Eaten.gd" id="7_k0rx5"]
+[ext_resource type="Script" uid="uid://ds7yl1dce34hu" path="res://Scripts/Levels/Interactables/Beans/Spilled.gd" id="8_0ws4o"]
+[ext_resource type="Script" uid="uid://dmxd0xaqem23e" path="res://Scripts/Levels/Interactables/Beans/Collected.gd" id="9_m7hhw"]
+[ext_resource type="Texture2D" uid="uid://cwwdbeturt22m" path="res://Art/Markers/Beans.png" id="11_kggwm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nswjj"]
+shader = ExtResource("5_b5l4q")
+shader_parameter/position_x = 25.0
+shader_parameter/position_y = 25.0
+shader_parameter/offset_x = 2.0
+shader_parameter/offset_y = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi6eu"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(0, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w81i"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(86, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad6yg"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(172, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt1e6"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(258, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3ue3"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(344, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anhw2"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(430, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k5v8"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(516, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nswjj"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(602, 0, 86, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mxyu"]
+atlas = ExtResource("6_cdgv2")
+region = Rect2(688, 0, 86, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi6eu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4w81i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad6yg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt1e6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3ue3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anhw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k5v8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nswjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mxyu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3i5gf")
+}],
+"loop": 1,
+"name": &"spilled",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqh25"]
+radius = 36.345562
+
+[sub_resource type="Curve" id="Curve_b5l4q"]
+_data = [Vector2(0, 1), 0.0, -1.6887643, 0, 0, Vector2(1, 0), -3.877901, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
+curve = SubResource("Curve_b5l4q")
+
+[sub_resource type="Curve" id="Curve_cdgv2"]
+_limits = [0.0, 500.0, 0.0, 1.0]
+_data = [Vector2(0, 500), 0.0, 0.0, 0, 0, Vector2(1, 0), 95.17984, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kggwm"]
+curve = SubResource("Curve_cdgv2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqh25"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 250.0
+velocity_limit_curve = SubResource("CurveTexture_kggwm")
+gravity = Vector3(0, 98, 0)
+attractor_interaction_enabled = false
+scale_max = 1.25
+scale_curve = SubResource("CurveTexture_aghgu")
+
+[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("effects", "area", "sprite", "target")]
+script = ExtResource("1_vmle7")
+activators = Array[Script]([ExtResource("2_wsh7b"), ExtResource("3_3i5gf"), ExtResource("4_kggwm")])
+effects = [NodePath("Eaten"), NodePath("Spilled"), NodePath("Projectile")]
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+target = NodePath("Collected")
+metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099315335]
+material = SubResource("ShaderMaterial_nswjj")
+sprite_frames = SubResource("SpriteFrames_hqh25")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.0005974571
+speed_scale = 3.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=176521851]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=275128021]
+shape = SubResource("CircleShape2D_hqh25")
+
+[node name="Eaten" type="Node" parent="." unique_id=404004818 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("7_k0rx5")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Spilled" type="Node" parent="." unique_id=244354415 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("8_0ws4o")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Projectile" type="Node" parent="." unique_id=1068241467 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("9_m7hhw")
+interactable = NodePath("..")
+nodes = {
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Label" type="Label" parent="." unique_id=1439095113]
+visible = false
+offset_left = -10.0
+offset_top = -114.0
+offset_right = 30.0
+offset_bottom = -69.0
+theme_override_font_sizes/font_size = 32
+text = "E"
+
+[node name="Collected" type="GPUParticles2D" parent="." unique_id=750670874]
+emitting = false
+amount = 16
+texture = ExtResource("11_kggwm")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_hqh25")
