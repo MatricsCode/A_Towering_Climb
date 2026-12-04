@@ -64,8 +64,7 @@ func _player_exited(_body : Player):
 ## This checks the activators array for it the player has a coresponding ability.
 ## If the player does, it then goes through the links dictionary to see if there is a corresponding link
 ## It then returns the index of the corresponding effect in the effects dictionary
-## If the player does NOT have a corresponding ability, this function returns -1
-## If the player has MULTIPLE corresponding abilities, this function returns a compound number, were each individual digit represents the index of the corresponding event
+## If the player does NOT have a corresponding ability, this function returns {}
 func _check_abilities(player : Player) -> Dictionary[int, int]:
 	var player_stats : PlayerSource
 	player_stats = player.player_source

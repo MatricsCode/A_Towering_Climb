@@ -9,13 +9,13 @@ func _ability_ready():
 		if !is_true or !active:
 			return
 		active = false
-		particle_effects.start.emit("Landing", [])
+		particle_effects.ability_start.emit("Landing", "Gliding")
 		_switch_to_state(false, player.States.GROUND, "Glide"))
 	detectors.on_wall.connect(func(is_true : bool):
 		if !is_true or !active:
 			return
 		active = false
-		particle_effects.start.emit("Jumping", [])
+		particle_effects.ability_start.emit("Jumping", "Gliding")
 		_switch_to_state(false, player.States.CLIMB, "Glide"))
 
 func _physics_process(_delta):
@@ -32,7 +32,7 @@ func _physics_process(_delta):
 		return
 	
 	if Input.is_action_pressed(player.inputs.Jump) && !active && player.velocity.y > min_gliding_speed * increased_power:
-		particle_effects.stop.emit("Jumping", [])
+		particle_effects.ability_stop.emit("Jumping", "Gliding", [])
 		_switch_to_state()
 	elif Input.is_action_just_released(player.inputs.Jump) && active:
 		_switch_to_state(false, player.States.AIR, "Glide")

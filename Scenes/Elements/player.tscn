@@ -85,8 +85,8 @@ point_count = 2
 curve = SubResource("Curve_ojo2w")
 
 [sub_resource type="Gradient" id="Gradient_ojo2w"]
-offsets = PackedFloat32Array(0.28353658, 1)
-colors = PackedColorArray(0.80049086, 0.80049074, 0.80049074, 1, 0.5370113, 0.5370113, 0.5370113, 1)
+offsets = PackedFloat32Array(0.4789916, 1)
+colors = PackedColorArray(0.8905896, 0.89059013, 0.89058983, 1, 0.5370113, 0.5370113, 0.5370113, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ojo2w"]
 gradient = SubResource("Gradient_ojo2w")
@@ -108,6 +108,7 @@ angular_velocity_min = -180.00002
 angular_velocity_max = 179.99998
 gravity = Vector3(0, 500, 0)
 scale_min = 0.25
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_wkbfl")
 color_ramp = SubResource("GradientTexture1D_ojo2w")
 alpha_curve = SubResource("CurveTexture_dh1om")
@@ -411,8 +412,9 @@ stretch_mode = 2
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=62276811]
 
-[node name="ParticleEffects" type="Node2D" parent="." unique_id=94927592]
+[node name="ParticleEffects" type="Node2D" parent="." unique_id=94927592 node_paths=PackedStringArray("player")]
 script = ExtResource("11_kyi1y")
+player = NodePath("..")
 
 [node name="Walking" type="GPUParticles2D" parent="ParticleEffects" unique_id=527827237]
 emitting = false
@@ -422,9 +424,10 @@ process_material = SubResource("ParticleProcessMaterial_hqh25")
 [node name="Climbing" type="GPUParticles2D" parent="ParticleEffects" unique_id=513289167]
 position = Vector2(-60, -96)
 emitting = false
-amount = 4
+amount = 6
 texture = ExtResource("13_dh1om")
 lifetime = 0.5
+explosiveness = 0.24
 process_material = SubResource("ParticleProcessMaterial_h4ha0")
 
 [node name="Landing" type="GPUParticles2D" parent="ParticleEffects" unique_id=507427073]

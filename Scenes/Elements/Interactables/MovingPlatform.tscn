@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://deffkwaj6jy8s"]
 
-[ext_resource type="Script" uid="uid://7rnk5tl50grf" path="res://Scripts/Levels/Interactables/moving_platform.gd" id="1_qioah"]
+[ext_resource type="Script" uid="uid://7rnk5tl50grf" path="res://Scripts/Levels/Interactables/MovingPlatform/MovingPlatform.gd" id="1_qioah"]
 [ext_resource type="Texture2D" uid="uid://c6yvs88h1q0fx" path="res://Art/Moving Platform/Moving Platform2.png" id="2_qioah"]
 [ext_resource type="Script" uid="uid://cx4jckeql12mb" path="res://Scripts/Abilitys/PassiveAbilities/UtilityKey.gd" id="2_tix0t"]
 [ext_resource type="Script" uid="uid://cgxdpol5r18ut" path="res://Scripts/Levels/Interactables/MovingPlatform/Move.gd" id="4_x6g27"]
