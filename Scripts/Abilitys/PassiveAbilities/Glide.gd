@@ -17,17 +17,23 @@ func _ability_ready():
 		_switch_to_state(false, player.States.CLIMB, "Glide"))
 
 func _physics_process(_delta):
-	if (player.current_state != activation_state and player.current_state != player.States.ABILITY 
-		or player.main_vars.other_vars.ability_overide):
+	if (player.current_state != activation_state and player.current_state != player.States.ABILITY):
 		current_state = false
+		active = false
 		return
 	elif player.current_state == activation_state or player.current_state == player.States.ABILITY:
 		current_state = true
+	
+	elif player.main_vars.other_vars.ability_overide and did_switch:
+		_switch_to_state(false, player.States.AIR, "Glide")
+		_reset_ability()
+		return
 	
 	if player.velocity.y < min_gliding_speed / increased_power:
 		return
 	
 	if !active and Input.is_action_pressed(player.inputs.Jump):
+		particle_effects.stop.emit("Jumping", [])
 		player._reset_main_vars()
 		_switch_to_state()
 	
@@ -83,3 +89,11 @@ func turn():
 		sprite.flip_h = false
 	elif player.velocity.x < 0:
 		sprite.flip_h = true
+
+func _reset_vars():
+	pass
+
+func _reset_ability():
+	sprite.play("Fall")
+	player.current_state = player.States.AIR
+	player.velocity.x = 0
