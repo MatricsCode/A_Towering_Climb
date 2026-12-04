@@ -12,6 +12,8 @@ func _player_entered(body : Player):
 	
 	var number = _check_abilities(body)
 	
+	print(number)
+	
 	if number > 100:
 		return
 	if number != -1 and current_effect == -1:

@@ -73,7 +73,7 @@ nodes = {
 }
 
 [node name="Passive_Abilities2" parent="." unique_id=1386939753 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
-position = Vector2(-822, 0)
+position = Vector2(-756, 0)
 passive_ability_count = 1
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
@@ -146,7 +146,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Label8" type="RichTextLabel" parent="Label4" unique_id=226743769]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.40871477
+anchor_left = -0.4087148
 anchor_top = -0.048148148
 anchor_right = -0.4087148
 anchor_bottom = -0.048148148

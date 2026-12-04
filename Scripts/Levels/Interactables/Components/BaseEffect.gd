@@ -5,6 +5,7 @@ class_name Effect
 @export var nodes : Dictionary[String, Node]
 
 var active = false
+var count = 0
 
 func _ready():
 	interactable.player_entered.connect(_player_entered)

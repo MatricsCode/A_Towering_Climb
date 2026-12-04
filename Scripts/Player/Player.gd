@@ -140,6 +140,8 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 	if !main_vars.get("other_vars")["can_switch"]:
 		return
 	
+	particle_effects.stop.emit("Jumping", [])
+	
 	if additional == "WallHit":
 		climb._slide(fall_speed)
 	elif additional == "Land":
@@ -190,6 +192,7 @@ func _switch_climb(new_state : States, additional := ""):
 		
 	elif new_state == States.AIR:
 		if additional == "Jump":
+			particle_effects.start.emit("Jumping", [])
 			air._jump(true)
 	
 	switched.emit(new_state)

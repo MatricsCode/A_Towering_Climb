@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ck5jp4kr670ps" path="res://Scripts/Player/Player.gd" id="1_nn08x"]
 [ext_resource type="Script" uid="uid://cfhqtcjpmpt2f" path="res://Scripts/Player/StateMachine/Ground.gd" id="2_bhhdu"]
-[ext_resource type="Texture2D" uid="uid://dnkw8e5bhrkib" path="res://Art/Markers/Drum.png" id="2_er752"]
 [ext_resource type="Script" uid="uid://b0cyxdudk1n30" path="res://Scripts/Player/StateMachine/Air.gd" id="3_megsn"]
 [ext_resource type="Script" uid="uid://cpewpue8xd833" path="res://Scripts/Player/StateMachine/Climb.gd" id="4_yoq75"]
 [ext_resource type="Script" uid="uid://qbo6p8gv1xdl" path="res://Scripts/Player/StateMachine/Pause.gd" id="5_ksbbd"]
@@ -85,6 +84,13 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_dh1om"]
 curve = SubResource("Curve_ojo2w")
 
+[sub_resource type="Gradient" id="Gradient_ojo2w"]
+offsets = PackedFloat32Array(0.28353658, 1)
+colors = PackedColorArray(0.80049086, 0.80049074, 0.80049074, 1, 0.5370113, 0.5370113, 0.5370113, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ojo2w"]
+gradient = SubResource("Gradient_ojo2w")
+
 [sub_resource type="Curve" id="Curve_xphj1"]
 _data = [Vector2(0, 0.56834537), 0.0, 0.8489211, 0, 0, Vector2(1, 0), -4.8244386, 0.0, 0, 0]
 point_count = 2
@@ -103,6 +109,7 @@ angular_velocity_max = 179.99998
 gravity = Vector3(0, 500, 0)
 scale_min = 0.25
 scale_curve = SubResource("CurveTexture_wkbfl")
+color_ramp = SubResource("GradientTexture1D_ojo2w")
 alpha_curve = SubResource("CurveTexture_dh1om")
 
 [sub_resource type="Curve" id="Curve_wkbfl"]
@@ -111,6 +118,13 @@ point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
 curve = SubResource("Curve_wkbfl")
+
+[sub_resource type="Gradient" id="Gradient_dh1om"]
+offsets = PackedFloat32Array(0.2987805, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.40832946, 0.40832946, 0.40832946, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dh1om"]
+gradient = SubResource("Gradient_dh1om")
 
 [sub_resource type="Curve" id="Curve_h4ha0"]
 _limits = [-200.0, 200.0, 0.0, 1.0]
@@ -121,8 +135,8 @@ point_count = 2
 curve = SubResource("Curve_h4ha0")
 
 [sub_resource type="Curve" id="Curve_awn1x"]
-_data = [Vector2(0.0084745735, 0.5755396), 0.0, 0.6702007, 0, 0, Vector2(0.978166, 0.04494381), -4.8244386, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0.39325845), 0.0, 0.6702007, 0, 0, Vector2(0.21468928, 0.971223), 0.0, 0.0, 0, 0, Vector2(0.978166, 0.04494381), -0.43282017, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_hqh25"]
 curve = SubResource("Curve_awn1x")
@@ -139,21 +153,30 @@ linear_accel_curve = SubResource("CurveTexture_fqgfk")
 scale_min = 0.25
 scale_max = 0.5
 scale_curve = SubResource("CurveTexture_hqh25")
+color_ramp = SubResource("GradientTexture1D_dh1om")
 alpha_curve = SubResource("CurveTexture_aghgu")
+
+[sub_resource type="Gradient" id="Gradient_wkbfl"]
+offsets = PackedFloat32Array(0, 0.63414633, 1)
+colors = PackedColorArray(1, 1, 1, 0.6039216, 0.5254902, 0.5254902, 0.5254902, 1, 0.3403393, 0.34033933, 0.3403393, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h4ha0"]
+gradient = SubResource("Gradient_wkbfl")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ojo2w"]
 particle_flag_disable_z = true
 direction = Vector3(0, 0, 0)
 spread = 180.0
-initial_velocity_min = 88.97
-initial_velocity_max = 238.97
+initial_velocity_min = 130.0
+initial_velocity_max = 160.0
 gravity = Vector3(0, 500, 0)
 linear_accel_min = 11.5999975
 linear_accel_max = 30.389997
 linear_accel_curve = SubResource("CurveTexture_fqgfk")
-scale_min = 0.5
-scale_max = 1.5
+scale_min = 0.25
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_hqh25")
+color_ramp = SubResource("GradientTexture1D_h4ha0")
 alpha_curve = SubResource("CurveTexture_aghgu")
 
 [sub_resource type="Curve" id="Curve_bqfh7"]
@@ -415,7 +438,7 @@ process_material = SubResource("ParticleProcessMaterial_er752")
 [node name="Jumping" type="GPUParticles2D" parent="ParticleEffects" unique_id=2043362865]
 emitting = false
 amount = 4
-texture = ExtResource("2_er752")
+texture = ExtResource("13_dh1om")
 lifetime = 0.5
 explosiveness = 0.33
 process_material = SubResource("ParticleProcessMaterial_ojo2w")

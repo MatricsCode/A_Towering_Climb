@@ -7,12 +7,13 @@ func _interactable_ready():
 	_stick_to_ground()
 
 func _player_entered(player : Player):
-	var effect_amount = _check_abilities(player)
+	var temp = _check_for_duplicates(_check_abilities(player))
 	
-	if effect_amount < 10:
-		var effect = effects.get(effect_amount)
-		effect.set_process_mode(PROCESS_MODE_INHERIT)
-		effect.active = true
+	var trigger_effects : Array[int] = temp[1]
+	var duplicates : Dictionary[int, int] = temp[1]
+	
+	#for i in duplicates.keys():
+		#get_child(i).
 
 func _turn_invisible():
 	area.set_collision_mask_value(1,false)

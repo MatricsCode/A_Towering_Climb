@@ -33,7 +33,7 @@ func _ready():
 			if !body.is_class("CharacterBody2D"):
 				return
 			
-			elif _check_abilities(body) != -1:
+			elif _check_abilities(body).size() != 0:
 				players.append(body)
 				_player_entered(body)
 				
@@ -42,7 +42,7 @@ func _ready():
 			if !body.is_class("CharacterBody2D"):
 				return
 			
-			elif _check_abilities(body)  != -1:
+			elif _check_abilities(body).size() != 0:
 				players.erase(body)
 				_player_exited(body)
 				
@@ -66,33 +66,31 @@ func _player_exited(_body : Player):
 ## It then returns the index of the corresponding effect in the effects dictionary
 ## If the player does NOT have a corresponding ability, this function returns -1
 ## If the player has MULTIPLE corresponding abilities, this function returns a compound number, were each individual digit represents the index of the corresponding event
-## Use _decode_check_abilities to get the effect index's out of the compound number
-func _check_abilities(player : Player) -> int:
+func _check_abilities(player : Player) -> Array[int]:
 	var player_stats : PlayerSource
 	player_stats = player.player_source
 	
-	var index = -1
+	var index_ability : Array[int] = []
+	var index_effects : Array[int] = []
+	var abilities := []
+	
+	abilities.append(player_stats.main_ability)
+	for i in player_stats.passive_abilities:
+		abilities.append(i)
+	abilities.append(player_stats.secret_ability)
 	
 	## This line just checks if any of the ability scripts of the player matches the activator
-	for i in activators:
-		if (player_stats.main_ability == i or
-		 player_stats.passive_abilities.find(i) != -1 or player_stats.secret_ability == i):
-			if index == -1:
-				index = activators.find(i)
-			else:
-				var count = 0
-				var sec_index = index
-				while sec_index > 1:
-					count += 1
-					sec_index = sec_index / 10.0
-				return index + activators.find(i) * (10 * count)
+	for ability in abilities:
+		if activators.find(ability) != -1:
+			index_ability.append(activators.find(ability))
 	
-	if index == -1:
-		return -1
+	for index in index_ability:
+		if links.get(index) != -1:
+			index_effects.append(links.get(index))
+		else:
+			index_effects.append(index)
 	
-	var code_to_execute : int = index if !links.has(index) else links.get(index)
-	
-	return code_to_execute
+	return index_ability
 func _stick_to_ground(vertical_offset : float = 0):
 	var ground_detector = RayCast2D.new()
 	add_child(ground_detector)
@@ -118,16 +116,18 @@ func _stick_to_ground(vertical_offset : float = 0):
 	
 	ground_detector.queue_free()
 
-## If the player has multiple abilities which can trigger an effect, a compound number is produced
-## Use this function to turn the compound number into an array, containing all of the index's of the effects to be triggered
-func _decode_check_abilities(number : float) -> Array:
-	var all_effects = []
-	while number > 1:
-		number = number / 10.0
-		var temp_number = floor(number)
-		all_effects.append((number - temp_number) * 10)
+func _check_for_duplicates(abilities : Array[int]) -> Array:
+	var all_effects = {}
 	
-	return all_effects
+	for i in abilities:
+		if abilities.count(i) > 1:
+			all_effects[i] = abilities.count(i)
+			var count = 0
+			while count < abilities.count(i):
+				count += 1
+				abilities.erase(i)
+	
+	return [all_effects, abilities]
 
 func _stop_effects():
 	for i in effects:

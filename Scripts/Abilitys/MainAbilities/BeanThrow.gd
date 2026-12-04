@@ -2,7 +2,7 @@ extends Ability
 
 const BEAN_PROJECTILE = preload("uid://braksrjkmjujf")
 
-var collected_beans = 1
+var collected_beans = 0
 
 func _ability_ready():
 	pass

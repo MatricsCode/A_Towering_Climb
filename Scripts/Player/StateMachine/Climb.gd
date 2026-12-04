@@ -87,11 +87,13 @@ func _slide(fall_speed):
 	var time = fall_speed / 13200.0
 	time = clamp(time, 0.1, 1)
 	tweener.tween_property(player, "velocity", Vector2.ZERO, time)
+	player.particle_effects.start.emit("Climbing", [player._get_sprite_rotation()])
 	
 	_can_jump(time*3)
 	can_jump = false
 	await tweener.finished
 	
+	player.particle_effects.stop.emit("Climbing", [player._get_sprite_rotation()])
 	sliding = false
 
 func _can_jump(time : float):
