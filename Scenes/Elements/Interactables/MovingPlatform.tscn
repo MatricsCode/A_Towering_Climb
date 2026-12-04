@@ -2,32 +2,58 @@
 
 [ext_resource type="Script" uid="uid://7rnk5tl50grf" path="res://Scripts/Levels/Interactables/moving_platform.gd" id="1_qioah"]
 [ext_resource type="Texture2D" uid="uid://c6yvs88h1q0fx" path="res://Art/Moving Platform/Moving Platform2.png" id="2_qioah"]
+[ext_resource type="Script" uid="uid://cx4jckeql12mb" path="res://Scripts/Abilitys/PassiveAbilities/UtilityKey.gd" id="2_tix0t"]
+[ext_resource type="Script" uid="uid://cgxdpol5r18ut" path="res://Scripts/Levels/Interactables/MovingPlatform/Move.gd" id="4_x6g27"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qioah")
+}],
+"loop": 1,
+"name": &"Main",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qioah"]
-size = Vector2(140, 140)
+size = Vector2(106.12245, 140)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qioah"]
 properties/0/path = NodePath(".:position1")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
-[node name="MovingPlatform" type="StaticBody2D"]
+[node name="MovingPlatform" type="StaticBody2D" unique_id=1413757584 node_paths=PackedStringArray("area", "sprite")]
 z_index = 1
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_qioah")
-activator = "Sky_Lift_Key"
+activators = Array[Script]([ExtResource("2_tix0t")])
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -97)
-texture = ExtResource("2_qioah")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023657875]
+position = Vector2(0, -105)
+sprite_frames = SubResource("SpriteFrames_hqh25")
+animation = &"Main"
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=2080228681]
+position = Vector2(0, -80)
+scale = Vector2(1.9599999, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0, -62)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938519398]
+scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_qioah")
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1567754175]
 replication_config = SubResource("SceneReplicationConfig_qioah")
+
+[node name="Move" type="Node" parent="." unique_id=763019909 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("4_x6g27")
+interactable = NodePath("..")
+nodes = {
+"area": NodePath("../Area2D"),
+"sprite": NodePath("../AnimatedSprite2D")
+}

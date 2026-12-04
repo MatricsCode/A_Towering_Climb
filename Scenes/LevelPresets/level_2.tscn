@@ -3,16 +3,12 @@
 [ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_7qxk6"]
 [ext_resource type="PackedScene" uid="uid://bqn3jg2ms8eig" path="res://Scenes/LevelPresets/Spawners/InteractablesSpawner.tscn" id="3_oylv5"]
 [ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="4_8qsmg"]
-[ext_resource type="PackedScene" uid="uid://j0ml6gtwkiec" path="res://Art/Blockade.tscn" id="4_ovj6s"]
+[ext_resource type="PackedScene" uid="uid://j0ml6gtwkiec" path="res://Scenes/Elements/Interactables/Blockade.tscn" id="4_ovj6s"]
 [ext_resource type="PackedScene" uid="uid://cbujddwjermfm" path="res://Scenes/Elements/Props/Goal.tscn" id="4_w2ac1"]
 [ext_resource type="PackedScene" uid="uid://qcca3v04ibwv" path="res://Scenes/Elements/Interactables/LiquidDrum.tscn" id="5_fphuk"]
 [ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="7_1jlnc"]
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="7_fphuk"]
 [ext_resource type="PackedScene" uid="uid://bbp13fc5trd3u" path="res://Scenes/LevelPresets/Spawners/ProjectileSpawner.tscn" id="8_blpqv"]
-[ext_resource type="PackedScene" uid="uid://cn07xety6vi3e" path="res://Test.tscn" id="8_pnnky"]
-
-
-
 
 [sub_resource type="Curve2D" id="Curve2D_ovj6s"]
 _data = {
@@ -62,12 +58,6 @@ targets = [NodePath("../Path2D2/PathFollow2D"), NodePath("../Path2D/PathFollow2D
 positions = Array[Vector2]([Vector2(-1299, -3841), Vector2(2856, -1360), Vector2(281, -1800), Vector2(-650, -2840), Vector2(-669, -6840), Vector2(2207, -1365), Vector2(32, -2966)])
 
 [node name="BirdSpawner" parent="." unique_id=1832230826 instance=ExtResource("7_fphuk")]
-spawn_positions = Array[Array]([[Vector2(-2155, -1761), Vector2(-809, -1761)], [Vector2(467, -2880), Vector2(2517, -2880)]])
+spawn_positions = Array[SegmentShape2D]([])
 
 [node name="ProjectileSpawner" parent="." unique_id=1156812270 instance=ExtResource("8_blpqv")]
-
-[node name="CharacterBody2D" parent="." unique_id=496904553 instance=ExtResource("8_pnnky")]
-position = Vector2(-826, -49)
-
-[node name="CharacterBody2D2" parent="." unique_id=161671368 instance=ExtResource("8_pnnky")]
-position = Vector2(-1516, -50)

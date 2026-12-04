@@ -14,7 +14,8 @@ func _physics_process(_delta):
 
 func _shoot_bean():
 	collected_beans -= 1
-	Signals.spawn_projectile.emit([BEAN_PROJECTILE, player.position, player._get_sprite_rotation(), 750, []])
+	Signals.spawn_projectile.emit([BEAN_PROJECTILE, player.position, 
+		player._get_sprite_rotation(), 750 * increased_power, []])
 
 func _signal_ability(_ability : Script, data : Array):
 	collected_beans += data.get(0)

@@ -6,6 +6,8 @@ var direction = -1
 var speed = 500
 
 func _ready():
+	z_index = randi_range(0,10)
+	
 	nodes.set("sprite", AnimatedSprite2D.new())
 	nodes.get("sprite").sprite_frames = preload("uid://cfoxbudysmmgk")
 	add_child(nodes.get("sprite"))

@@ -2,7 +2,7 @@ extends Node
 class_name Effect
 
 @export var interactable : Interactable = null
-@export var nodes : Dictionary[String, Node]
+@export var nodes : Dictionary[String, Node] = {"sprite" : null, "area" : null}
 
 var active = false
 var count = 0

@@ -120,19 +120,6 @@ func _stick_to_ground(vertical_offset : float = 0):
 	
 	ground_detector.queue_free()
 
-func _check_for_duplicates(abilities : Array[int]) -> Array:
-	var all_effects = {}
-	
-	for i in abilities:
-		if abilities.count(i) > 1:
-			all_effects[i] = abilities.count(i)
-			var count = 0
-			while count < abilities.count(i):
-				count += 1
-				abilities.erase(i)
-	
-	return [all_effects, abilities]
-
 func _stop_effects():
 	for i in effects:
 		i.set_process_mode(PROCESS_MODE_DISABLED)
