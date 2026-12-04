@@ -7,17 +7,8 @@ func _interactable_ready():
 	_stick_to_ground()
 
 func _player_entered(body : Player):
-	var player_source : PlayerSource
-	player_source = body.player_source
+	var trigger_effects : Dictionary[int, int] = _check_abilities(body)
 	
-	var number = _check_abilities(body)
-	
-	print(number)
-	
-	if number > 100:
-		return
-	if number != -1 and current_effect == -1:
-		effects.get(number).set_process_mode(PROCESS_MODE_INHERIT)
-		current_effect = number
-func _player_exited(body : Player):
-	pass
+	for i in trigger_effects.keys():
+		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
+		effects.get(i).count = trigger_effects.get(i)

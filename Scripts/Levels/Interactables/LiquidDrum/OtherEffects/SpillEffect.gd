@@ -14,6 +14,7 @@ func _effect_ready():
 func _player_entered(player : Player):
 	if spilled: _stick_player(player)
 	else: 
+		nodes.get("sprite").speed_scale = count
 		nodes.get("sprite").play("Emptying")
 func _player_exited(player : Player):
 	if spilled: _unstick_player(player)
@@ -25,7 +26,7 @@ func _stick_player(player : Player):
 		player.main_vars.other_vars.can_switch = false
 		player.reset_abilities.emit()
 		player_stats[player] = [player.main_vars.ground_vars.speed]
-		player.main_vars.ground_vars.speed = 50
+		player.main_vars.ground_vars.speed = 200 / count
 		player.velocity = Vector2.ZERO
 	
 	player.position.y = interactable.position.y

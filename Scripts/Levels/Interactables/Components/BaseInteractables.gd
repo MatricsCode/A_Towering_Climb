@@ -66,10 +66,11 @@ func _player_exited(_body : Player):
 ## It then returns the index of the corresponding effect in the effects dictionary
 ## If the player does NOT have a corresponding ability, this function returns -1
 ## If the player has MULTIPLE corresponding abilities, this function returns a compound number, were each individual digit represents the index of the corresponding event
-func _check_abilities(player : Player) -> Array[int]:
+func _check_abilities(player : Player) -> Dictionary[int, int]:
 	var player_stats : PlayerSource
 	player_stats = player.player_source
 	
+	var ability_dictionary : Dictionary[int, int]
 	var index_ability : Array[int] = []
 	var index_effects : Array[int] = []
 	var abilities := []
@@ -85,12 +86,15 @@ func _check_abilities(player : Player) -> Array[int]:
 			index_ability.append(activators.find(ability))
 	
 	for index in index_ability:
-		if links.get(index) != -1:
+		if links.keys().size() > 0 && links.keys().get(index) != null:
 			index_effects.append(links.get(index))
 		else:
 			index_effects.append(index)
 	
-	return index_ability
+	for i in index_effects:
+		ability_dictionary[i] = index_effects.count(i)
+	
+	return ability_dictionary
 func _stick_to_ground(vertical_offset : float = 0):
 	var ground_detector = RayCast2D.new()
 	add_child(ground_detector)
