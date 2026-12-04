@@ -9,51 +9,37 @@ func _ability_ready():
 		if !is_true or !active:
 			return
 		active = false
+		particle_effects.start.emit("Landing", [])
 		_switch_to_state(false, player.States.GROUND, "Glide"))
 	detectors.on_wall.connect(func(is_true : bool):
 		if !is_true or !active:
 			return
 		active = false
+		particle_effects.start.emit("Jumping", [])
 		_switch_to_state(false, player.States.CLIMB, "Glide"))
 
 func _physics_process(_delta):
-	if (player.current_state != activation_state and player.current_state != player.States.ABILITY):
+	if (player.current_state != activation_state && player.current_state != player.States.ABILITY 
+		or player.main_vars.other_vars.ability_overide):
 		current_state = false
-		active = false
+		_reset_vars()
 		return
+	
 	elif player.current_state == activation_state or player.current_state == player.States.ABILITY:
 		current_state = true
 	
-	elif player.main_vars.other_vars.ability_overide and did_switch:
-		_switch_to_state(false, player.States.AIR, "Glide")
-		_reset_ability()
+	if player.current_state == player.States.ABILITY && !did_switch:
 		return
 	
-	if player.velocity.y < min_gliding_speed / increased_power:
-		return
-	
-	if !active and Input.is_action_pressed(player.inputs.Jump):
+	if Input.is_action_pressed(player.inputs.Jump) && !active && player.velocity.y > min_gliding_speed * increased_power:
 		particle_effects.stop.emit("Jumping", [])
-		player._reset_main_vars()
 		_switch_to_state()
-	
-	if Input.is_action_just_released(player.inputs.Jump):
-		player.air.fall_speed = 500
-		player.main_vars.air_vars.gravity = 500.0
-		player.main_vars.air_vars.gravity_increase = 5.0
+	elif Input.is_action_just_released(player.inputs.Jump) && active:
 		_switch_to_state(false, player.States.AIR, "Glide")
 	
 	if active:
 		_glide()
-	
-	
-	#if Input.is_action_just_pressed("Jump") and player.velocity.y > min_gliding_speed and !current:
-		#_overide(true)
-		#var tweener = get_tree().create_tween()
-		#var time = player.air_state.fall_speed / 9600
-		#tweener.tween_property(player, "velocity.y", min_gliding_speed, time)
-	#elif Input.is_action_just_released("Jump"):
-		#_overide(false)
+
 
 func _glide():
 	_air_movement()
@@ -90,10 +76,5 @@ func turn():
 	elif player.velocity.x < 0:
 		sprite.flip_h = true
 
-func _reset_vars():
-	pass
-
 func _reset_ability():
-	sprite.play("Fall")
-	player.current_state = player.States.AIR
-	player.velocity.x = 0
+	pass
