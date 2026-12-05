@@ -144,7 +144,6 @@ position = Vector2(0, -129)
 sprite_frames = SubResource("SpriteFrames_hqh25")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.5615723
 speed_scale = 3.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=176521851]
@@ -157,6 +156,7 @@ shape = SubResource("CircleShape2D_hqh25")
 script = ExtResource("7_k0rx5")
 interactable = NodePath("..")
 nodes = {
+"area": null,
 "collected": NodePath("../Collected"),
 "sprite": NodePath("../AnimatedSprite2D")
 }
@@ -166,6 +166,7 @@ metadata/_custom_type_script = "uid://c3tn80405xpof"
 script = ExtResource("8_0ws4o")
 interactable = NodePath("..")
 nodes = {
+"area": null,
 "collected": NodePath("../Collected"),
 "sprite": NodePath("../AnimatedSprite2D")
 }
@@ -175,6 +176,7 @@ metadata/_custom_type_script = "uid://c3tn80405xpof"
 script = ExtResource("9_m7hhw")
 interactable = NodePath("..")
 nodes = {
+"area": null,
 "sprite": NodePath("../AnimatedSprite2D")
 }
 metadata/_custom_type_script = "uid://c3tn80405xpof"

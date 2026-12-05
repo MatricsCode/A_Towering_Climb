@@ -14,6 +14,8 @@ func _spawn_car():
 	timer.start()
 	
 	var car = Car.new()
+	add_child(Car.new())
+	
 	var direction = 0
 	
 	while direction == 0:
@@ -21,5 +23,4 @@ func _spawn_car():
 	
 	car.position.x = 100000 * direction
 	car.direction = direction
-	
-	add_child(Car.new())
+	car._car_ready()

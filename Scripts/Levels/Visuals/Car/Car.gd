@@ -5,9 +5,8 @@ var nodes := {}
 var direction = -1
 var speed = 500
 
-func _ready():
-	z_index = randi_range(0,10)
-	position.y = randf_range(123.0, 233.0)
+func _car_ready():
+	z_index = 10
 	
 	nodes.set("sprite", AnimatedSprite2D.new())
 	nodes.get("sprite").sprite_frames = preload("uid://crdbljoeohshu")
@@ -19,7 +18,7 @@ func _ready():
 	
 	nodes.get("sprite").play(names.get(animation))
 	
-	position = Vector2.ZERO
+	position.y = randf_range(123.0, 233.0)
 	
 	speed = randf_range(5,50) * direction
 	

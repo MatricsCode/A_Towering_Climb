@@ -15,6 +15,9 @@ var increased_power : float = 1.0 ## Variable for passive abilities, which can h
 
 func _ready():
 	player.start_ability.connect(func(ability : Script, data : Array):
+		print(ability)
+		print(self.get_script())
+		print("---")
 		if ability != self.get_script():
 			return
 		_signal_ability(ability, data))
@@ -78,7 +81,7 @@ func _switch_to_state(overide := true, new_state := 0, additional := ""):
 	#
 	#return scanner
 
-func _signal_ability(_ability : Script, data : Array):
+func _signal_ability(ability : Script, data : Array = []):
 	pass
 
 func _reset_ability():

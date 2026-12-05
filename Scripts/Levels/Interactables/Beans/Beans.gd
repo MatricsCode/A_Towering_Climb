@@ -10,8 +10,9 @@ func _player_entered(player : Player):
 	var trigger_effects : Dictionary[int, int] = _check_abilities(player)
 	
 	for i in trigger_effects.keys():
-		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
+		effects.get(i).active = true
 		effects.get(i).count = trigger_effects.get(i)
+		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
 
 func _turn_invisible():
 	area.set_collision_mask_value(1,false)

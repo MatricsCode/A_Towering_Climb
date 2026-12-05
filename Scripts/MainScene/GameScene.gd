@@ -46,7 +46,7 @@ func _level_select():
 	
 	Signals.vignette.emit(0.2, 1)
 	
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1).timeout
 	
 	add_child(level)
 	

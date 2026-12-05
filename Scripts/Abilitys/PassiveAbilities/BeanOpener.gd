@@ -22,10 +22,7 @@ func _ability_ready():
 			player.main_vars.get("air_vars")["jump_strength"] *= (1.25 * count)
 			player.main_vars.get("climbing_vars")["climbing_speed"] *= (1.25 * count))
 
-func _signal_ability(ability : Script, _data : Array):
-	if ability != self.get_script():
-		return
-	
+func _signal_ability(ability : Script, _data : Array = []):
 	timer.stop()
 	timer.start()
 	
