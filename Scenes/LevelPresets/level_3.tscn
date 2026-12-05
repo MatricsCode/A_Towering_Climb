@@ -86,10 +86,10 @@ text = "[tornado] [color=gold] congratulations! You made it to the top! [/color]
 scroll_active = false
 
 [node name="Beans" parent="." unique_id=446458985 instance=ExtResource("4_xk1gt")]
-position = Vector2(-590, -1293)
+position = Vector2(-750, -1293)
 
 [node name="Beans2" parent="." unique_id=1459939905 instance=ExtResource("4_xk1gt")]
-position = Vector2(-993, -1293)
+position = Vector2(-1929, -2003)
 
 [node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])

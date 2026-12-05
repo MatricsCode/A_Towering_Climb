@@ -13,6 +13,9 @@ func _player_entered(player : Player):
 		effects.get(i).active = true
 		effects.get(i).count = trigger_effects.get(i)
 		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
+	
+	if trigger_effects.keys().find(1) == -1:
+		collected_VFX.finished.connect(queue_free)
 
 func _turn_invisible():
 	area.set_collision_mask_value(1,false)

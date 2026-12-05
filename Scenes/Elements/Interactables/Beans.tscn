@@ -101,6 +101,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqh25"]
 radius = 54.00926
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(108, 12.5)
+
 [sub_resource type="Curve" id="Curve_b5l4q"]
 _data = [Vector2(0, 1), 0.0, -1.6887643, 0, 0, Vector2(1, 0), -3.877901, 0.0, 0, 0]
 point_count = 2
@@ -142,7 +145,7 @@ metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 material = SubResource("ShaderMaterial_nswjj")
 position = Vector2(0, -129)
 sprite_frames = SubResource("SpriteFrames_hqh25")
-animation = &"idle"
+animation = &"spilled"
 autoplay = "idle"
 speed_scale = 3.0
 
@@ -162,8 +165,9 @@ nodes = {
 }
 metadata/_custom_type_script = "uid://c3tn80405xpof"
 
-[node name="Spilled" type="Node" parent="." unique_id=244354415 node_paths=PackedStringArray("interactable", "nodes")]
+[node name="Spilled" type="Node" parent="." unique_id=244354415 node_paths=PackedStringArray("area", "interactable", "nodes")]
 script = ExtResource("8_0ws4o")
+area = NodePath("Area2D")
 interactable = NodePath("..")
 nodes = {
 "area": null,
@@ -172,8 +176,17 @@ nodes = {
 }
 metadata/_custom_type_script = "uid://c3tn80405xpof"
 
-[node name="Projectile" type="Node" parent="." unique_id=1068241467 node_paths=PackedStringArray("interactable", "nodes")]
+[node name="Area2D" type="Area2D" parent="Spilled" unique_id=1918451575]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spilled/Area2D" unique_id=23437305]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="Projectile" type="Node" parent="." unique_id=1068241467 node_paths=PackedStringArray("collected_VFX", "interactable", "nodes")]
 script = ExtResource("9_m7hhw")
+collected_VFX = NodePath("../Collected")
 interactable = NodePath("..")
 nodes = {
 "area": null,

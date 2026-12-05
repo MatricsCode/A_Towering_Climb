@@ -8,6 +8,8 @@ func _physics_process(_delta):
 	nodes.sprite.rotation = sin(fly_time)
 	
 	move_and_slide()
+	
+	print(velocity.x)
 
 func _body_entered(body : Node2D) -> void:
 	body.add_helper.emit(preload("uid://divido06nj2lw"), [3000, 100, 5])

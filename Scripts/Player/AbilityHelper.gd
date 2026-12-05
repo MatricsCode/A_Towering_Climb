@@ -8,6 +8,14 @@ func _ready():
 
 func _add_helper(helper_script : Script, data := []):
 	var helper_ability = Node.new()
+	var has_helper := false
+	
+	for i in get_children():
+		if i.get_script() == helper_script:
+			has_helper = true
+	
+	if has_helper:
+		return
 	
 	helper_ability.set_script(helper_script)
 	

@@ -42,16 +42,17 @@ func _add_ability(script : Script, ability_type : String):
 	
 	if ability_type == "Main":
 		search_dict = GlobalScript.MAIN_ABILITIES
+		ability.increased_power = 1.0
 	elif ability_type == "Passive":
 		search_dict = GlobalScript.PASS_ABILITIES
+		ability.increased_power = player.player_source.passive_abilities.count(script)
 	elif ability_type == "Secret":
 		search_dict = GlobalScript.SECRET_ABILITIES
+		ability.increased_power = 1.0
 	
 	for i in search_dict.size():
 		if search_dict.values().get(i) == script:
 			ability_name = search_dict.keys().get(i)
-	
-	ability.increased_power = player.player_source.passive_abilities.count(script)
 	
 	
 	add_child(ability)
