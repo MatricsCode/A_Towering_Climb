@@ -51,6 +51,8 @@ func _switch_effects(new_state : int):
 	if new_state == player.States.ABILITY:
 		pass
 	
+	if new_state == 0:
+		emitters.get("Walking").amount = 8
 	
 	current_state = new_state
 
@@ -64,15 +66,27 @@ func _physics_process(_delta):
 
 func _start_emitting(emitter : String, ability : String, data : Array = []):
 	emitters.get(emitter).emitting = true
-	if ability == "Ram" and emitter == "Walking":
-		emitters.get("Walking").emitting = true
-		emitters.get("Walking").speed_scale = 3
-	elif ability == "Ram" and emitter == "Climbing":
-		emitters.get("Walking").emitting = false
-		emitters.get("Walking").speed_scale = 1
+	
+	if ability == "Ram":
+		if emitter == "Walking":
+			emitters.get("Walking").emitting = true
+			
+			_rotate_emitter("Walking")
+			
 		
-		emitters.get("Climbing").emitting = true
-		emitters.get("Climbing").speed_scale = 3
-func _stop_emitting(emitter : String, _data : Array = []):
+		elif emitter == "Climbing":
+			emitters.get("Walking").emitting = false
+			
+			emitters.get("Climbing").emitting = true
+			emitters.get("Climbing").speed_scale = 3
+	
+	if ability == "Sandwich Throw":
+		emitters.get(emitter).texture = data[0]
+func _stop_emitting(emitter : String, ability : String, _data : Array = []):
 	emitters.get(emitter).emitting = false
 	emitters.get(emitter).speed_scale = 1.0
+
+func _rotate_emitter(emitter : String):
+	var process_material : ParticleProcessMaterial = emitters.get(emitter).process_material
+	process_material.direction = Vector3(100 * player._get_sprite_rotation(), -50, 0)
+	emitters.get(emitter).process_material = process_material

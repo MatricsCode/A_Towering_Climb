@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgx7o6r4ox5bs"
-path="res://.godot/imported/Sword9.png-607ad415ec579c8065b238ed80287613.ctex"
+uid="uid://c0ocgib5el88j"
+path="res://.godot/imported/Sandwich.png-88d98d070753984cec5c5559a5ef2693.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Sandwich/Sword/Sword9.png"
-dest_files=["res://.godot/imported/Sword9.png-607ad415ec579c8065b238ed80287613.ctex"]
+source_file="res://Art/Markers/AbilityMarkers/Sandwich.png"
+dest_files=["res://.godot/imported/Sandwich.png-88d98d070753984cec5c5559a5ef2693.ctex"]
 
 [params]
 

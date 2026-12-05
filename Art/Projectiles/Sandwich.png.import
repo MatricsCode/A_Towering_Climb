@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7pr8b6dvxdb2"
-path="res://.godot/imported/Sandwich2.png-4c0c7f7fabfac278adc14a7daea02971.ctex"
+uid="uid://dkbxqmehljl0n"
+path="res://.godot/imported/Sandwich.png-f1ed830f99ce28a121382d224737ae45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Sandwich/Sandwich/Sandwich2.png"
-dest_files=["res://.godot/imported/Sandwich2.png-4c0c7f7fabfac278adc14a7daea02971.ctex"]
+source_file="res://Art/Projectiles/Sandwich.png"
+dest_files=["res://.godot/imported/Sandwich.png-f1ed830f99ce28a121382d224737ae45.ctex"]
 
 [params]
 

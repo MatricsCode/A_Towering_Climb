@@ -20,13 +20,15 @@ func _ability_ready():
 			_switch_to_state(false, player.States.GROUND, "Ram_Fling")
 		elif !flying and !is_true:
 			player.velocity.x = 50 * player._get_sprite_rotation()
-			_switch_to_state(false, player.States.AIR, "Ram"))
+			_switch_to_state(false, player.States.AIR, "Ram")
+			particle_effects.ability_stop.emit("Walking", "Ram", []))
 	detectors.on_wall.connect(func(is_true : bool):
 		if !active or !is_true:
 			return
 		
 		if flying:
 			_switch_to_state(false, player.States.AIR, "Ram_Fling")
+			particle_effects.ability_start.emit("Climbing", "Ram", [])
 		elif !flying:
 			flying = true
 			player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
@@ -46,9 +48,11 @@ func _physics_process(_delta):
 	
 	if Input.is_action_pressed(player.inputs.Ability) and !active:
 		_switch_to_state()
+		particle_effects.ability_start.emit("Walking", "Ram", [])
 	
 	elif Input.is_action_just_released(player.inputs.Ability) and active and !flying:
 		_switch_to_state(false, player.States.GROUND, "Ram")
+		particle_effects.ability_stop.emit("Walking", "Ram", [])
 	
 	if active and !flying:
 		_ram()

@@ -1,7 +1,7 @@
 extends Ability
 
 const SANDWICH = preload("uid://b5yjcgursml8f")
-const IMAGE = preload("uid://cjg64eyyotllh")
+const SANDWICH_IMAGE = preload("uid://c0ocgib5el88j")
 
 var can_throw := false
 var timer : Timer
@@ -13,11 +13,11 @@ func _ability_ready():
 	add_child(timer)
 	
 	can_throw = true
-	particle_effects.start.emit("Effects", [preload("uid://cjg64eyyotllh")])
+	particle_effects.ability_start.emit("Effects", "Sandwich Throw", [SANDWICH_IMAGE])
 	
 	timer.timeout.connect(func(): 
 		can_throw = true
-		particle_effects.start.emit("Effects", [preload("uid://cjg64eyyotllh")]))
+		particle_effects.ability_start.emit("Effects", "Sandwich Throw", [SANDWICH_IMAGE]))
 
 func _physics_process(_delta):
 	if Input.is_action_pressed(player.inputs.get("Ability")) && can_throw && !player.main_vars.other_vars.ability_overide:

@@ -225,6 +225,14 @@ air = NodePath("States/Air")
 climb = NodePath("States/Climb")
 pause = NodePath("States/Pause")
 
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1227623305]
+position = Vector2(0, -160)
+sprite_frames = ExtResource("7_f1ek2")
+animation = &"fall"
+speed_scale = 2.0
+flip_h = true
+metadata/_edit_lock_ = true
+
 [node name="States" type="Node" parent="." unique_id=542146053]
 
 [node name="Ground" type="Node" parent="States" unique_id=2026003696 node_paths=PackedStringArray("player", "sprite", "detectors")]
@@ -267,14 +275,6 @@ ground = NodePath("../States/Ground")
 air = NodePath("../States/Air")
 climb = NodePath("../States/Climb")
 pause = NodePath("../States/Pause")
-
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1227623305]
-position = Vector2(0, -160)
-sprite_frames = ExtResource("7_f1ek2")
-animation = &"land"
-speed_scale = 2.0
-flip_h = true
-metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=974936812]
 position = Vector2(0, -80)
