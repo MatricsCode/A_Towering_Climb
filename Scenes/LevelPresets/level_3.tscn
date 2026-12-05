@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://qcca3v04ibwv" path="res://Scenes/Elements/Interactables/LiquidDrum.tscn" id="3_a0ufr"]
 [ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="4_xk1gt"]
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="5_0tbu8"]
+[ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="6_yj2yc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
@@ -92,3 +93,6 @@ position = Vector2(-993, -1293)
 
 [node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1568434019]
+script = ExtResource("6_yj2yc")

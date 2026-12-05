@@ -7,28 +7,28 @@ var speed = 500
 
 func _ready():
 	z_index = randi_range(0,10)
+	position.y = randf_range(123.0, 233.0)
 	
 	nodes.set("sprite", AnimatedSprite2D.new())
-	nodes.get("sprite").sprite_frames = preload("uid://cfoxbudysmmgk")
+	nodes.get("sprite").sprite_frames = preload("uid://crdbljoeohshu")
 	add_child(nodes.get("sprite"))
-	nodes.get("sprite").play("walk")
+	var sprite_frame : SpriteFrames = nodes.get("sprite").sprite_frames
+	var names : Array = sprite_frame.get_animation_names()
 	
-	nodes.set("label", Label.new())
-	nodes.get("label").text = "This is a car"
-	add_child(nodes.get("label"))
-	nodes.get("label").position.y -= 50
-	nodes.get("label").scale = Vector2(2,2)
+	var animation = randi_range(0, names.size()-1)
+	
+	nodes.get("sprite").play(names.get(animation))
 	
 	position = Vector2.ZERO
 	
-	while direction == 0:
-		direction = randi_range(-1,1)
+	speed = randf_range(5,50) * direction
 	
-	
-	
-	speed = randf_range(5,25)
+	if direction == -1:
+		nodes.get("sprite").flip_h = true
 
 func _physics_process(_delta):
+	
+	
 	if position.x > 10000 or position.x < -1000000:
 		queue_free()
 	
