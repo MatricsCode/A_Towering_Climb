@@ -51,12 +51,13 @@ func _switch_effects(new_state : int):
 	if new_state == player.States.GROUND:
 		emitters.get("Walking").amount = 8
 	
+	
 	elif new_state == player.States.OVERIDDEN:
 		for i in emitters.values():
 			i.emitting = false
-	
-	if new_state == player.States.ABILITY:
-		pass
+	elif new_state == player.States.ABILITY:
+		for i in emitters.values():
+			i.emitting = false
 	
 	current_state = new_state
 
