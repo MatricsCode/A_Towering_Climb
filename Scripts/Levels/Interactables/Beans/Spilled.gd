@@ -2,8 +2,14 @@ extends Effect
 
 @export var area : Area2D
 
+var modifier : float
+
 func _effect_ready():
 	area.position = interactable.position
+	
+	var collision_shape = RectangleShape2D.new()
+	collision_shape.size = Vector2(108.0, 12.5)
+	area.get_child(0).shape = collision_shape
 
 func _player_entered(_player : Player):
 	if !active:
@@ -14,8 +20,14 @@ func _player_entered(_player : Player):
 	interactable.sprite.play("spilled")
 	interactable.area.queue_free()
 	
+	modifier = (count / all_count)
+	
 	area.set_collision_mask_value(1, true)
 	area.body_entered.connect(_slip_player_entered)
+	var collision_shape : RectangleShape2D = area.get_child(0).shape
+	collision_shape.size.x *= 1.0 + modifier
+	
+	area.get_child(0).shape = collision_shape
 	
 	await get_tree().create_timer(0.1).timeout
 	

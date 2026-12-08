@@ -11,7 +11,7 @@ signal player_exited(body : Player, ability : Node)
 ## All of the different methods to interact with this interactable go here.
 ## Example: Beans can either be picked up and eaten (Effect1) OR spilled (Effect2).
 ## Preferably, you put the activator and the effect on the same index
-@export var effects  : Array[Node]
+@export var effects  : Array[Effect]
 ## If the activator script is on a different index to it's matching effect, 
 ## add the index of the activator script as the key and the index of the effect script as the value.
 ## It will be automatically rerouted in the _check_abilities function

@@ -4,8 +4,9 @@ class_name Effect
 @export var interactable : Interactable = null
 @export var nodes : Dictionary[String, Node] = {"sprite" : null, "area" : null}
 
+var all_count : float = 0
 var active = false
-var count = 0
+var count : float = 0
 
 func _ready():
 	interactable.player_entered.connect(_player_entered)

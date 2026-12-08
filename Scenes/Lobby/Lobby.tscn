@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://02lsioewivt8" path="res://Art/Tilemap/Finish6.png" id="11_imdcy"]
 [ext_resource type="Texture2D" uid="uid://b4n076qartmlm" path="res://Art/Tilemap/Finish7.png" id="12_u2wfh"]
 [ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="13_pk7kb"]
+[ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="14_1v33s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6nvb"]
 size = Vector2(8198, 10)
@@ -110,7 +111,12 @@ script = ExtResource("3_1pw17")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label5" type="RichTextLabel" parent="Label4" unique_id=355299114]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.180731
+anchor_top = -0.7722222
+anchor_right = 1.180731
+anchor_bottom = -0.7722222
 offset_top = 273.0
 offset_right = 1102.0
 offset_bottom = 351.0
@@ -125,7 +131,12 @@ scroll_active = false
 metadata/_edit_use_anchors_ = true
 
 [node name="Label3" type="RichTextLabel" parent="Label4" unique_id=795832922]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.7890463
+anchor_top = -3.5018518
+anchor_right = -0.7890463
+anchor_bottom = -3.202836
 offset_left = 160.0
 offset_top = -81.0
 offset_right = 1027.0049
@@ -136,33 +147,102 @@ theme_override_font_sizes/bold_italics_font_size = 48
 theme_override_font_sizes/italics_font_size = 48
 theme_override_font_sizes/mono_font_size = 48
 bbcode_enabled = true
-text = "Please Interact [color=black](E/CTRL)[/color] with everything here :D!
+text = "This WIDE open space is PERFECT for the ram ability :-D"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
 
-It all works (especially the flying sandwiches, interact with them!!!)
-"
+[node name="Label4" type="RichTextLabel" parent="Label4" unique_id=1657152897]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.034870494
+anchor_top = -0.29444444
+anchor_right = -0.034870494
+anchor_bottom = 0.00457142
+offset_left = 160.0
+offset_top = -81.0
+offset_right = 1027.0049
+offset_bottom = 346.53143
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "Please Interact [wave amp=25](E/CTRL)[/wave] with everything here :D!
+
+PS: Also explore this lobby! You can test out all of the abilities (the MAIN ones require you to interact to activate the abilities"
 scroll_active = false
 metadata/_edit_use_anchors_ = true
 
 [node name="Label8" type="RichTextLabel" parent="Label4" unique_id=226743769]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.4087148
-anchor_top = -0.048148148
-anchor_right = -0.4087148
-anchor_bottom = -0.048148148
+anchor_left = -0.39006296
+anchor_top = -0.17037015
+anchor_right = -0.39006296
+anchor_bottom = -0.17037015
 offset_left = 1052.0
 offset_top = 560.9999
 offset_right = 1636.0
 offset_bottom = 696.99994
-rotation = -0.38857928
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
 theme_override_font_sizes/bold_italics_font_size = 32
 theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/mono_font_size = 32
 bbcode_enabled = true
-text = "And if you interact with the flagpole, you ready up and can actually play :D"
+text = "If you interact with this, you go to the [tornado] actual [/tornado] game (your right now in the lobby "
 scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Label9" type="RichTextLabel" parent="Label4" unique_id=1956323334]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.7507143
+anchor_top = -1.498148
+anchor_right = -2.6647544
+anchor_bottom = -1.1537036
+offset_left = 1052.0
+offset_top = 560.9999
+offset_right = 1636.0
+offset_bottom = 696.99994
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "These here are BEANS!!!
+
+ They just float there, unless you use one of the MANY abilities with BEANS in their name"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label10" type="RichTextLabel" parent="Label4" unique_id=1847643990]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.5732269
+anchor_top = -0.90185165
+anchor_right = -1.487267
+anchor_bottom = -0.5574073
+offset_left = 1052.0
+offset_top = 560.9999
+offset_right = 1636.0
+offset_bottom = 696.99994
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "These here are BEANS!!!
+
+ They just float there, unless you use one of the MANY abilities with BEANS in their name"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=981998392]
@@ -185,3 +265,12 @@ shape = SubResource("CircleShape2D_hqh25")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=506914305]
 script = ExtResource("13_pk7kb")
+
+[node name="Beans" parent="." unique_id=446458985 instance=ExtResource("14_1v33s")]
+position = Vector2(-1925, -423)
+
+[node name="Beans2" parent="." unique_id=1023904275 instance=ExtResource("14_1v33s")]
+position = Vector2(-2525, -423)
+
+[node name="Beans3" parent="." unique_id=750836178 instance=ExtResource("14_1v33s")]
+position = Vector2(-3174, -423)
