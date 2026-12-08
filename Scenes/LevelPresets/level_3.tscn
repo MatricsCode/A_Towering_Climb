@@ -93,7 +93,6 @@ scroll_active = false
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1568434019]
-position = Vector2(1278, -413)
 script = ExtResource("6_yj2yc")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1761188939]
