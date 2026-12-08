@@ -90,9 +90,6 @@ position = Vector2(0, -20.000004)
 scale = Vector2(1, 1.0000005)
 shape = SubResource("RectangleShape2D_3yqq0")
 
-[node name="SpillEffect" type="Node" parent="." unique_id=923365891 node_paths=PackedStringArray("interactable", "nodes")]
+[node name="SpillEffect" type="Node" parent="." unique_id=923365891 node_paths=PackedStringArray("interactable")]
 script = ExtResource("7_3ppat")
 interactable = NodePath("..")
-nodes = {
-"sprite": NodePath("../Sprite")
-}

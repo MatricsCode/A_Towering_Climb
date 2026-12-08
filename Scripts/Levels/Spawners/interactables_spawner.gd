@@ -1,8 +1,7 @@
 extends MultiplayerSpawner
 
 @export var interactables : Array[PackedScene]
-@export var targets : Array[Node]
-@export var positions : Array[Vector2]
+@export var data : Array[Dictionary]
 
 #func _ready():
 	#spawn_function = spawning

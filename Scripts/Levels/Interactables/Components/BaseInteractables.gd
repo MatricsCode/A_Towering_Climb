@@ -27,7 +27,7 @@ signal player_exited(body : Player, ability : Node)
 
 var players := []
 
-func _ready():
+func _ready() -> void:
 	if auto_setup_area:
 		area.body_entered.connect(func(body : Node):
 			if !body.is_class("CharacterBody2D"):
@@ -48,17 +48,15 @@ func _ready():
 				
 				
 				player_exited.emit(body))
-	
-	_interactable_ready()
 
-func _interactable_ready():
+func _interactable_ready(data : Dictionary) -> void:
 	pass
 
 ## Called automatically (if auto_setup_area is true) when a player enters the interactable
-func _player_entered(_body : Player):
+func _player_entered(_body : Player) -> void:
 	pass
 ## Called automatically (if auto_setup_area is true) when a player exits the interactable
-func _player_exited(_body : Player):
+func _player_exited(_body : Player) -> void:
 	pass
 
 ## This checks the activators array for it the player has a coresponding ability.
@@ -94,7 +92,7 @@ func _check_abilities(player : Player) -> Dictionary[int, int]:
 		ability_dictionary[i] = index_effects.count(i)
 	
 	return ability_dictionary
-func _stick_to_ground(vertical_offset : float = 0):
+func _stick_to_ground(vertical_offset : float = 0) -> void:
 	var ground_detector = RayCast2D.new()
 	add_child(ground_detector)
 	
@@ -119,6 +117,6 @@ func _stick_to_ground(vertical_offset : float = 0):
 	
 	ground_detector.queue_free()
 
-func _stop_effects():
+func _stop_effects() -> void:
 	for i in effects:
 		i.set_process_mode(PROCESS_MODE_DISABLED)
