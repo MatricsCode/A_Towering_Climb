@@ -34,7 +34,7 @@ var debug_unlock := "DEBUG"
 
 var paused : bool = false
 
-var no_internet := false
+var steam_connection := 0
 
 var ability_count = 2
 
@@ -43,6 +43,8 @@ func _ready():
 	Signals.peer_joined.connect(func(ID : int): peers.append(ID))
 	Signals.peer_left.connect(func(ID : int): peers.erase(ID))
 	Signals.paused.connect(func(is_paused : bool): paused = is_paused)
+	Signals.steam_status.connect(func(status): steam_connection = status)
+	
 	
 	Signals.play_audio.connect(func(audio : int):
 		if audio == 0:

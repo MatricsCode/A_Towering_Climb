@@ -2,8 +2,6 @@ extends MarginContainer
 
 @export_group("Create")
 @export var host_button : HoverButton
-@export var join_button : HoverButton
-@export var lobby_join_id : LineEdit
 
 @export_group("UI Groups")
 @export var lobby_select_ui : Panel
@@ -22,13 +20,9 @@ extends MarginContainer
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	host_button.visible = false
-	join_button.visible = false
 	reload_lobbies_button.visible = false
 	
-	lobby_join_id.pivot_offset_ratio = Vector2(0.5, 0.5)
-	
 	host_button.pressed.connect(_host_pressed)
-	join_button.pressed.connect(_join_pressed)
 	
 	leave_button.pressed.connect(Networking._leave_lobby)
 	
@@ -49,41 +43,6 @@ func _host_pressed():
 	main_parent.visible = false
 	await get_tree().create_timer(0.5).timeout
 	Networking._host_lobby()
-func _join_pressed():
-	var lobby_id := lobby_join_id.text
-	
-	if lobby_id.is_valid_int():
-		_join_lobby(lobby_id)
-	else:
-		var direction = randi_range(-1,1)
-		while direction == 0:
-			direction = randi_range(-1,1)
-		
-		var wiggle = get_tree().create_tween()
-		wiggle.set_trans(Tween.TRANS_EXPO)
-		
-		lobby_join_id.editable = false
-		lobby_join_id.text = "Only Numbers, no names!"
-		wiggle.tween_property(lobby_join_id, "rotation_degrees", 20 * direction, 0.3)
-		
-		await wiggle.finished
-		wiggle.kill()
-		
-		wiggle = get_tree().create_tween()
-		wiggle.set_trans(Tween.TRANS_EXPO)
-		wiggle.tween_property(lobby_join_id, "rotation_degrees", 20 * direction * -1, 0.4)
-		
-		await wiggle.finished
-		wiggle.kill()
-		
-		wiggle = get_tree().create_tween()
-		wiggle.set_trans(Tween.TRANS_EXPO)
-		wiggle.tween_property(lobby_join_id, "rotation_degrees", 0, 0.3)
-		
-		await wiggle.finished
-		
-		lobby_join_id.editable = true
-		lobby_join_id.text = ""
 func _join_lobby(lobby_id : String):
 	Signals.vignette.emit(0.5,0.25)
 	main_parent.visible = false
@@ -108,7 +67,7 @@ func _lobby_match_list(lobbies : Array):
 		lobby_list.add_child(button)
 		
 		button.visible = false
-		#button.disabled = true
+		button.disabled = true
 func _search_request(new_text : String):
 	#var lobby_id = new_text.substr(2,-1)
 	
@@ -160,5 +119,7 @@ func _game_stopped(_winner):
 	main_parent.visible = false
 
 func _physics_process(_delta):
-	if GlobalScript.no_internet:
+	if GlobalScript.steam_connection == 2:
+		host_button.disabled = true
+		reload_lobbies_button.disabled = true
 		$LobbyUI/LobbySelect/LobbiesSelector/ConnectionIndicator.visible = true

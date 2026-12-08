@@ -20,7 +20,6 @@ func _ready():
 	Signals.lobby_start_game.connect(func(): 
 		Steam.setLobbyJoinable(current_lobby, false)
 		is_playing = true)
-	#Signals.readied_peer.connect(_check_peers)
 	Signals.player_ready.connect(func(info : Array):
 		ready_players[info[0]] = info[1]
 		var all_ready := true
@@ -42,6 +41,9 @@ func _ready():
 	Signals.lobby_finished_game.connect(func(_body):
 		ready_players.clear()
 		is_playing = false)
+	
+	var initialize_response: Dictionary = Steam.steamInitEx()
+	Signals.steam_status.emit(initialize_response.get("status"))
 	
 	Steam.initRelayNetworkAccess()
 	
@@ -121,7 +123,6 @@ func _request_lobby_list():
 	#if host:
 		#Steam.getLobbyData(current_lobby, "peers")
 
-
 func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id: int, chat_state: int):
 	if chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
 		_peer_joined.rpc(changed_id)
@@ -145,7 +146,7 @@ func _player_inputs():
 func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
-@rpc("authority", "call_local", "reliable")func _spawn_player(input_number, steam_ID):
+@rpc("authority", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
 	Signals.add_player.emit(input_number, steam_ID)
 @rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()
@@ -153,7 +154,5 @@ func _send_data(player : Player, is_ready : bool):
 	Signals.peer_joined.emit(ID)
 @rpc("authority", "call_local", "reliable") func _peer_left(ID : int):
 	Signals.peer_left.emit(ID)
-
-@rpc("any_peer", "call_local", "reliable")
-func _send_data_rpc(player : Player, is_ready : bool):
+@rpc("any_peer", "call_local", "reliable") func _send_data_rpc(player : Player, is_ready : bool):
 	Signals.player_ready.emit([player, is_ready, player.player_source])

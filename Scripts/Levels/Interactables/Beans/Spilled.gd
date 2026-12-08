@@ -19,6 +19,7 @@ func _player_entered(_player : Player):
 	
 	interactable.sprite.play("spilled")
 	interactable.area.queue_free()
+	interactable.visible = true
 	
 	modifier = (count / all_count)
 	

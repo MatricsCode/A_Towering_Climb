@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="4_xk1gt"]
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="5_0tbu8"]
 [ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="6_yj2yc"]
+[ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="7_vpldq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
@@ -13,6 +14,12 @@ size = Vector2(7186, 10)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_b4cut"]
 a = Vector2(613, -408)
 b = Vector2(1287, -408)
+
+[sub_resource type="Curve2D" id="Curve2D_vpldq"]
+_data = {
+"points": PackedVector2Array(0, 0, 500, -200, 341, 0, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
+}
+point_count = 3
 
 [node name="Level3" type="Node2D" unique_id=1795007488]
 
@@ -96,3 +103,16 @@ spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1568434019]
 script = ExtResource("6_yj2yc")
+
+[node name="MovingPlatform" parent="." unique_id=1413757584 node_paths=PackedStringArray("path", "path_follower") instance=ExtResource("7_vpldq")]
+position = Vector2(341, 0)
+path = NodePath("../Path2D")
+path_follower = NodePath("../Path2D/PathFollow2D")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1761188939]
+curve = SubResource("Curve2D_vpldq")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1405679115]
+position = Vector2(341, 0)
+rotation = -0.38050637
+loop = false

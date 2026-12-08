@@ -36,10 +36,9 @@ func button_pressed(data):
 	visible = false
 	vitaliser.visible = true
 
-func check(abilities : Dictionary):
-	print(abilities)
+func _check(check_abilities : Dictionary):
 	for i in indicators.get_children():
 		i.color = control.red
-		for y in abilities.keys():
+		for y in check_abilities.keys():
 			if buttons.get_child(i.get_index()).name == y:
 				i.color = control.green

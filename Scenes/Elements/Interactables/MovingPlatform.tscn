@@ -17,22 +17,20 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qioah"]
-size = Vector2(106.12245, 140)
+size = Vector2(106.12245, 80.00003)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qioah"]
 properties/0/path = NodePath(".:position1")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
-[node name="MovingPlatform" type="StaticBody2D" unique_id=1413757584 node_paths=PackedStringArray("area", "sprite")]
+[node name="MovingPlatform" type="Node2D" unique_id=18037344 node_paths=PackedStringArray("effects", "area", "sprite")]
 z_index = 1
-collision_layer = 16
-collision_mask = 0
 script = ExtResource("1_qioah")
 activators = Array[Script]([ExtResource("2_tix0t")])
+effects = [NodePath("Move")]
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
-metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023657875]
 position = Vector2(0, -105)
@@ -42,9 +40,10 @@ animation = &"Main"
 [node name="Area2D" type="Area2D" parent="." unique_id=2080228681]
 position = Vector2(0, -80)
 scale = Vector2(1.9599999, 1)
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938519398]
-scale = Vector2(0.9999999, 0.9999999)
+scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_qioah")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1567754175]
@@ -57,3 +56,5 @@ nodes = {
 "area": NodePath("../Area2D"),
 "sprite": NodePath("../AnimatedSprite2D")
 }
+
+[node name="Sabotage" type="Node" parent="." unique_id=2132335387]

@@ -4,9 +4,12 @@ extends Interactable
 @export var path_follower : PathFollow2D
 
 func _interactable_ready():
+	print(area.get_signal_connection_list("body_entered"))
 	_stick_to_ground()
 
 func _player_entered(player : Player):
+	print("player entered")
+	
 	var trigger_effects = _check_abilities(player)
 	
 	for i in trigger_effects.keys():

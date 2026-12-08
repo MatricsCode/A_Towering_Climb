@@ -95,8 +95,6 @@ func sort():
 		if i == current_button:
 			current_ability = abilities.keys().get(abilities.values().find(i))
 	
-	print(current_ability)
-	
 	for i in passive_indicators.get_children():
 		for y in abilities.keys():
 			if i.name == y and y != current_ability:

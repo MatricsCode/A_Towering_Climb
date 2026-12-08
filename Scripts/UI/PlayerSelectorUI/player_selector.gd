@@ -14,9 +14,6 @@ var green = Color.hex(0x74a642)
 var red = Color.hex(0xcf573c)
 
 func _ready():
-	print("---------------------")
-	print("In the Player Selector Main Script you have 2 color variables, but they haven't been working properly!")
-	print("---------------------")
 	
 	$MarginContainer/VBoxContainer/Label.text = str("ID: ", player)
 

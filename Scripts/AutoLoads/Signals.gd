@@ -2,12 +2,17 @@ extends Node2D
 
 # These are the basic Steam Signals, required for creating, entering and exiting a lobby:
 # They also set the lobby ID in "Networking"
-## This signal is emited once a Lobby is created and contains the coresponding lobbies ID
+
+## This signal is emitted on game start and tells the rest of the game the status of steam
+## 0 is everything ok, 1 is something went wrong, 
+## 2 is no connection (probably Steam is offline), 3 is Steam is outdated
+@warning_ignore("unused_signal") signal steam_status(status)
+## This signal is emitted once a Lobby is created and contains the coresponding lobbies ID
 @warning_ignore("unused_signal") signal host_created(lobby_id : int)
-## This signal is emited once your peer joins a lobby (also emited when a lobby is created)
+## This signal is emitted once your peer joins a lobby (also emitted when a lobby is created)
 ## and contains the coresponding lobbies ID
 @warning_ignore("unused_signal") signal lobby_joined(lobby_id : int)
-## This signal is emited once your peer leaves a lobby (Not being emited yet)
+## This signal is emitted once your peer leaves a lobby (Not being emitted yet)
 ## and contains the coresponding lobbies ID
 @warning_ignore("unused_signal") signal lobby_left(lobby_id : int)
 

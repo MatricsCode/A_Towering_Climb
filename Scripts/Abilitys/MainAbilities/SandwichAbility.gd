@@ -8,7 +8,7 @@ var timer : Timer
 
 func _ability_ready():
 	timer = Timer.new()
-	timer.wait_time = 5
+	timer.wait_time = 5 
 	timer.one_shot = true
 	add_child(timer)
 	
