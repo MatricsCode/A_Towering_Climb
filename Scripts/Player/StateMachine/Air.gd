@@ -22,6 +22,9 @@ func _ready():
 	detectors.on_ground.connect(func(is_true : bool):
 		if !current or !is_true:
 			return
+		if !player.current_state == player.States.AIR:
+			print("Bogey")
+		
 		switch.emit(player.States.GROUND, "Land", fall_speed)
 		fall_speed = 25
 		can_control = true

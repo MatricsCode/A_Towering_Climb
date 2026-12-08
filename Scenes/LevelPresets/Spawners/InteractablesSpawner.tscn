@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ci36pfrutwlfx" path="res://Scripts/Levels/Spawners/interactables_spawner.gd" id="1_exkxp"]
 
-[node name="InteractablesSpawner" type="MultiplayerSpawner"]
+[node name="InteractablesSpawner" type="MultiplayerSpawner" unique_id=1668000553]
 spawn_path = NodePath(".")
 script = ExtResource("1_exkxp")

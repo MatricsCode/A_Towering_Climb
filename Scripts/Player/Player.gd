@@ -99,6 +99,19 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 		sprite.sprite_frames = player_source.sprite_frame
 		sprite.play("idle"))
 	
+	#switched.connect(func(new_state : int):
+		#var string : String = ""
+		#if new_state == 0: string = "Ground"
+		#elif new_state == 1: string = "Air"
+		#elif new_state == 2: string = "Climb"
+		#elif new_state == 3: string = "Paused"
+		#elif new_state == 4: string = "Ability"
+		#elif new_state == 5: string = "Overide"
+		#elif new_state == 6: string = "Switching"
+		#elif new_state == 1: string = "Empty"
+		#
+		#print("new_state is : %s" % string))
+	
 	for i in main_vars:
 		for y in main_vars[i]:
 			main_vars_reset.append(main_vars.get(i).get(y))

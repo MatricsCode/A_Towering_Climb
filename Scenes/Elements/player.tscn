@@ -433,9 +433,9 @@ process_material = SubResource("ParticleProcessMaterial_h4ha0")
 [node name="Landing" type="GPUParticles2D" parent="ParticleEffects" unique_id=507427073]
 emitting = false
 texture = ExtResource("13_dh1om")
-lifetime = 0.75
+lifetime = 0.4
 one_shot = true
-explosiveness = 0.75
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_er752")
 
 [node name="Jumping" type="GPUParticles2D" parent="ParticleEffects" unique_id=2043362865]

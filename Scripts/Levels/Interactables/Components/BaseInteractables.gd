@@ -22,9 +22,9 @@ signal player_exited(body : Player, ability : Node)
 @export var sprite : AnimatedSprite2D
 
 @export_group("Optional")
-@export var target : Node
 @export var auto_setup_area := true
 
+var data : Dictionary
 var players := []
 
 func _ready() -> void:
@@ -49,7 +49,7 @@ func _ready() -> void:
 				
 				player_exited.emit(body))
 
-func _interactable_ready(data : Dictionary) -> void:
+func _interactable_ready() -> void:
 	pass
 
 ## Called automatically (if auto_setup_area is true) when a player enters the interactable

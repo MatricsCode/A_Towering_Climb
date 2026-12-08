@@ -2,7 +2,7 @@ extends Interactable
 
 @export var collected_VFX : GPUParticles2D
 
-func _interactable_ready(data : Dictionary) -> void:
+func _interactable_ready() -> void:
 	position = data.get("Position")
 	area.set_collision_layer_value(1,false)
 	_stick_to_ground()

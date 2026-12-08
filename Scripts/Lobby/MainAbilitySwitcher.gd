@@ -59,7 +59,9 @@ func _editing_player(player : Player):
 		player.main_vars.get("other_vars").set("camera_follow", true)
 		player._status_effect_update(false, "")
 	else:
-		player.current_state = player.States.PAUSED
+		player.current_state = player.States.OVERIDDEN
+		player.position = position
+		player.velocity = Vector2.ZERO
 		editing_players.append(player)
 		player._status_effect_update(true, null)
 		Networking._send_data(player, false)

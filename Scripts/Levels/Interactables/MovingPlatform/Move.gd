@@ -2,7 +2,6 @@ extends Effect
 
 enum States {MOVING_PLAYER, MOVING_BACK}
 
-var path : Path2D
 var path_follower : PathFollow2D
 
 var current_state := 0
@@ -10,7 +9,7 @@ var current_state := 0
 var player : Player
 
 func _effect_ready():
-	path_follower = interactable.target
+	path_follower = interactable.path_follow
 
 func _player_entered(entered_player : Player):
 	player.current_state = player.States.OVERIDDEN

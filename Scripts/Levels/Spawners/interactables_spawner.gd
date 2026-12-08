@@ -8,11 +8,12 @@ func _ready():
 	
 	for i in interactables.size():
 		spawn(i)
+		get_child(i)._interactable_ready()
 
 func _spawning(number : int):
 	var child : Interactable = null
 	
 	child = interactables.get(number).instantiate()
-	add_child(child)
+	child.data = data.get(number)
 	
-	child._interactable_ready(data.get(number))
+	return child

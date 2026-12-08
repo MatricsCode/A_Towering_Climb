@@ -2,7 +2,7 @@ extends Interactable
 
 var current_effect := -1
 
-func _interactable_ready(data : Dictionary) -> void:
+func _interactable_ready() -> void:
 	position = data.get("Position")
 	sprite.play("Full")
 	_stick_to_ground()

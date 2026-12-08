@@ -73,8 +73,10 @@ scale = Vector2(1.0046, 0.996686)
 script = ExtResource("1_xwc7i")
 activators = Array[Script]([ExtResource("2_61h7m")])
 effects = [NodePath("SpillEffect")]
+links = null
 area = NodePath("Area2D")
 sprite = NodePath("Sprite")
+auto_setup_area = null
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=102988255]
 position = Vector2(-144.336, -299.99417)

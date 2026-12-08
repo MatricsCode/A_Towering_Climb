@@ -67,7 +67,7 @@ func _lobby_match_list(lobbies : Array):
 		lobby_list.add_child(button)
 		
 		button.visible = false
-		button.disabled = true
+		#button.disabled = true
 func _search_request(new_text : String):
 	#var lobby_id = new_text.substr(2,-1)
 	
@@ -110,6 +110,8 @@ func _joined_lobby(lobby_id : int):
 	var text = str(Steam.getLobbyData(lobby_id, "name"), "'s lobby | ", lobby_id)
 	lobby_text.text = text
 func _left_lobby(_lobby_id : int):
+	
+	
 	lobby_select_ui.visible = true
 	lobby_main_ui.visible = false
 

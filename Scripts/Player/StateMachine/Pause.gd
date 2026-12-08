@@ -1,7 +1,6 @@
 extends Node
 
-@warning_ignore("unused_signal")
-signal switch(new_state, additional)
+@warning_ignore("unused_signal") signal switch(new_state, additional)
 
 @export var player : CharacterBody2D
 @export var sprite : AnimatedSprite2D
