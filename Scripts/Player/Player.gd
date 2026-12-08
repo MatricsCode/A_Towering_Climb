@@ -51,6 +51,8 @@ var main_vars_reset = []
 
 var inputs = {}
 
+var test_state := 0
+
 ## ---- Functions ----
 func _ready(): ## Runns as soon as the player is loaded into the scenes
 	GlobalScript.player_positions.set(self, position)
@@ -99,24 +101,12 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 		sprite.sprite_frames = player_source.sprite_frame
 		sprite.play("idle"))
 	
-	#switched.connect(func(new_state : int):
-		#var string : String = ""
-		#if new_state == 0: string = "Ground"
-		#elif new_state == 1: string = "Air"
-		#elif new_state == 2: string = "Climb"
-		#elif new_state == 3: string = "Paused"
-		#elif new_state == 4: string = "Ability"
-		#elif new_state == 5: string = "Overide"
-		#elif new_state == 6: string = "Switching"
-		#elif new_state == 1: string = "Empty"
-		#
-		#print("new_state is : %s" % string))
-	
 	for i in main_vars:
 		for y in main_vars[i]:
 			main_vars_reset.append(main_vars.get(i).get(y))
 	
 	await _configure_inputs()
+	
 	current_state = States.AIR
 	start.emit()
 	update_source.emit()
@@ -130,7 +120,7 @@ func _physics_process(_delta):  ## Runs every physics frames
 
 ## -- Switch Functions --
 func _switch_ground(new_state : States, additional := ""):
-	if !main_vars.get("other_vars")["can_switch"]:
+	if !main_vars.get("other_vars").get("can_switch"):
 		return
 	
 	if new_state == States.AIR:
@@ -145,7 +135,7 @@ func _switch_ground(new_state : States, additional := ""):
 	switched.emit(new_state)
 	current_state = new_state
 func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
-	if !main_vars.get("other_vars")["can_switch"]:
+	if !main_vars.get("other_vars").get("can_switch"):
 		return
 	
 	if additional == "WallHit":
@@ -169,7 +159,7 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 	switched.emit(new_state)
 	current_state = new_state
 func _switch_climb(new_state : States, additional := ""):
-	if !main_vars.get("other_vars")["can_switch"]:
+	if !main_vars.get("other_vars").get("can_switch"):
 		return
 	
 	if new_state == States.GROUND:

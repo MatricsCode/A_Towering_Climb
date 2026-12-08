@@ -12,8 +12,6 @@ var lobby : Node2D
 var level : Node2D
 var camera : Node2D
 
-@export var player_placements : Node2D
-
 func _ready():
 	lobby = LOBBY.instantiate()
 	add_child(lobby)
@@ -27,17 +25,9 @@ func _ready():
 		add_child(lobby)
 		level.queue_free())
 	
-	Signals.add_player.connect(_spawn_players)
-	
-	#if Networking.peer.get_unique_id() == Steam.getLobbyOwner(Networking.current_lobby):
-	#Signals.lobby_start_game.connect(_spawn_players)
-	await get_tree().create_timer(0.1).timeout
-	move_child(player_placements, get_child_count()-1)
+	#Signals.add_player.connect(_spawn_players)
 
 func _level_select():
-	#for i in GlobalScript.players:
-		#pass
-	
 	if level != null:
 		level.queue_free()
 	
@@ -50,60 +40,6 @@ func _level_select():
 	
 	add_child(level)
 	
-#	camera.player = GlobalScript.players.get(Steam.getSteamID())[0]
 	Signals.start_anim_finished.emit()
 	
 	lobby.queue_free()
-
-func _spawn_players(number : int, steam_ID):
-	var _owner = Steam.getLobbyOwner(Networking.current_lobby)
-	var _self = Steam.getSteamID()
-	
-	if !Networking.host and player_placements.get_child_count() > 1:#Steam.getSteamID() != Steam.getLobbyOwner(Networking.current_lobby):
-		return
-	
-	#var player_count = player_placements.get_children().size()
-	#while player_count > 1:
-		#player_placements.get_child(1).queue_free()
-		#player_count -= 1
-	
-	var player_source = PlayerSource.new()
-	
-	player_source.player_name = str(Steam.getPersonaName(), "_", number)
-	player_source.player_number = number
-	
-	player_source.main_ability = GlobalScript.MAIN_ABILITIES.get("Ram")
-	for i in GlobalScript.ability_count:
-		player_source.passive_abilities.append(GlobalScript.PASS_ABILITIES.get("Glide"))
-	player_source.secret_ability = GlobalScript.SECRET_ABILITIES.get("Climber")
-	
-	player_source.slider_theme = GlobalScript.THEMES.get("Climber")
-	player_source.sprite_frame = GlobalScript.SPRITES.get("Climber")
-	player_source.steam_ID = steam_ID
-	
-	var player = PLAYER.instantiate()
-	player.player_source = player_source
-	
-	player_placements.add_child(player)
-	
-	player.position.y = -250
-	if !GlobalScript.players.has(Steam.getSteamID()):
-		GlobalScript.players[Steam.getSteamID()] = []
-	GlobalScript.players.get(Steam.getSteamID()).append(player)
-	
-	Signals.player_created.emit(player)
-	
-	#for player_ID in GlobalScript.players:
-		#var player_data : Array
-		#player_data = GlobalScript.players[player_ID]
-		#for players in player_data:
-			#var player = PLAYER.instantiate()
-			#var player_data_2 : PlayerSource
-			#player_data_2 = players
-			#
-			#player.player_source = player_data_2
-			#
-			#player_placements.add_child(player)
-			#player.position.y = -10
-			#
-			#player.start.emit()

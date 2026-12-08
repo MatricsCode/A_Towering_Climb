@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://c2kbb3vdndd4g"]
 
-[ext_resource type="Script" uid="uid://ck5jp4kr670ps" path="res://Scripts/Player/Player.gd" id="1_nn08x"]
-[ext_resource type="Script" uid="uid://cfhqtcjpmpt2f" path="res://Scripts/Player/StateMachine/Ground.gd" id="2_bhhdu"]
-[ext_resource type="Script" uid="uid://b0cyxdudk1n30" path="res://Scripts/Player/StateMachine/Air.gd" id="3_megsn"]
-[ext_resource type="Script" uid="uid://cpewpue8xd833" path="res://Scripts/Player/StateMachine/Climb.gd" id="4_yoq75"]
-[ext_resource type="Script" uid="uid://qbo6p8gv1xdl" path="res://Scripts/Player/StateMachine/Pause.gd" id="5_ksbbd"]
-[ext_resource type="Script" uid="uid://c22ccct5h31um" path="res://Scripts/Player/StateMachine/AbilityManager.gd" id="5_yoq75"]
-[ext_resource type="Script" uid="uid://mcnni8yg2jru" path="res://Scripts/Player/StateMachine/Animations.gd" id="6_gymyn"]
-[ext_resource type="Script" uid="uid://uiuqna3h4o6m" path="res://Scripts/Player/StateMachine/Debug.gd" id="7_bu0hs"]
-[ext_resource type="SpriteFrames" uid="uid://c2turr7b108g7" path="res://Components/SpriteFrames/Players/Climber1.tres" id="7_f1ek2"]
-[ext_resource type="Script" uid="uid://5ld7a65652d1" path="res://Scripts/Player/Detectors.gd" id="8_tx1dd"]
-[ext_resource type="Script" uid="uid://bb615p7kivk5g" path="res://Scripts/Player/ParticleEffects.gd" id="11_kyi1y"]
-[ext_resource type="Script" uid="uid://dwxqebke4vall" path="res://Scripts/Player/AbilityHelper.gd" id="11_ojo2w"]
-[ext_resource type="Texture2D" uid="uid://ctpfthq40ekb" path="res://Art/ParticleEffect.png" id="13_dh1om"]
+[ext_resource type="Script" uid="uid://ck5jp4kr670ps" path="res://Scripts/Player/Player.gd" id="1_hkv5g"]
+[ext_resource type="SpriteFrames" uid="uid://c2turr7b108g7" path="res://Components/SpriteFrames/Players/Climber1.tres" id="2_odvyg"]
+[ext_resource type="Script" uid="uid://cfhqtcjpmpt2f" path="res://Scripts/Player/StateMachine/Ground.gd" id="3_6lh5d"]
+[ext_resource type="Script" uid="uid://b0cyxdudk1n30" path="res://Scripts/Player/StateMachine/Air.gd" id="4_qgbed"]
+[ext_resource type="Script" uid="uid://cpewpue8xd833" path="res://Scripts/Player/StateMachine/Climb.gd" id="5_4qnln"]
+[ext_resource type="Script" uid="uid://qbo6p8gv1xdl" path="res://Scripts/Player/StateMachine/Pause.gd" id="6_4jx0f"]
+[ext_resource type="Script" uid="uid://uiuqna3h4o6m" path="res://Scripts/Player/StateMachine/Debug.gd" id="7_qpisp"]
+[ext_resource type="Script" uid="uid://mcnni8yg2jru" path="res://Scripts/Player/StateMachine/Animations.gd" id="8_tkshq"]
+[ext_resource type="Script" uid="uid://5ld7a65652d1" path="res://Scripts/Player/Detectors.gd" id="9_rl6ay"]
+[ext_resource type="Script" uid="uid://c22ccct5h31um" path="res://Scripts/Player/StateMachine/AbilityManager.gd" id="10_waigq"]
+[ext_resource type="Script" uid="uid://dwxqebke4vall" path="res://Scripts/Player/AbilityHelper.gd" id="11_os3mb"]
+[ext_resource type="Script" uid="uid://bb615p7kivk5g" path="res://Scripts/Player/ParticleEffects.gd" id="12_tyla8"]
+[ext_resource type="Texture2D" uid="uid://ctpfthq40ekb" path="res://Art/ParticleEffect.png" id="13_35d7n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(80, 160)
@@ -211,7 +211,7 @@ process_mode = 3
 z_index = 3
 collision_layer = 21
 collision_mask = 10
-script = ExtResource("1_nn08x")
+script = ExtResource("1_hkv5g")
 sprite = NodePath("Sprite")
 detectors = NodePath("Detectors")
 animations = NodePath("Animations")
@@ -227,7 +227,7 @@ pause = NodePath("States/Pause")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1227623305]
 position = Vector2(0, -160)
-sprite_frames = ExtResource("7_f1ek2")
+sprite_frames = ExtResource("2_odvyg")
 animation = &"fall"
 speed_scale = 2.0
 flip_h = true
@@ -236,39 +236,39 @@ metadata/_edit_lock_ = true
 [node name="States" type="Node" parent="." unique_id=542146053]
 
 [node name="Ground" type="Node" parent="States" unique_id=2026003696 node_paths=PackedStringArray("player", "sprite", "detectors")]
-script = ExtResource("2_bhhdu")
+script = ExtResource("3_6lh5d")
 wait_time = 0.03
 player = NodePath("../..")
 sprite = NodePath("../../Sprite")
 detectors = NodePath("../../Detectors")
 
 [node name="Air" type="Node" parent="States" unique_id=738846656 node_paths=PackedStringArray("player", "sprite", "detectors")]
-script = ExtResource("3_megsn")
+script = ExtResource("4_qgbed")
 player = NodePath("../..")
 sprite = NodePath("../../Sprite")
 detectors = NodePath("../../Detectors")
 wait_time = 0.2
 
 [node name="Climb" type="Node" parent="States" unique_id=558835932 node_paths=PackedStringArray("player", "sprite", "detectors")]
-script = ExtResource("4_yoq75")
+script = ExtResource("5_4qnln")
 player = NodePath("../..")
 sprite = NodePath("../../Sprite")
 detectors = NodePath("../../Detectors")
 
 [node name="Pause" type="Node" parent="States" unique_id=1917950217 node_paths=PackedStringArray("player", "sprite", "detectors")]
-script = ExtResource("5_ksbbd")
+script = ExtResource("6_4jx0f")
 player = NodePath("../..")
 sprite = NodePath("../../Sprite")
 detectors = NodePath("../../Detectors")
 
 [node name="Debug" type="Node" parent="States" unique_id=933224509 node_paths=PackedStringArray("player", "sprite", "detectors")]
-script = ExtResource("7_bu0hs")
+script = ExtResource("7_qpisp")
 player = NodePath("../..")
 sprite = NodePath("../../Sprite")
 detectors = NodePath("../../Detectors")
 
 [node name="Animations" type="Node" parent="." unique_id=512623372 node_paths=PackedStringArray("player", "sprite", "ground", "air", "climb", "pause")]
-script = ExtResource("6_gymyn")
+script = ExtResource("8_tkshq")
 player = NodePath("..")
 sprite = NodePath("../Sprite")
 ground = NodePath("../States/Ground")
@@ -284,7 +284,7 @@ shape = SubResource("RectangleShape2D_cvnsp")
 replication_config = SubResource("SceneReplicationConfig_cvnsp")
 
 [node name="Detectors" type="Node2D" parent="." unique_id=624981414 node_paths=PackedStringArray("player", "left_roof", "right_roof", "left_ground", "right_ground", "left_wall", "right_wall", "left_edge", "right_edge")]
-script = ExtResource("8_tx1dd")
+script = ExtResource("9_rl6ay")
 player = NodePath("..")
 left_roof = NodePath("RoofDetectors/RoofDetector1")
 right_roof = NodePath("RoofDetectors/RoofDetector2")
@@ -353,14 +353,14 @@ collision_mask = 2
 hit_from_inside = true
 
 [node name="Abilities" type="Node" parent="." unique_id=2001463068 node_paths=PackedStringArray("player", "sprite", "detectors", "particle_effects")]
-script = ExtResource("5_yoq75")
+script = ExtResource("10_waigq")
 player = NodePath("..")
 sprite = NodePath("../Sprite")
 detectors = NodePath("../Detectors")
 particle_effects = NodePath("../ParticleEffects")
 
 [node name="HelperScripts" type="Node" parent="." unique_id=600148647 node_paths=PackedStringArray("player", "nodes")]
-script = ExtResource("11_ojo2w")
+script = ExtResource("11_os3mb")
 player = NodePath("..")
 nodes = {
 "detector": NodePath("../Detectors"),
@@ -413,26 +413,26 @@ stretch_mode = 2
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=62276811]
 
 [node name="ParticleEffects" type="Node2D" parent="." unique_id=94927592 node_paths=PackedStringArray("player")]
-script = ExtResource("11_kyi1y")
+script = ExtResource("12_tyla8")
 player = NodePath("..")
 
 [node name="Walking" type="GPUParticles2D" parent="ParticleEffects" unique_id=527827237]
 emitting = false
-texture = ExtResource("13_dh1om")
+texture = ExtResource("13_35d7n")
 process_material = SubResource("ParticleProcessMaterial_hqh25")
 
 [node name="Climbing" type="GPUParticles2D" parent="ParticleEffects" unique_id=513289167]
 position = Vector2(-60, -96)
 emitting = false
 amount = 6
-texture = ExtResource("13_dh1om")
+texture = ExtResource("13_35d7n")
 lifetime = 0.5
 explosiveness = 0.24
 process_material = SubResource("ParticleProcessMaterial_h4ha0")
 
 [node name="Landing" type="GPUParticles2D" parent="ParticleEffects" unique_id=507427073]
 emitting = false
-texture = ExtResource("13_dh1om")
+texture = ExtResource("13_35d7n")
 lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
@@ -441,7 +441,7 @@ process_material = SubResource("ParticleProcessMaterial_er752")
 [node name="Jumping" type="GPUParticles2D" parent="ParticleEffects" unique_id=2043362865]
 emitting = false
 amount = 4
-texture = ExtResource("13_dh1om")
+texture = ExtResource("13_35d7n")
 lifetime = 0.5
 explosiveness = 0.33
 process_material = SubResource("ParticleProcessMaterial_ojo2w")

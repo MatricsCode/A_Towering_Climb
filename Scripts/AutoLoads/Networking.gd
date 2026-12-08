@@ -126,7 +126,7 @@ func _request_lobby_list():
 func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id: int, chat_state: int):
 	if chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
 		_peer_joined.rpc(changed_id)
-	elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
+	elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_LEFT and host:
 		_peer_left.rpc(changed_id)
 
 func _player_inputs():
@@ -146,8 +146,9 @@ func _player_inputs():
 func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
-@rpc("authority", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
-	Signals.add_player.emit(input_number, steam_ID)
+@rpc("any_peer", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
+	prints(input_number, steam_ID, Steam.getSteamID())
+	Signals.add_player.emit([randi_range(0, 100), input_number])
 @rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()
 @rpc("authority", "call_local", "reliable") func _peer_joined(ID : int):

@@ -29,7 +29,8 @@ extends Node2D
 @warning_ignore("unused_signal") signal peer_joined(ID : int)
 @warning_ignore("unused_signal") signal peer_waiting(ID : int)
 
-@warning_ignore("unused_signal") signal add_player(input_number : int, steam_ID : int)
+## Data is an array, consisting of the steam ID ([0]) and the player number ([1])
+@warning_ignore("unused_signal") signal add_player(data : Array)
 @warning_ignore("unused_signal") signal player_created(player : Player)
 @warning_ignore("unused_signal") signal player_deleted(player : Player)
 @warning_ignore("unused_signal") signal player_ready(info : Array)
