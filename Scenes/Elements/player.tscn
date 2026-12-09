@@ -373,9 +373,15 @@ offset_left = -180.0
 offset_top = -409.0
 offset_right = 180.0
 offset_bottom = -186.0
+theme_override_constants/separation = 15
+
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer" unique_id=776959705]
+visible = false
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+show_percentage = false
 
 [node name="SecondaryText" type="RichTextLabel" parent="HBoxContainer" unique_id=937114686]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/normal_font_size = 32
@@ -402,7 +408,7 @@ theme_override_font_sizes/font_size = 32
 text = "Dave"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
+clip_text = true
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/HBoxContainer" unique_id=1047417563]
 layout_mode = 2

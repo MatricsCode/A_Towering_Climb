@@ -19,6 +19,7 @@ signal change_main_vars()
 @export var sound_effects : AudioStreamPlayer
 @export var particle_effects : Node2D
 @export_subgroup("UI tags")
+@export var show_bar : ProgressBar
 @export var steam_name : Label
 @export var status_image : TextureRect
 @export var secondary_text : RichTextLabel
@@ -138,9 +139,13 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 	if !main_vars.get("other_vars").get("can_switch"):
 		return
 	
+	var emit = true
+	
 	if additional == "WallHit":
 		climb._slide(fall_speed)
 	elif additional == "Land":
+		switched.emit(new_state)
+		emit = false
 		current_state = States.OVERIDDEN
 		var crouch_time = fall_speed / 19200.0
 		animations.overide = true
@@ -152,11 +157,9 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		
 		await get_tree().create_timer(crouch_time).timeout
 		animations.overide = false
-		
 	
 	_reset_main_vars()
-	
-	switched.emit(new_state)
+	if emit: switched.emit(new_state)
 	current_state = new_state
 func _switch_climb(new_state : States, additional := ""):
 	if !main_vars.get("other_vars").get("can_switch"):
