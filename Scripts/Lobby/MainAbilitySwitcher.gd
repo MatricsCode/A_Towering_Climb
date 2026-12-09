@@ -60,6 +60,7 @@ func _editing_player(player : Player):
 	if editing_players.has(player):
 		player.current_state = player.States.GROUND
 		editing_players.erase(player)
+		player.main_vars.get("other_vars").set("can_switch", true)
 		player.main_vars.get("other_vars").set("camera_follow", true)
 		player._status_effect_update(false, "")
 	else:

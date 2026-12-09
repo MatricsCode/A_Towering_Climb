@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="5_0tbu8"]
 [ext_resource type="PackedScene" uid="uid://bqn3jg2ms8eig" path="res://Scenes/LevelPresets/Spawners/InteractablesSpawner.tscn" id="6_vpldq"]
 [ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="6_yj2yc"]
+[ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="8_71yra"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
@@ -17,9 +18,9 @@ b = Vector2(1287, -408)
 
 [sub_resource type="Curve2D" id="Curve2D_vpldq"]
 _data = {
-"points": PackedVector2Array(0, 0, 500, -200, 341, 0, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
+"points": PackedVector2Array(1833.2615, 325.78726, -1833.2615, -325.78726, 341, 0, -94.15288, 313.84293, 94.15288, -313.84293, -1819, -834, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
 }
-point_count = 3
+point_count = 4
 
 [node name="Level3" type="Node2D" unique_id=1795007488]
 
@@ -95,20 +96,23 @@ spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])
 [node name="Node2D" type="Node2D" parent="." unique_id=1568434019]
 script = ExtResource("6_yj2yc")
 
-[node name="Path2D" type="Path2D" parent="." unique_id=1761188939]
+[node name="SkyLiftPath1" type="Path2D" parent="." unique_id=1761188939]
 curve = SubResource("Curve2D_vpldq")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1405679115]
+[node name="PathFollow2D" type="PathFollow2D" parent="SkyLiftPath1" unique_id=1405679115]
 position = Vector2(341, 0)
-rotation = -0.38050637
+rotation = -2.9657195
 loop = false
 
 [node name="InteractablesSpawner" parent="." unique_id=2007877379 instance=ExtResource("6_vpldq")]
-interactables = Array[PackedScene]([ExtResource("3_a0ufr"), ExtResource("4_xk1gt"), ExtResource("4_xk1gt")])
+interactables = Array[PackedScene]([ExtResource("3_a0ufr"), ExtResource("4_xk1gt"), ExtResource("4_xk1gt"), ExtResource("8_71yra")])
 data = Array[Dictionary]([{
 "Position": Vector2(1278, -413)
 }, {
 "Position": Vector2(-750, -1293)
 }, {
 "Position": Vector2(-1929, -2003)
+}, {
+"Position": Vector2(0, 0),
+"Target": NodePath("../SkyLiftPath1/PathFollow2D")
 }])

@@ -19,7 +19,6 @@ func _player_entered(_player : Player):
 	
 	interactable.sprite.play("spilled")
 	interactable.area.queue_free()
-	interactable.visible = true
 	
 	modifier = (count / all_count)
 	
@@ -31,6 +30,8 @@ func _player_entered(_player : Player):
 	area.get_child(0).shape = collision_shape
 	
 	await get_tree().create_timer(0.1).timeout
+	
+	interactable.visible = true
 	
 	active = true
 
