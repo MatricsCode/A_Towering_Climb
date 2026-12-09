@@ -7,11 +7,14 @@ const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
 	"Utility Key" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2"),
 	"Bean Spill" : preload("uid://1pvjkp0rf4rn")}
 const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
-	"Climber2" : preload("uid://b7mnofa2oprer"), "Baker" : preload("uid://c4txelvibyrbp")}
+	"Climber2" : preload("uid://b7mnofa2oprer"), "Baker" : preload("uid://c4txelvibyrbp"),
+	"Heinrich" : preload("uid://bs1ht27ylibk")}
 const SPRITES = {"Climber" : preload("uid://c2turr7b108g7"),
-	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),}
+	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),
+	"Heinrich" : preload("uid://chuyvy5hcxxdr")}
 const THEMES = {"Climber" : preload("uid://bdjgx5pmdia66"),
-	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud")}
+	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud"),
+	"Heinrich" : preload("uid://c5yirep6kr13i")}
 
 @export var button_hover : AudioStreamPlayer
 @export var button_exited : AudioStreamPlayer
@@ -70,19 +73,6 @@ func _input(event):
 	elif debug_unlock == debug_inputs && can_debug:
 		debug = !debug
 		Signals.debug.emit(debug)
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

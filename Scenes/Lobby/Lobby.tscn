@@ -223,10 +223,10 @@ metadata/_edit_use_anchors_ = true
 [node name="Label10" type="RichTextLabel" parent="Label4" unique_id=1847643990]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.5732269
-anchor_top = -0.90185165
-anchor_right = -1.487267
-anchor_bottom = -0.5574073
+anchor_left = -1.5789034
+anchor_top = -1.0388887
+anchor_right = -1.3202131
+anchor_bottom = -0.5296295
 offset_left = 1052.0
 offset_top = 560.9999
 offset_right = 1636.0
@@ -237,9 +237,11 @@ theme_override_font_sizes/bold_italics_font_size = 32
 theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/mono_font_size = 32
 bbcode_enabled = true
-text = "These here are BEANS!!!
+text = "These here are Ability/Outfit Switchers!!!
 
- They just float there, unless you use one of the MANY abilities with BEANS in their name"
+They allow you to, well, switch your abilities and outfits :D!!!
+
+There are the main abilities and the secondary abilities, the main abilities require the player to press a button, the secondary abilities do their things on their own."
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

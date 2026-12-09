@@ -1,0 +1,15 @@
+[gd_resource type="Theme" format=3 uid="uid://c5yirep6kr13i"]
+
+[ext_resource type="Texture2D" uid="uid://ceo1cflsc6dfq" path="res://Art/Markers/HeinrichIcon.png" id="1_xu22t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_avave"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hu6rs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4c55d"]
+
+[resource]
+VSlider/icons/grabber = ExtResource("1_xu22t")
+VSlider/styles/grabber_area = SubResource("StyleBoxEmpty_avave")
+VSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_hu6rs")
+VSlider/styles/slider = SubResource("StyleBoxEmpty_4c55d")

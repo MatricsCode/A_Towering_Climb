@@ -43,7 +43,6 @@ scale = Vector2(1.9599999, 1)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938519398]
-position = Vector2(0, 9.999985)
 scale = Vector2(0.9999993, 0.9999993)
 shape = SubResource("RectangleShape2D_qioah")
 
