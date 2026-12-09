@@ -48,6 +48,9 @@ func _ready() -> void:
 				
 				
 				player_exited.emit(body))
+	
+	for i in effects:
+		i._effect_ready()
 
 func _interactable_ready() -> void:
 	pass

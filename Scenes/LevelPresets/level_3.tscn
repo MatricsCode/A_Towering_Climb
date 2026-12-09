@@ -18,7 +18,7 @@ b = Vector2(1287, -408)
 
 [sub_resource type="Curve2D" id="Curve2D_vpldq"]
 _data = {
-"points": PackedVector2Array(1833.2615, 325.78726, -1833.2615, -325.78726, 341, 0, -94.15288, 313.84293, 94.15288, -313.84293, -1819, -834, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
+"points": PackedVector2Array(1833.2615, 325.78726, -1833.2615, -325.78726, 787, -400, -94.15288, 313.84293, 94.15288, -313.84293, -1819, -834, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
 }
 point_count = 4
 
@@ -100,8 +100,8 @@ script = ExtResource("6_yj2yc")
 curve = SubResource("Curve2D_vpldq")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="SkyLiftPath1" unique_id=1405679115]
-position = Vector2(341, 0)
-rotation = -2.9657195
+position = Vector2(787, -400)
+rotation = -2.9657197
 loop = false
 
 [node name="InteractablesSpawner" parent="." unique_id=2007877379 instance=ExtResource("6_vpldq")]
@@ -113,6 +113,7 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(-1929, -2003)
 }, {
-"Position": Vector2(0, 0),
+"Position": Vector2(787, -400),
+"Speed": 25.0,
 "Target": NodePath("../SkyLiftPath1/PathFollow2D")
 }])

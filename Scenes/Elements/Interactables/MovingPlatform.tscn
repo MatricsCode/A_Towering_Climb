@@ -17,7 +17,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qioah"]
-size = Vector2(106.12245, 80.00003)
+size = Vector2(102.04088, 120.000046)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qioah"]
 properties/0/path = NodePath(".:position1")
@@ -25,7 +25,7 @@ properties/0/spawn = true
 properties/0/replication_mode = 2
 
 [node name="MovingPlatform" type="Node2D" unique_id=18037344 node_paths=PackedStringArray("effects", "area", "sprite")]
-z_index = 1
+z_index = 10
 script = ExtResource("1_qioah")
 activators = Array[Script]([ExtResource("2_tix0t")])
 effects = [NodePath("Move")]
@@ -43,7 +43,8 @@ scale = Vector2(1.9599999, 1)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938519398]
-scale = Vector2(0.99999976, 0.99999976)
+position = Vector2(0, 9.999985)
+scale = Vector2(0.9999993, 0.9999993)
 shape = SubResource("RectangleShape2D_qioah")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1567754175]

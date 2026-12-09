@@ -1,15 +1,14 @@
 extends Interactable
 
 var speed := 50
-var path_follow : PathFollow2D
+var path_follow : NodePath
+var target : PathFollow2D
 
 func _interactable_ready() -> void:
 	position = data.get("Position")
-	print(area.get_signal_connection_list("body_entered"))
-	
-	position = data.get("Posittion")
 	speed = data.get("Speed")
-	path_follow = data.get("Path")
+	path_follow = data.get("Target")
+	target = get_parent().get_node(path_follow)
 	
 	_stick_to_ground()
 
