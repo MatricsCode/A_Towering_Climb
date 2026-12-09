@@ -53,12 +53,17 @@ func _ready():
 	Steam.lobby_match_list.connect(func(lobbies : Array) : Signals.lobby_match_list.emit(lobbies))
 	Steam.lobby_chat_update.connect(_lobby_message_recieved)
 	
-	
 	_request_lobby_list()
 
 func _physics_process(_delta):
 	Steam.run_callbacks()
 	_player_inputs()
+	
+	if Input.is_action_just_pressed("Dev1"):
+		for i in Steam.getNumLobbyMembers(current_lobby): 
+			print(Steam.getLobbyMemberByIndex(current_lobby, i))
+	elif Input.is_action_just_released("Dev1"):
+		print("----")
 
 func _host_lobby():
 	host = true
@@ -124,6 +129,8 @@ func _request_lobby_list():
 		#Steam.getLobbyData(current_lobby, "peers")
 
 func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id: int, chat_state: int):
+	print("Working")
+	
 	if chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
 		_peer_joined.rpc(changed_id)
 	elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_LEFT and host:
@@ -147,8 +154,8 @@ func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
 @rpc("any_peer", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
-	prints(input_number, steam_ID, Steam.getSteamID())
-	Signals.add_player.emit([randi_range(0, 100), input_number])
+	steam_ID = randi_range(0, 100)
+	Signals.add_player.emit([steam_ID, input_number])
 @rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()
 @rpc("authority", "call_local", "reliable") func _peer_joined(ID : int):
