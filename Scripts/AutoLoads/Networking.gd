@@ -154,7 +154,7 @@ func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
 @rpc("any_peer", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
-	steam_ID = randi_range(0, 100)
+	#steam_ID = randi_range(0, 100)
 	Signals.add_player.emit([steam_ID, input_number])
 @rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()

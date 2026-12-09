@@ -63,6 +63,7 @@ func _physics_process(_delta):
 	
 	if Input.is_action_just_pressed(player.inputs.Ability) and punch_states == States.NOTHING:
 		_switch_to_state(true)
+		player.velocity = Vector2.ZERO
 		punch_states = States.WINDING_UP
 		_punch_timeout()
 	elif Input.is_action_just_released(player.inputs.Ability) and punch_states == States.WINDING_UP:

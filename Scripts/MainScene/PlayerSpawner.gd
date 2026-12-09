@@ -9,8 +9,8 @@ func _ready():
 
 func _spawn_player(data : Array):
 	## This is a test thing for me to check if I can simulate multiplayer using the multiple intances feature
-	if OS.get_cmdline_args()[2] == "Instance_1":
-		prints(data[0], data[1], Steam.getSteamID())
+	#if OS.get_cmdline_args()[2] == "Instance_1":
+		#prints(data[0], data[1], Steam.getSteamID())
 	
 	var _owner = Steam.getLobbyOwner(Networking.current_lobby)
 	var _self = Steam.getSteamID()

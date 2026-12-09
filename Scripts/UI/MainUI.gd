@@ -18,7 +18,7 @@ func _ready():
 	multiplayer_button.grab_focus()
 	
 	multiplayer_button.pressed.connect(func(): 
-		print(OS.get_cmdline_args()[2])
+		#print(OS.get_cmdline_args()[2])
 		lobby_UI.visible = true
 		lobby_UI.host_button.grab_focus()
 		main_UI.visible = false
@@ -31,8 +31,6 @@ func _ready():
 		settings_UI.visible = true
 		Signals.respawn_buttons.emit())
 	quit_button.pressed.connect(get_tree().quit)
-	
-	DisplayServer.window_set_title("A Towerking Climb %s" % OS.get_cmdline_args()[2])
 
 func _return_to_settings():
 	main_UI.visible = true
