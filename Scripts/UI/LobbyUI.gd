@@ -40,12 +40,13 @@ func _ready():
 
 func _host_pressed():
 	Signals.vignette.emit(0.5,0.25)
-	main_parent.visible = false
+	visible = false
 	await get_tree().create_timer(0.5).timeout
 	Networking._host_lobby()
+	Signals.start_multiplayer.emit()
 func _join_lobby(lobby_id : String):
 	Signals.vignette.emit(0.5,0.25)
-	main_parent.visible = false
+	visible = false
 	await get_tree().create_timer(0.5).timeout
 	
 	var int_lobby_id := int(lobby_id)
@@ -118,7 +119,7 @@ func _left_lobby(_lobby_id : int):
 func _game_started():
 	pass
 func _game_stopped(_winner):
-	main_parent.visible = false
+	visible = false
 
 func _physics_process(_delta):
 	if GlobalScript.steam_connection == 2:

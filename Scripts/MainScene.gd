@@ -61,35 +61,16 @@ func _player_added(player : Player):
 	var local_players = GlobalScript.players[Steam.getSteamID()]
 	
 	match local_players.size():
-		1:
-			_mono_player(player)
-		2:
-			_duo_player(player)
-		3:
-			_tri_player(player)
-		4:
-			_quad_player(player)
+		1: _mono_player(player)
+		2: _duo_player(player)
+		3: _tri_player(player)
+		4: _quad_player(player)
 func _player_removed(player : Player):
 	match GlobalScript.players.get(Steam.getSteamID()).size():
-		1:
-			_mono_player(player)
-		2:
-			_duo_player(player)
-		3:
-			_tri_player(player)
-		4:
-			_quad_player(player)
-
-func _switch():
-	_mono_player(null)
-	await get_tree().create_timer(5).timeout
-	_duo_player(null)
-	await get_tree().create_timer(5).timeout
-	_tri_player(null)
-	await get_tree().create_timer(5).timeout
-	_quad_player(null)
-	await get_tree().create_timer(5).timeout
-	_switch()
+		1:_mono_player(player)
+		2:_duo_player(player)
+		3:_tri_player(player)
+		4:_quad_player(player)
 
 func _mono_player(player : Player):
 	container_1.visible = true
@@ -168,6 +149,7 @@ func _quad_player(player : Player):
 
 func _zoom_camera(player : int, zoom_level : float, time : float):
 	var current_camera : Node2D
+	
 	if player == 1: current_camera = camera1
 	elif player == 2: current_camera = camera2
 	elif player == 3: current_camera = camera3

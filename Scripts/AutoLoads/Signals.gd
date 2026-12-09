@@ -7,6 +7,8 @@ extends Node2D
 ## 0 is everything ok, 1 is something went wrong, 
 ## 2 is no connection (probably Steam is offline), 3 is Steam is outdated
 @warning_ignore("unused_signal") signal steam_status(status)
+## This signal is emitted when you want to create or join a lobby
+@warning_ignore("unused_signal") signal start_multiplayer()
 ## This signal is emitted once a Lobby is created and contains the coresponding lobbies ID
 @warning_ignore("unused_signal") signal host_created(lobby_id : int)
 ## This signal is emitted once your peer joins a lobby (also emitted when a lobby is created)

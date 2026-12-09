@@ -71,7 +71,6 @@ func _host_lobby():
 
 func _on_lobby_created(connected : int, lobby_id : int) -> void:
 	if connected == Steam.RESULT_OK:
-		
 		peer = SteamMultiplayerPeer.new()
 		peer.server_relay = true
 		peer.create_host()
@@ -82,9 +81,8 @@ func _on_lobby_created(connected : int, lobby_id : int) -> void:
 		## Thank you Cloveian for reminding me of this :D
 		Steam.setLobbyData(lobby_id, "name", Steam.getPersonaName())
 		Steam.setLobbyJoinable(lobby_id, true)
-	
 	elif connected == Steam.RESULT_NO_CONNECTION:
-		GlobalScript.no_internet = true
+		Signals.steam_status.emit(2)
 		#peer = SteamMultiplayerPeer.new()
 		#peer.server_relay = true
 		#peer.create_host()
