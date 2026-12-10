@@ -1,6 +1,6 @@
 extends SecretAbility
 
-var adjustments : Dictionary = {"speed" : 150, "climbing_speed" : 100}
+var adjustments : Dictionary = {"speed" : 200, "climbing_speed" : 150}
 
 func _ready():
 	for dict : Dictionary in player.main_vars.values():

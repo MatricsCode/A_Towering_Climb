@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://j0ml6gtwkiec"]
+
+[ext_resource type="Script" uid="uid://ufse1qjko4yu" path="res://Scripts/Levels/Interactables/Blockade/Blockade.gd" id="1_stxsc"]
+[ext_resource type="Script" uid="uid://dguxchtm12cvo" path="res://Scripts/Abilitys/MainAbilities/Punch.gd" id="2_61u8u"]
+[ext_resource type="Texture2D" uid="uid://brmw82ejg3pk5" path="res://Art/Wall/BrickWall2.png" id="2_ia34n"]
+[ext_resource type="Script" uid="uid://b0imh5jcjfvpr" path="res://Scripts/Abilitys/MainAbilities/Ram.gd" id="3_l68i3"]
+[ext_resource type="Texture2D" uid="uid://daeetarmhggl1" path="res://Art/Wall/Wall10.png" id="3_w15kv"]
+[ext_resource type="Texture2D" uid="uid://f82ju75r161n" path="res://Art/Wall/Taoe2.png" id="4_61w0t"]
+[ext_resource type="Texture2D" uid="uid://b7vaaeb5ywxdk" path="res://Art/Wall/BrickWall1.png" id="4_lxa5b"]
+[ext_resource type="Texture2D" uid="uid://cjj0ri1r83hx8" path="res://Art/Wall/Wall1.png" id="5_tlnxf"]
+[ext_resource type="Texture2D" uid="uid://d3wfulxdnlaca" path="res://Art/Wall/Taoe3.png" id="5_yw4uf"]
+[ext_resource type="Texture2D" uid="uid://cwampl06rfhg" path="res://Art/Wall/Wall2.png" id="6_4g2f8"]
+[ext_resource type="Texture2D" uid="uid://bae2fa4tkjssh" path="res://Art/Wall/Taoe4.png" id="6_61u8u"]
+[ext_resource type="Texture2D" uid="uid://vwg6wc8o8hqh" path="res://Art/Wall/Wall3.png" id="7_kcmn5"]
+[ext_resource type="Texture2D" uid="uid://d2khrrcqeyigj" path="res://Art/Wall/Taoe5.png" id="7_l68i3"]
+[ext_resource type="Texture2D" uid="uid://b5wdfj6rb6rlj" path="res://Art/Wall/Wall4.png" id="8_711dc"]
+[ext_resource type="Texture2D" uid="uid://b4caf3cr0ljxc" path="res://Art/Wall/Wall5.png" id="9_iykjk"]
+[ext_resource type="Texture2D" uid="uid://dgoivc8f6a47c" path="res://Art/Wall/Wall6.png" id="10_bf4xe"]
+[ext_resource type="Texture2D" uid="uid://dr17vppyacpvv" path="res://Art/Wall/Wall7.png" id="11_hl36o"]
+[ext_resource type="Texture2D" uid="uid://c1xffsbub1eff" path="res://Art/Wall/Wall8.png" id="12_d03ji"]
+[ext_resource type="Texture2D" uid="uid://c6hmi63ffyi8f" path="res://Art/Wall/Wall9.png" id="13_4fcbj"]
+[ext_resource type="Texture2D" uid="uid://bjwu5vcxftn31" path="res://Art/Wall/Taoe1.png" id="18_nxcy3"]
+[ext_resource type="Script" uid="uid://cy13m7mx87heu" path="res://Scripts/Levels/Interactables/Blockade/BlockadeRamEffect.gd" id="21_db70q"]
+[ext_resource type="Script" uid="uid://c3tn80405xpof" path="res://Scripts/Levels/Interactables/Components/BaseEffect.gd" id="21_l68i3"]
+[ext_resource type="Script" uid="uid://dvl48vwi86mgk" path="res://Scripts/Levels/Interactables/Blockade/BlockadePunchEffect.gd" id="22_inik7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tv6re"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ia34n")
+}],
+"loop": 1,
+"name": &"broken_brick",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_w15kv")
+}],
+"loop": 1,
+"name": &"broken_glass",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_61w0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yw4uf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_61u8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_l68i3")
+}],
+"loop": 1,
+"name": &"broken_tape",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_lxa5b")
+}],
+"loop": 1,
+"name": &"default_brick",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tlnxf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4g2f8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kcmn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_711dc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_iykjk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_bf4xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hl36o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_d03ji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4fcbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tlnxf")
+}],
+"loop": 0,
+"name": &"default_glass",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_nxcy3")
+}],
+"loop": 1,
+"name": &"default_tape",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42nxc"]
+size = Vector2(60, 319)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unl27"]
+size = Vector2(80, 319)
+
+[node name="Blockade" type="StaticBody2D" unique_id=364449725 node_paths=PackedStringArray("effects", "area", "sprite") groups=["Bumpable"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_stxsc")
+activators = Array[Script]([ExtResource("3_l68i3"), ExtResource("2_61u8u")])
+effects = [NodePath("Ram"), NodePath("Punch")]
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2135071439]
+position = Vector2(0, -160)
+sprite_frames = SubResource("SpriteFrames_tv6re")
+animation = &"default_glass"
+speed_scale = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=672044357]
+position = Vector2(0, -159.5)
+shape = SubResource("RectangleShape2D_42nxc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=355057191]
+collision_layer = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1431959114]
+position = Vector2(0, -159.5)
+shape = SubResource("RectangleShape2D_unl27")
+
+[node name="Ram" type="Node" parent="." unique_id=2069695130 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("21_db70q")
+interactable = NodePath("..")
+nodes = {
+"area": NodePath("../Area2D"),
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Punch" type="Node" parent="." unique_id=153800364 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("22_inik7")
+interactable = NodePath("..")
+nodes = {
+"area": NodePath("../Area2D"),
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="Repair" type="Node" parent="." unique_id=420605382 node_paths=PackedStringArray("interactable", "nodes")]
+script = ExtResource("21_l68i3")
+interactable = NodePath("..")
+nodes = {
+"area": NodePath("../Area2D"),
+"sprite": NodePath("../AnimatedSprite2D")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

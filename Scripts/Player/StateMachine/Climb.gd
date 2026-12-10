@@ -62,7 +62,7 @@ func _climb():
 		sprite.stop()
 		player.velocity.y = 0
 	
-	if sprite.frame == 1 or sprite.frame == 3:
+	if sprite.frame == 1:
 		player._play_sound(CLIMB_SFX)
 	#endregion
 	

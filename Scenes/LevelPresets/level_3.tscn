@@ -8,13 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://bqn3jg2ms8eig" path="res://Scenes/LevelPresets/Spawners/InteractablesSpawner.tscn" id="6_vpldq"]
 [ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="6_yj2yc"]
 [ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="8_71yra"]
+[ext_resource type="PackedScene" uid="uid://j0ml6gtwkiec" path="res://Scenes/Elements/Interactables/Blockade.tscn" id="9_wwgmd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
 
 [sub_resource type="Curve2D" id="Curve2D_vpldq"]
 _data = {
-"points": PackedVector2Array(1833.2615, 325.78726, -1833.2615, -325.78726, 787, -400, -94.15288, 313.84293, 94.15288, -313.84293, -1819, -834, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
+"points": PackedVector2Array(2852.5105, 292.36926, -2852.5105, -292.36926, -1477, -1, -382.38312, 138.39842, 382.38312, -138.39842, -3515, -845, -488.73825, 596.0768, 488.73825, -596.0768, -237, -1512, 0, 0, 0, 0, -1499, -2015)
 }
 point_count = 4
 
@@ -102,18 +103,19 @@ scroll_active = false
 script = ExtResource("6_yj2yc")
 
 [node name="SkyLiftPath1" type="Path2D" parent="." unique_id=1761188939]
+position = Vector2(0, 1)
 curve = SubResource("Curve2D_vpldq")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="SkyLiftPath1" unique_id=1405679115]
-position = Vector2(787, -400)
-rotation = -2.9657197
+position = Vector2(-1477, -1)
+rotation = -3.039454
 loop = false
 
 [node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_giuo4"), SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_aghgu")])
 
 [node name="InteractablesSpawner" parent="." unique_id=2007877379 instance=ExtResource("6_vpldq")]
-interactables = Array[PackedScene]([ExtResource("3_a0ufr"), ExtResource("4_xk1gt"), ExtResource("4_xk1gt"), ExtResource("8_71yra")])
+interactables = Array[PackedScene]([ExtResource("3_a0ufr"), ExtResource("4_xk1gt"), ExtResource("4_xk1gt"), ExtResource("8_71yra"), ExtResource("9_wwgmd")])
 data = Array[Dictionary]([{
 "Position": Vector2(1278, -413)
 }, {
@@ -121,7 +123,13 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(-1929, -2003)
 }, {
-"Position": Vector2(787, -400),
+"Position": Vector2(-1477, -1),
 "Speed": 25.0,
 "Target": NodePath("../SkyLiftPath1/PathFollow2D")
+}, {
+"Position": Vector2(922, -421),
+"WallType": "Glass"
 }])
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=805682517]
+position = Vector2(922, -421)
