@@ -102,10 +102,6 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 		sprite.sprite_frames = player_source.sprite_frame
 		sprite.play("idle"))
 	
-	for i in main_vars:
-		for y in main_vars[i]:
-			main_vars_reset.append(main_vars.get(i).get(y))
-	
 	await _configure_inputs()
 	
 	current_state = States.AIR
@@ -298,6 +294,10 @@ func _configure_inputs():
 		inputs[current_input[1]] = input
 	
 	return true
+func _configure_resets():
+	for i in main_vars:
+		for y in main_vars[i]:
+			main_vars_reset.append(main_vars.get(i).get(y))
 
 func _status_effect_update(change_image : bool, data = null):
 	if change_image:
