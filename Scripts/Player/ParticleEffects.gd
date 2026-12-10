@@ -62,11 +62,11 @@ func _switch_effects(new_state : int):
 	current_state = new_state
 
 func _physics_process(_delta):
-	if current_state == 0:
+	if current_state == player.States.GROUND:
 		_ground_effects()
-	elif current_state == 1:
+	elif current_state == player.States.AIR:
 		_air_effects()
-	elif current_state == 2:
+	elif current_state == player.States.CLIMB:
 		_climbing_effects()
 
 func _start_emitting(emitter : String, ability : String, data : Array = []):

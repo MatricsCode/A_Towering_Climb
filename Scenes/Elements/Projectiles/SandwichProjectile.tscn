@@ -202,6 +202,7 @@ metadata/_custom_type_script = "uid://dkeltefg04d8w"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1189257458]
 visible = false
 sprite_frames = SubResource("SpriteFrames_g7352")
+animation = &"Baker"
 autoplay = "Climber"
 speed_scale = 3.0
 
