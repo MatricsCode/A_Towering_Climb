@@ -12,15 +12,23 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(7186, 10)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_b4cut"]
-a = Vector2(613, -408)
-b = Vector2(1287, -408)
-
 [sub_resource type="Curve2D" id="Curve2D_vpldq"]
 _data = {
 "points": PackedVector2Array(1833.2615, 325.78726, -1833.2615, -325.78726, 787, -400, -94.15288, 313.84293, 94.15288, -313.84293, -1819, -834, 0, 500, 0, -500, -237, -1512, 0, 0, 0, 0, -1499, -2015)
 }
 point_count = 4
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_giuo4"]
+a = Vector2(352, -2008)
+b = Vector2(1491, -2008)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_hqh25"]
+a = Vector2(1152, -1290)
+b = Vector2(1549, -1290)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_aghgu"]
+a = Vector2(-2181, -2015)
+b = Vector2(-1054, -2015)
 
 [node name="Level3" type="Node2D" unique_id=1795007488]
 
@@ -90,9 +98,6 @@ text = "[tornado] [color=gold] congratulations! You made it to the top! [/color]
 [wave][color=darkgray]but please don't win yet, it isn't implemented and [color=red]WILL[color=darkgray] softlock you :D"
 scroll_active = false
 
-[node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
-spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_b4cut")])
-
 [node name="Node2D" type="Node2D" parent="." unique_id=1568434019]
 script = ExtResource("6_yj2yc")
 
@@ -103,6 +108,9 @@ curve = SubResource("Curve2D_vpldq")
 position = Vector2(787, -400)
 rotation = -2.9657197
 loop = false
+
+[node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("5_0tbu8")]
+spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_giuo4"), SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_aghgu")])
 
 [node name="InteractablesSpawner" parent="." unique_id=2007877379 instance=ExtResource("6_vpldq")]
 interactables = Array[PackedScene]([ExtResource("3_a0ufr"), ExtResource("4_xk1gt"), ExtResource("4_xk1gt"), ExtResource("8_71yra")])

@@ -42,8 +42,8 @@ func _ready():
 		ready_players.clear()
 		is_playing = false)
 	
-	var initialize_response: Dictionary = Steam.steamInitEx()
-	Signals.steam_status.emit(initialize_response.get("status"))
+	#var initialize_response: Dictionary = Steam.steamInitEx()
+	#Signals.steam_status.emit(initialize_response.get("status"))
 	
 	Steam.initRelayNetworkAccess()
 	

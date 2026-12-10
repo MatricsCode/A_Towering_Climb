@@ -19,8 +19,11 @@ func _physics_process(_delta) -> void:
 	move_and_slide()
 
 func _body_entered(body : Node2D) -> void:
-	body.current_state = body.States.AIR
-	body.velocity.x += speed * direction
-	body.velocity.y += -speed * 5
+	
+	if body.is_class("CharacterBody2D"):
+		body.current_state = body.States.AIR
+		body.air._jump()
+		body.velocity.x += speed * direction
+		body.velocity.y += -speed * 5
 func _wall_entered(_nothing) -> void:
 	queue_free()
