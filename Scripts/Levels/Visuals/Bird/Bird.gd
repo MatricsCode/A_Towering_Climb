@@ -105,9 +105,9 @@ func _physics_process(_delta):
 
 func _player_entered(body : PhysicsBody2D):
 	if body.position.x < position.x:
-		flying_vars["direction"] = -1
-	else:
 		flying_vars["direction"] = 1
+	else:
+		flying_vars["direction"] = -1
 		nodes.get("hop_timer").stop()
 	_change_direction(flying_vars.get("direction") * -1)
 	flying_vars["is_flying"] = true

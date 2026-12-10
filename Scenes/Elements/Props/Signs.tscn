@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b1w4s0sy1gxwq"]
+
+[ext_resource type="Texture2D" uid="uid://b06baxs5t618j" path="res://Art/Tilemap/Signs.png" id="1_jox32"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb57q"]
+atlas = ExtResource("1_jox32")
+region = Rect2(160, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv50e"]
+atlas = ExtResource("1_jox32")
+region = Rect2(320, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6k2m"]
+atlas = ExtResource("1_jox32")
+region = Rect2(480, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wig6s"]
+atlas = ExtResource("1_jox32")
+region = Rect2(640, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iria8"]
+atlas = ExtResource("1_jox32")
+region = Rect2(160, 320, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsys0"]
+atlas = ExtResource("1_jox32")
+region = Rect2(320, 320, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5okh"]
+atlas = ExtResource("1_jox32")
+region = Rect2(480, 320, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4ii4"]
+atlas = ExtResource("1_jox32")
+region = Rect2(640, 320, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85ijg"]
+atlas = ExtResource("1_jox32")
+region = Rect2(0, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvcis"]
+atlas = ExtResource("1_jox32")
+region = Rect2(0, 320, 160, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb57q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iv50e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6k2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wig6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iria8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsys0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5okh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4ii4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85ijg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvcis")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1445453363]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=157669886]
+sprite_frames = SubResource("SpriteFrames_hqh25")

@@ -10,3 +10,11 @@ func _player_entered(player : Player):
 	
 	if interactable.area != null:
 		interactable.area.queue_free()
+	
+	if count >= all_count:
+		interactable.sprite.visible = false
+	
+	await collected_VFX.finished
+	
+	if count >= all_count:
+		interactable.queue_free()

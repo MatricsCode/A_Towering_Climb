@@ -12,3 +12,12 @@ func _player_entered(player : Player):
 	player.start_ability.emit(SCRIPT, [])
 	
 	nodes.get("collected").emitting = true
+	
+	if count >= all_count:
+		interactable.sprite.visible = false
+	
+	await nodes.get("collected").finished
+	
+	if count >= all_count:
+		interactable.queue_free()
+	

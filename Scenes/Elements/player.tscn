@@ -382,6 +382,7 @@ layout_mode = 2
 show_percentage = false
 
 [node name="SecondaryText" type="RichTextLabel" parent="HBoxContainer" unique_id=937114686]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/normal_font_size = 32
