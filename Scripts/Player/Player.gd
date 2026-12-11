@@ -22,7 +22,6 @@ signal change_main_vars()
 @export var steam_name : Label
 @export var status_image : TextureRect
 @export var secondary_text : RichTextLabel
-@export var status_bar  : ProgressBar
 @export_group("States")
 @export var ground : Node
 @export var air : Node
@@ -107,8 +106,6 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 	current_state = States.AIR
 	start.emit()
 	update_source.emit()
-	
-	_status_bar()
 
 func _physics_process(_delta):  ## Runs every physics frames
 	if not is_multiplayer_authority():
@@ -316,21 +313,41 @@ func _status_effect_update(change_image : bool, data = null):
 			secondary_text.visible = false
 			return
 		secondary_text.text = data
-func _status_bar(increments : float = 0.1, delay : float = 0.05,  max_value : float = 10.0, origin_vaue : float = 0.0):
-	status_bar.modulate.a = 255
-	status_bar.value = origin_vaue
-	main_vars.other_vars["status_bar"] = true
-	
-	status_bar.max_value = max_value
-	var timer = Timer.new()
-	add_child(timer)
-	timer.wait_time = delay
-	timer.timeout.connect(func(): 
-		status_bar.value += increments
-		if status_bar.value >= max_value:
-			timer.queue_free()
-		elif !main_vars.other_vars["status_bar"]:
-			timer.queue_free()
-			status_bar.modulate.a = 0)
-	timer.start()
-	print("has_started")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#func _status_bar_activate(max_value : float = 10.0, min_value : float = 0.0, time : float = -1, increments : float = 0.1, direction : int = 0):
+	#status_bar.modulate.a = 0
+	#
+	#status_bar.max_value = max_value
+	#status_bar.min_value = min_value
+	#
+	#status_bar.set_fill_mode(direction)
+	#
+	#if time != -1:
+		#increments = max_value / time
+	#
+	#var timer = Timer.new()
+	#timer.autostart = false
+	#timer.timeout.connect(func():
+		#if status_bar.value <= max_value:
+			#status_bar.value += increments
+		#else:
+			#timer.queue_free()
+			#status_bar.modulate.a = 0)
+	#
+	#add_child(timer)
+#func _status_bar_deactivate():
+	#pass

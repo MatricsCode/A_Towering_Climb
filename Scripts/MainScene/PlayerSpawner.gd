@@ -18,6 +18,8 @@ func _spawn_player(data : Array):
 	if host_ID != user_ID:
 		return
 	
+	print("Spawning")
+	
 	var player_source = PlayerSource.new()
 	
 	var text = str(Steam.getPersonaName(), "_", data[1]) if data[1] != 1 else str(Steam.getPersonaName())
