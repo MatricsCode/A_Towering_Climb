@@ -16,9 +16,9 @@ func _ready():
 func _effect_ready():
 	pass
 
-func _player_entered(player : Player):
+func _player_entered(_player : Player):
 	pass
-func _player_exited(player : Player):
+func _player_exited(_player : Player):
 	pass
 
 func _is_active():

@@ -294,6 +294,7 @@ func _configure_inputs():
 	
 	return true
 func _configure_resets():
+	main_vars_reset.clear()
 	for i in main_vars:
 		for y in main_vars[i]:
 			main_vars_reset.append(main_vars.get(i).get(y))

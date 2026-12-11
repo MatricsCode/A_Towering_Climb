@@ -62,7 +62,7 @@ func _physics_process(_delta):
 	Steam.run_callbacks()
 	_player_inputs()
 	
-	if current_lobby != -1 && peer_count != Steam.getNumLobbyMembers(current_lobby):
+	if current_lobby != -1 && peer_count != Steam.getNumLobbyMembers(current_lobby) && host:
 		for i in Steam.getNumLobbyMembers(current_lobby):
 			if !all_peers.has(Steam.getLobbyMemberByIndex(current_lobby, i)):
 				_spawn_player.rpc(1, Steam.getLobbyMemberByIndex(current_lobby, i))
@@ -72,12 +72,6 @@ func _physics_process(_delta):
 		
 		for i in Steam.getNumLobbyMembers(current_lobby):
 			all_peers.append(Steam.getLobbyMemberByIndex(current_lobby, i))
-	
-	if Input.is_action_just_pressed("Dev1"):
-		for i in Steam.getNumLobbyMembers(current_lobby): 
-			print(Steam.getLobbyMemberByIndex(current_lobby, i))
-	elif Input.is_action_just_released("Dev1"):
-		print("----")
 
 func _host_lobby():
 	host = true
@@ -156,7 +150,7 @@ func _player_inputs():
 func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
-@rpc("any_peer", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
+@rpc("authority", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
 	prints(input_number, steam_ID)
 	if steam_ID == Steam.getSteamID():
 		local_spawned_players.append(input_number)

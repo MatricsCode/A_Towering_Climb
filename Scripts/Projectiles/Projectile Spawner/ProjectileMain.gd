@@ -22,9 +22,9 @@ func _ready() -> void:
 func _projectile_ready() -> void:
 	pass
 
-func _body_entered(body : Node2D) -> void:
+func _body_entered(_body : Node2D) -> void:
 	pass
-func _body_exited(body : Node2D) -> void:
+func _body_exited(_body : Node2D) -> void:
 	pass
 
 func _wall_entered(_nothing) -> void:

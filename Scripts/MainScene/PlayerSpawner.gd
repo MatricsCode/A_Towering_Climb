@@ -3,22 +3,18 @@ extends MultiplayerSpawner
 const PLAYER = preload("uid://c2kbb3vdndd4g")
 
 func _ready():
-	Signals.add_player.connect(spawn)
-	
 	spawn_function = _spawn_player
+	Signals.add_player.connect(spawn)
 
 func _spawn_player(data : Array):
 	## This is a test thing for me to check if I can simulate multiplayer using the multiple intances feature
 	#if OS.get_cmdline_args()[2] == "Instance_1":
 		#prints(data[0], data[1], Steam.getSteamID())
 	
-	var host_ID = Steam.getLobbyOwner(Networking.current_lobby)
-	var user_ID = Steam.getSteamID()
+	#var host_ID = Steam.getLobbyOwner(Networking.current_lobby)
+	#var user_ID = Steam.getSteamID()
 	
-	if host_ID != user_ID:
-		return
-	
-	print("Spawning")
+	push_error("Current lead is in the _spawn_players function of the player spawner.")
 	
 	var player_source = PlayerSource.new()
 	
