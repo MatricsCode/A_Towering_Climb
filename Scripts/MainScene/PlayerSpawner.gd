@@ -12,8 +12,11 @@ func _spawn_player(data : Array):
 	#if OS.get_cmdline_args()[2] == "Instance_1":
 		#prints(data[0], data[1], Steam.getSteamID())
 	
-	var _owner = Steam.getLobbyOwner(Networking.current_lobby)
-	var _self = Steam.getSteamID()
+	var host_ID = Steam.getLobbyOwner(Networking.current_lobby)
+	var user_ID = Steam.getSteamID()
+	
+	if host_ID != user_ID:
+		return
 	
 	var player_source = PlayerSource.new()
 	

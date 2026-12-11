@@ -19,10 +19,10 @@ signal change_main_vars()
 @export var sound_effects : AudioStreamPlayer
 @export var particle_effects : Node2D
 @export_subgroup("UI tags")
-@export var show_bar : ProgressBar
 @export var steam_name : Label
 @export var status_image : TextureRect
 @export var secondary_text : RichTextLabel
+@export var status_bar  : ProgressBar
 @export_group("States")
 @export var ground : Node
 @export var air : Node
@@ -314,3 +314,10 @@ func _status_effect_update(change_image : bool, data = null):
 			secondary_text.visible = false
 			return
 		secondary_text.text = data
+func _status_bar(increments : float = 0.1, delay : float = 0.05,  max_value : float = 10.0):
+	status_bar.max_value = max_value
+	var timer = Timer.new()
+	add_child(timer)
+	timer.wait_time = delay
+	timer.timeout.connect(func(): status_bar.value += increments)
+	

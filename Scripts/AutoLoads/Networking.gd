@@ -15,6 +15,9 @@ var local_spawned_players := []
 
 var is_playing := false
 
+var all_peers : Array[int] = []
+var peer_count : int = 0
+
 func _ready():
 	Signals.request_lobby_list.connect(_request_lobby_list)
 	Signals.lobby_start_game.connect(func(): 
@@ -51,13 +54,20 @@ func _ready():
 	Steam.lobby_joined.connect(_on_lobby_joined)
 	Steam.join_requested.connect(_on_join_request)
 	Steam.lobby_match_list.connect(func(lobbies : Array) : Signals.lobby_match_list.emit(lobbies))
-	Steam.lobby_chat_update.connect(_lobby_message_recieved)
+	#Steam.lobby_chat_update.connect(_lobby_message_recieved)
 	
 	_request_lobby_list()
 
 func _physics_process(_delta):
 	Steam.run_callbacks()
 	_player_inputs()
+	
+	if current_lobby != -1 && peer_count != Steam.getNumLobbyMembers(current_lobby):
+		all_peers.clear()
+		peer_count = Steam.getNumLobbyMembers(current_lobby)
+		
+		for i in Steam.getNumLobbyMembers(current_lobby):
+			all_peers.append(Steam.getLobbyMemberByIndex(current_lobby, i))
 	
 	if Input.is_action_just_pressed("Dev1"):
 		for i in Steam.getNumLobbyMembers(current_lobby): 
@@ -126,13 +136,11 @@ func _request_lobby_list():
 	#if host:
 		#Steam.getLobbyData(current_lobby, "peers")
 
-func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id: int, chat_state: int):
-	print("Working")
-	
-	if chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
-		_peer_joined.rpc(changed_id)
-	elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_LEFT and host:
-		_peer_left.rpc(changed_id)
+#func _lobby_message_recieved(_lobby_id: int, changed_id: int, _making_change_id: int, chat_state: int):
+	#if chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_ENTERED and host:
+		#_peer_joined.rpc(changed_id)
+	#elif chat_state == Steam.ChatMemberStateChange.CHAT_MEMBER_STATE_CHANGE_LEFT and host:
+		#_peer_left.rpc(changed_id)
 
 func _player_inputs():
 	if Input.is_action_just_pressed("P1_Ability") && !local_spawned_players.has(1) && !is_playing:
@@ -144,7 +152,7 @@ func _player_inputs():
 	elif Input.is_action_just_pressed("P3_Ability") && !local_spawned_players.has(3) && !is_playing:
 		_spawn_player.rpc(3, Steam.getSteamID())
 		local_spawned_players.append(3)
-	elif Input.is_action_just_pressed("P4_Ability") and !local_spawned_players.has(4) and !is_playing:
+	elif Input.is_action_just_pressed("P4_Ability") && !local_spawned_players.has(4) && !is_playing:
 		_spawn_player.rpc(4, Steam.getSteamID())
 		local_spawned_players.append(4)
 
@@ -152,7 +160,6 @@ func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
 @rpc("any_peer", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
-	#steam_ID = randi_range(0, 100)
 	Signals.add_player.emit([steam_ID, input_number])
 @rpc("authority", "call_local", "reliable") func _start_game():
 	Signals.lobby_start_game.emit()
