@@ -128,7 +128,8 @@ initial_velocity_max = 250.0
 velocity_limit_curve = SubResource("CurveTexture_kggwm")
 gravity = Vector3(0, 98, 0)
 attractor_interaction_enabled = false
-scale_max = 1.25
+scale_min = 0.25
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_aghgu")
 
 [node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "effects", "area", "sprite")]
@@ -195,9 +196,11 @@ nodes = {
 metadata/_custom_type_script = "uid://c3tn80405xpof"
 
 [node name="Collected" type="GPUParticles2D" parent="." unique_id=750670874]
+position = Vector2(0, -129)
 emitting = false
 amount = 16
 texture = ExtResource("11_kggwm")
 one_shot = true
-explosiveness = 1.0
+explosiveness = 0.64
+randomness = 0.31
 process_material = SubResource("ParticleProcessMaterial_hqh25")

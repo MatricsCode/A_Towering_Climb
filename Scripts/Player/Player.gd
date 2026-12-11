@@ -45,8 +45,8 @@ var main_vars = { ## Main variables
 	"air_vars" : {"jump_strength" : 1250, "jump_increase" : 1, 
 		"gravity" : 0, "gravity_increase" : 2},
 	"climbing_vars" : {"climbing_speed" : 300},
-	
-	"other_vars" : {"can_switch" : true, "ability_overide" : false, "camera_follow" : true},}
+	"other_vars" : {"can_switch" : true, "ability_overide" : false, "camera_follow" : true, 
+		"status_bar" : false},}
 
 var main_vars_reset = []
 
@@ -107,6 +107,8 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 	current_state = States.AIR
 	start.emit()
 	update_source.emit()
+	
+	_status_bar()
 
 func _physics_process(_delta):  ## Runs every physics frames
 	if not is_multiplayer_authority():
@@ -314,10 +316,21 @@ func _status_effect_update(change_image : bool, data = null):
 			secondary_text.visible = false
 			return
 		secondary_text.text = data
-func _status_bar(increments : float = 0.1, delay : float = 0.05,  max_value : float = 10.0):
+func _status_bar(increments : float = 0.1, delay : float = 0.05,  max_value : float = 10.0, origin_vaue : float = 0.0):
+	status_bar.modulate.a = 255
+	status_bar.value = origin_vaue
+	main_vars.other_vars["status_bar"] = true
+	
 	status_bar.max_value = max_value
 	var timer = Timer.new()
 	add_child(timer)
 	timer.wait_time = delay
-	timer.timeout.connect(func(): status_bar.value += increments)
-	
+	timer.timeout.connect(func(): 
+		status_bar.value += increments
+		if status_bar.value >= max_value:
+			timer.queue_free()
+		elif !main_vars.other_vars["status_bar"]:
+			timer.queue_free()
+			status_bar.modulate.a = 0)
+	timer.start()
+	print("has_started")
