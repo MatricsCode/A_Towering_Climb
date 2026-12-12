@@ -22,7 +22,7 @@ func _ready():
 
 func _update():
 	for i in get_children():
-		i.queue_free()
+		i._remove()
 	
 	await get_tree().create_timer(0.1).timeout
 	

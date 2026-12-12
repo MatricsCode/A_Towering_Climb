@@ -85,3 +85,6 @@ func _reset_ability():
 	pass
 func _reset_vars():
 	pass
+
+func _remove():
+	queue_free()

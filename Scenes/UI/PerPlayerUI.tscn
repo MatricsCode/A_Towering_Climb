@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bh0e4llm5ptii"]
 
+[ext_resource type="Script" uid="uid://dq4isjhnnnu7x" path="res://Scripts/UI/PerPlayerUI/PerPlayerUIMain.gd" id="1_b8qxu"]
 [ext_resource type="Script" uid="uid://didwpg8kd1v1t" path="res://Scripts/UI/PerPlayerUI/CameraShake.gd" id="1_tnys3"]
 
 [sub_resource type="Gradient" id="Gradient_ixqay"]
+offsets = PackedFloat32Array(0.5102041, 1)
 colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 0.60784316)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hqh25"]
@@ -19,12 +21,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_b8qxu")
 
-[node name="CameraShake" type="Control" parent="." unique_id=99551209]
+[node name="CameraShake" type="Control" parent="." unique_id=99551209 node_paths=PackedStringArray("per_player_UI", "vignette")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_tnys3")
+per_player_UI = NodePath("..")
+vignette = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="CameraShake" unique_id=2114954878]
 layout_mode = 1

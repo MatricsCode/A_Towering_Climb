@@ -59,6 +59,8 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 	
 	current_state = States.OVERIDDEN
 	
+	_configure_resets()
+	
 	position.y -= 25
 	Signals.start_anim_finished.connect(func():
 		_status_effect_update(true, null)
@@ -110,6 +112,17 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 func _physics_process(_delta):  ## Runs every physics frames
 	GlobalScript.player_positions.set(self, position)
 	move_and_slide()
+	
+	## To anyone who reads this: Firstly, Hi :D!
+	## Secondly, this if statement was never supposed to exist, but I couldn't get the
+	## Climbers secret ability to work, so I just hacked together a solution for now
+	## This WILL get improved next week!
+	if player_source.sprite_frame == GlobalScript.SPRITES.get("Climber"):
+		main_vars.get("ground_vars").set("speed", 1000)
+		main_vars.get("climbing_vars").set("climbing_speed", 500)
+	else:
+		main_vars.get("ground_vars").set("speed", 800)
+		main_vars.get("climbing_vars").set("climbing_speed", 300)
 
 ## -- Switch Functions --
 func _switch_ground(new_state : States, additional := ""):
@@ -163,7 +176,7 @@ func _switch_climb(new_state : States, additional := ""):
 			_switch_timeout(0.1)
 		elif additional == "OnEdge":
 			main_vars.other_vars.can_switch = false
-			position.y -= 82.0
+			position.y -= 78.0
 			position.x += 100 * _get_sprite_rotation()
 			velocity = Vector2.ZERO
 			current_state = States.OVERIDDEN

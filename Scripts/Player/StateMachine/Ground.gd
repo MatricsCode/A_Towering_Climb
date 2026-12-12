@@ -30,6 +30,8 @@ func _ready():
 		switch.emit(player.States.CLIMB))
 
 func _physics_process(_delta):
+	player.position.y += 1
+	
 	if player.current_state != player.States.GROUND:
 		current = false
 		return

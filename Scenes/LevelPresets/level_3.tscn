@@ -127,6 +127,6 @@ data = Array[Dictionary]([{
 "Speed": 25.0,
 "Target": NodePath("../SkyLiftPath1/PathFollow2D")
 }, {
-"Position": Vector2(922, -421),
+"Position": Vector2(-1646, -2019),
 "WallType": "Brick"
 }])

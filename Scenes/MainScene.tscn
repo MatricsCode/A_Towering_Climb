@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cbnyp3hyfqj53" path="res://Scenes/Elements/Background.tscn" id="2_qxria"]
 [ext_resource type="PackedScene" uid="uid://bvgxox4xf14tm" path="res://Scenes/GameScene.tscn" id="2_tr2i4"]
 [ext_resource type="PackedScene" uid="uid://dktmuavbo5gt4" path="res://Scenes/UI/GameUI.tscn" id="3_qxria"]
+[ext_resource type="PackedScene" uid="uid://bh0e4llm5ptii" path="res://Scenes/UI/PerPlayerUI.tscn" id="4_y4jh7"]
 [ext_resource type="PackedScene" uid="uid://bsvf5r54phqvp" path="res://Scenes/UI/MainUI.tscn" id="5_qxria"]
 
 [node name="LobbyUI" type="Control" unique_id=1433477169 node_paths=PackedStringArray("main_container", "container_1", "container_2", "viewport_container_1", "viewport_container_2", "viewport_container_3", "viewport_container_4", "viewport_1", "viewport_2", "viewport_3", "viewport_4", "margin_container_1", "margin_container_2", "margin_container_3", "margin_container_4")]
@@ -69,6 +70,11 @@ size = Vector2i(1152, 648)
 render_target_update_mode = 0
 
 [node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport" unique_id=1906733348 instance=ExtResource("2_qxria")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport" unique_id=1958605572]
+
+[node name="PerPlayerUI" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=277790550 instance=ExtResource("4_y4jh7")]
+player = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1053469593]
 layout_mode = 2
