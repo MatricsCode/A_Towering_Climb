@@ -38,3 +38,6 @@ Your goal is to reach the flagpole at the top of the level.
 
 ### Known Bugs:
 Suddenly climbing in the middle of the air. I HAVE decreased the chance for this, but the bug is still in the game.
+After selecting/switching abilities, if you jump imediatly after and glide, there is a chance that your character get's stuck gliding, even when on the ground, and you can't switch out. The fix I figured out is to move back to the ability/outfit selectors.
+If you (somehow) manage to get attop a blockade (which is currently only a brick wall) you will get stuck and will have to restart
+
