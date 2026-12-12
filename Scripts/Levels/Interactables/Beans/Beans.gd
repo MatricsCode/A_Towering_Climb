@@ -5,6 +5,7 @@ extends Interactable
 func _interactable_ready() -> void:
 	position = data.get("Position")
 	area.set_collision_layer_value(1,false)
+	sprite.material.set_shader_parameter("offset", randi_range(-100,100))
 	_stick_to_ground()
 
 func _player_entered(player : Player):

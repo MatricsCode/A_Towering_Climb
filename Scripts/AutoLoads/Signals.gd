@@ -57,6 +57,8 @@ extends Node2D
 @warning_ignore("unused_signal") signal text_popup(text : String, text_position : Vector2)
 @warning_ignore("unused_signal") signal respawn_buttons()
 
+@warning_ignore("unused_signal") signal shake_screen(player : int, intensity : float, duration : float, direction : Vector2, recession : float)
+
 ## 0 is button entered, 1 is button exited, 2 is button pressed
 @warning_ignore("unused_signal") signal play_audio(audio : int)
 

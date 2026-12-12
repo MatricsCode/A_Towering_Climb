@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dktmuavbo5gt4"]
 
 [ext_resource type="Script" uid="uid://djlti40nuei7s" path="res://Scripts/UI/GameUI.gd" id="1_13cgw"]
-[ext_resource type="Script" uid="uid://blgp1f4rxq7ug" path="res://Scripts/UI/DebugUI.gd" id="2_tog36"]
 [ext_resource type="Theme" uid="uid://cdqnrw5rcouf5" path="res://Components/Themes/MainTheme.tres" id="3_fe2yh"]
 [ext_resource type="Script" uid="uid://c7i15xdd8p6wn" path="res://Scripts/UI/MiniMap.gd" id="3_intyv"]
 [ext_resource type="Texture2D" uid="uid://cmc6tinolodum" path="res://Art/Markers/Tower.png" id="3_npa51"]
@@ -269,57 +268,6 @@ layout_mode = 2
 layout_mode = 2
 texture = ExtResource("3_npa51")
 stretch_mode = 2
-
-[node name="DebugMenu" type="MarginContainer" parent="." unique_id=88420541 node_paths=PackedStringArray("debug_label", "main_ability_label", "passive_ability_label", "quit_button")]
-layout_mode = 1
-offset_right = 399.0
-offset_bottom = 353.0
-theme = ExtResource("3_fe2yh")
-script = ExtResource("2_tog36")
-debug_label = NodePath("VBoxContainer/MarginContainer/VBoxContainer/DebugLabel")
-main_ability_label = NodePath("VBoxContainer/MarginContainer/VBoxContainer/MainAbility")
-passive_ability_label = NodePath("VBoxContainer/MarginContainer/VBoxContainer/PassAbility")
-quit_button = NodePath("VBoxContainer/MarginContainer/VBoxContainer/Quit")
-
-[node name="Panel" type="Panel" parent="DebugMenu" unique_id=1360188120]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="DebugMenu" unique_id=675910622]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="DebugMenu/VBoxContainer" unique_id=1157622848]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="DebugMenu/VBoxContainer/MarginContainer" unique_id=1703510279]
-layout_mode = 2
-
-[node name="DebugLabel" type="Label" parent="DebugMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1575260578]
-layout_mode = 2
-theme = ExtResource("3_fe2yh")
-text = "DEBUG MODE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MainAbility" type="Label" parent="DebugMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=52606080]
-layout_mode = 2
-theme = ExtResource("3_fe2yh")
-text = "Ram (Press E)"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PassAbility" type="Label" parent="DebugMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1203756387]
-layout_mode = 2
-theme = ExtResource("3_fe2yh")
-text = "Glide (Hold Space)"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Quit" type="Button" parent="DebugMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=288555332]
-layout_mode = 2
-theme = ExtResource("3_fe2yh")
-text = "Quit"
-script = ExtResource("4_npa51")
-metadata/_custom_type_script = "uid://c8ngd8ierrftp"
 
 [node name="WinMenu" type="MarginContainer" parent="." unique_id=1770758432 node_paths=PackedStringArray("center_point", "sprite", "name_label", "main_vbox", "continue_button", "anim_player")]
 layout_mode = 1

@@ -14,10 +14,11 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nswjj"]
 shader = ExtResource("5_kggwm")
-shader_parameter/position_x = 25.0
-shader_parameter/position_y = 25.0
-shader_parameter/offset_x = 4.0
-shader_parameter/offset_y = 2.0
+shader_parameter/position_x = 50.0
+shader_parameter/position_y = 50.0
+shader_parameter/offset_x = 2.0
+shader_parameter/offset_y = 1.0
+shader_parameter/offset = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wi6eu"]
 atlas = ExtResource("6_cdgv2")
@@ -132,11 +133,10 @@ scale_min = 0.25
 scale_max = 0.5
 scale_curve = SubResource("CurveTexture_aghgu")
 
-[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "effects", "area", "sprite")]
+[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "area", "sprite")]
 script = ExtResource("1_vmle7")
 collected_VFX = NodePath("Collected")
 activators = Array[Script]([ExtResource("2_wsh7b"), ExtResource("3_3i5gf"), ExtResource("4_kggwm")])
-effects = [NodePath("Eaten"), NodePath("Spilled"), NodePath("Projectile")]
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"

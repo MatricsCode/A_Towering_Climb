@@ -128,8 +128,5 @@ data = Array[Dictionary]([{
 "Target": NodePath("../SkyLiftPath1/PathFollow2D")
 }, {
 "Position": Vector2(922, -421),
-"WallType": "Tape"
+"WallType": "Brick"
 }])
-
-[node name="Node2D2" type="Node2D" parent="." unique_id=805682517]
-position = Vector2(922, -421)

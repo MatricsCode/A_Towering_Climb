@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dktmuavbo5gt4" path="res://Scenes/UI/GameUI.tscn" id="3_qxria"]
 [ext_resource type="PackedScene" uid="uid://bsvf5r54phqvp" path="res://Scenes/UI/MainUI.tscn" id="5_qxria"]
 
-[node name="LobbyUI" type="Control" unique_id=1433477169 node_paths=PackedStringArray("main_container", "container_1", "container_2", "viewport_container_1", "viewport_container_2", "viewport_container_3", "viewport_container_4", "viewport_1", "viewport_2", "viewport_3", "viewport_4")]
+[node name="LobbyUI" type="Control" unique_id=1433477169 node_paths=PackedStringArray("main_container", "container_1", "container_2", "viewport_container_1", "viewport_container_2", "viewport_container_3", "viewport_container_4", "viewport_1", "viewport_2", "viewport_3", "viewport_4", "margin_container_1", "margin_container_2", "margin_container_3", "margin_container_4")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,14 +17,18 @@ script = ExtResource("1_hpc76")
 main_container = NodePath("VBoxContainer")
 container_1 = NodePath("VBoxContainer/HBoxContainer")
 container_2 = NodePath("VBoxContainer/HBoxContainer2")
-viewport_container_1 = NodePath("VBoxContainer/HBoxContainer/SubViewportContainer")
-viewport_container_2 = NodePath("VBoxContainer/HBoxContainer/SubViewportContainer2")
-viewport_container_3 = NodePath("VBoxContainer/HBoxContainer2/SubViewportContainer")
-viewport_container_4 = NodePath("VBoxContainer/HBoxContainer2/SubViewportContainer2")
-viewport_1 = NodePath("VBoxContainer/HBoxContainer/SubViewportContainer/SubViewport")
-viewport_2 = NodePath("VBoxContainer/HBoxContainer/SubViewportContainer2/SubViewport")
-viewport_3 = NodePath("VBoxContainer/HBoxContainer2/SubViewportContainer/SubViewport")
-viewport_4 = NodePath("VBoxContainer/HBoxContainer2/SubViewportContainer2/SubViewport")
+viewport_container_1 = NodePath("VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer")
+viewport_container_2 = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/SubViewportContainer2")
+viewport_container_3 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer/SubViewportContainer")
+viewport_container_4 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer2/SubViewportContainer2")
+viewport_1 = NodePath("VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport")
+viewport_2 = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/SubViewportContainer2/SubViewport")
+viewport_3 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer/SubViewportContainer/SubViewport")
+viewport_4 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer2/SubViewportContainer2/SubViewport")
+margin_container_1 = NodePath("VBoxContainer/HBoxContainer/MarginContainer")
+margin_container_2 = NodePath("VBoxContainer/HBoxContainer/MarginContainer2")
+margin_container_3 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer")
+margin_container_4 = NodePath("VBoxContainer/HBoxContainer2/MarginContainer2")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=735172434]
 visible = false
@@ -52,52 +56,64 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer" unique_id=833582901]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1018909171]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer/MarginContainer" unique_id=833582901]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/SubViewportContainer" unique_id=275771984]
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer" unique_id=275771984]
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 0
 
-[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1906733348 instance=ExtResource("2_qxria")]
+[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport" unique_id=1906733348 instance=ExtResource("2_qxria")]
 
-[node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer" unique_id=2026094998]
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1053469593]
+layout_mode = 2
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer/MarginContainer2" unique_id=2026094998]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/SubViewportContainer2" unique_id=1360440708]
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/MarginContainer2/SubViewportContainer2" unique_id=1360440708]
 handle_input_locally = false
 render_target_update_mode = 0
 
-[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/SubViewportContainer2/SubViewport" unique_id=741291672 instance=ExtResource("2_qxria")]
+[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/MarginContainer2/SubViewportContainer2/SubViewport" unique_id=741291672 instance=ExtResource("2_qxria")]
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1929097758]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1996244292]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer2" unique_id=789126071]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer2/MarginContainer" unique_id=1996244292]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer2/SubViewportContainer" unique_id=1567600586]
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer2/MarginContainer/SubViewportContainer" unique_id=1567600586]
 handle_input_locally = false
 render_target_update_mode = 0
 
-[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer2/SubViewportContainer/SubViewport" unique_id=1642443406 instance=ExtResource("2_qxria")]
+[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer2/MarginContainer/SubViewportContainer/SubViewport" unique_id=1642443406 instance=ExtResource("2_qxria")]
 
-[node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer2" unique_id=915866295]
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer2" unique_id=781353271]
+layout_mode = 2
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=915866295]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer2/SubViewportContainer2" unique_id=1840765449]
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer2/MarginContainer2/SubViewportContainer2" unique_id=1840765449]
 handle_input_locally = false
 render_target_update_mode = 0
 
-[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer2/SubViewportContainer2/SubViewport" unique_id=1081514100 instance=ExtResource("2_qxria")]
+[node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer2/MarginContainer2/SubViewportContainer2/SubViewport" unique_id=1081514100 instance=ExtResource("2_qxria")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1101305935]
 

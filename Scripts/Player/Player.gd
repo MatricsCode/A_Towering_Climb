@@ -108,9 +108,6 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 	update_source.emit()
 
 func _physics_process(_delta):  ## Runs every physics frames
-	if not is_multiplayer_authority():
-		return ## Checks if you are this player, and grants/denies you control acordingly
-	
 	GlobalScript.player_positions.set(self, position)
 	move_and_slide()
 
@@ -269,9 +266,9 @@ func _change_main_vars(variable : String, new_value : Variant):
 	change_main_vars.emit()
 
 func _play_sound(sound : Resource):
+	sound_effects.pitch_scale = randf_range(0.8, 1.2)
 	sound_effects.stream = sound
 	sound_effects.play()
-	#sound_effects.pitch_scale = randf_range(0.95, 1.15)
 func _get_sprite_rotation():
 	if sprite.flip_h == false:
 		return 1
@@ -291,6 +288,10 @@ func _configure_inputs():
 	for input in current_inputs:
 		var current_input = input.split("_")
 		inputs[current_input[1]] = input
+	
+	if player_source.steam_ID != Steam.getSteamID():
+		for i in inputs.keys():
+			inputs.set(i, "")
 	
 	return true
 func _configure_resets():

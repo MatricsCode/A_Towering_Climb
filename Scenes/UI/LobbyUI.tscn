@@ -42,7 +42,8 @@ alignment = 1
 [node name="ConnectionIndicator" type="Label" parent="LobbyUI/LobbySelect/LobbiesSelector" unique_id=326753512]
 visible = false
 layout_mode = 2
-text = "Steam is not turned on, please turn it on :D"
+text = "Steam is probably not turned on!
+Please turn it on and restart \"A Towering Climb\" to play!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

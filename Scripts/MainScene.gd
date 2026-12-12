@@ -11,7 +11,7 @@ var screen_size = Vector2(1152, 648)
 @export var container_2 : HBoxContainer
 
 @export_group("Viewports")
-@export_subgroup("Viewport_Containers")
+@export_subgroup("Viewport Containers")
 @export var viewport_container_1 : SubViewportContainer
 @export var viewport_container_2 : SubViewportContainer
 @export var viewport_container_3 : SubViewportContainer
@@ -22,6 +22,12 @@ var screen_size = Vector2(1152, 648)
 @export var viewport_2 : SubViewport
 @export var viewport_3 : SubViewport
 @export var viewport_4 : SubViewport
+
+@export_subgroup("Margin Containers")
+@export var margin_container_1 : MarginContainer
+@export var margin_container_2 : MarginContainer
+@export var margin_container_3 : MarginContainer
+@export var margin_container_4 : MarginContainer
 
 var camera1 : Node2D
 var camera2 : Node2D

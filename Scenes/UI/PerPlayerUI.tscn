@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bh0e4llm5ptii"]
+
+[ext_resource type="Script" uid="uid://didwpg8kd1v1t" path="res://Scripts/UI/PerPlayerUI/CameraShake.gd" id="1_tnys3"]
+
+[sub_resource type="Gradient" id="Gradient_ixqay"]
+colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 0.60784316)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hqh25"]
+gradient = SubResource("Gradient_ixqay")
+width = 1152
+height = 648
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PerPlayerUI" type="Control" unique_id=277790550]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CameraShake" type="Control" parent="." unique_id=99551209]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_tnys3")
+
+[node name="TextureRect" type="TextureRect" parent="CameraShake" unique_id=2114954878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_hqh25")

@@ -151,7 +151,7 @@ func _send_data(player : Player, is_ready : bool):
 	_send_data_rpc.rpc(player, is_ready)
 
 @rpc("authority", "call_local", "reliable") func _spawn_player(input_number, steam_ID):
-	prints(input_number, steam_ID)
+	prints("New player:", steam_ID, "InputNumber:", input_number, "Self:", Steam.getSteamID())
 	if steam_ID == Steam.getSteamID():
 		local_spawned_players.append(input_number)
 	Signals.add_player.emit([steam_ID, input_number])

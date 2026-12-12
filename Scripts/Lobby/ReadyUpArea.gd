@@ -53,11 +53,12 @@ func _get_inputs():
 		var line_text : String
 		
 		for i in temp_array:
-			var temp_text : String = str(i)
-			temp_text = temp_text.split("(").get(1)
-			temp_text = temp_text.split(")").get(0)
-			
-			line_text = str(line_text, " ", temp_text) if line_text.length() != 0 else temp_text
+			if !str(i).contains("JoyPadButton"):
+				var temp_text : String = str(i)
+				temp_text = temp_text.split("(").get(1)
+				temp_text = temp_text.split(")").get(0)
+				
+				line_text = str(line_text, " ", temp_text) if line_text.length() != 0 else temp_text
 		
 		text = str(text, line_text, "\n") if text.length() != 0 else str("[tornado][wave amp=50]", line_text, "\n")
 	
