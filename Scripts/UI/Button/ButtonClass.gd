@@ -37,9 +37,9 @@ func _mouse_entered():
 	time = 0
 	var tweener = get_tree().create_tween()
 	if rotation_degrees > 0:
-		rotation_degrees = -25
+		rotation_degrees = -10
 	else:
-		rotation_degrees = 25
+		rotation_degrees = 10
 	tweener.set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BOUNCE)
 	tweener.tween_property(self, "rotation_degrees", 0, 0.1)
 	tweener.tween_property(self, "scale", Vector2(1.3,1.3), 0.3)

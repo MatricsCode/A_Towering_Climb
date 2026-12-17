@@ -14,7 +14,7 @@ func _activate_ability(number : int) -> void:
 		_the_beans()
 
 func _the_classic():
-	print("You have chosen the classic combo of gliding and raming :D\ngood choice!")
+	pass
 
 func _the_beans():
 	pass

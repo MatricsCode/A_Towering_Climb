@@ -10,11 +10,10 @@ func _check_combinations():
 		var matching_abilities : int = 0
 		
 		for equiped_abilities in get_parent().get_children():
-				if combinations_of_abilities.get(itteration).has(equiped_abilities):
-					matching_abilities += 1
-					return
+			if combinations_of_abilities.get(itteration).has(equiped_abilities.get_script()):
+				matching_abilities += 1
 		
-		if matching_abilities == combinations_of_abilities.get(itteration).size():
+		if matching_abilities >= combinations_of_abilities.get(itteration).size():
 			_activate_ability(itteration)
 
 func _activate_ability(number : int) -> void:
