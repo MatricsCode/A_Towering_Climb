@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://n84h7ds41dm6"]
 
 [ext_resource type="Script" uid="uid://osbh2v6gcw0m" path="res://Scripts/Camera/MainCamera.gd" id="1_0jrrr"]
+[ext_resource type="Script" uid="uid://chvbp3yu32x8s" path="res://Scripts/Camera/CameraShake.gd" id="2_skdkp"]
+[ext_resource type="Script" uid="uid://u4ymkrgwo7lc" path="res://Scripts/Camera/CameraZoom.gd" id="3_jhx53"]
 
 [node name="CameraControl" type="Node2D" unique_id=445707866 node_paths=PackedStringArray("indicator_up", "indicator_down", "indicator_left", "indicator_right", "indicator_center")]
 script = ExtResource("1_0jrrr")
@@ -33,5 +35,11 @@ limit_bottom = 326
 
 [node name="Timer" type="Timer" parent="." unique_id=2099716972]
 wait_time = 0.5
+
+[node name="CamShake" type="Node" parent="." unique_id=223070188]
+script = ExtResource("2_skdkp")
+
+[node name="CamZoom" type="Node" parent="." unique_id=2084451345]
+script = ExtResource("3_jhx53")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

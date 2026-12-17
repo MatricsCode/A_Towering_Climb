@@ -35,6 +35,8 @@ var finish_tweener3 : Tween
 
 var last_state 
 
+var stop_shaking := false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	current_state = States.OVERIDDEN
@@ -58,6 +60,8 @@ func _ready():
 		
 		cam.zoom = Vector2(0.5,0.5)
 		cam.position = indicator_center.position)
+	Signals.shake_screen.connect(_shake)
+	
 
 func _physics_process(_delta):
 	match current_state:
@@ -173,3 +177,11 @@ func _zoom(zoom_level : float, time : float):
 	tweener.set_ease(Tween.EASE_OUT)
 	
 	tweener.tween_property(cam, "zoom", Vector2(zoom_level,zoom_level), time)
+
+
+func _on_timer_timeout():
+	var count = 0
+	if count >= duration * 100:
+		return
+	else:
+		cam.offset = Vector2(randf_range(intensity*-1,intensity),randf_range(intensity*-1,intensity)) * direction
