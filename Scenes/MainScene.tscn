@@ -72,6 +72,7 @@ render_target_update_mode = 0
 [node name="ParallaxBackground" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport" unique_id=1906733348 instance=ExtResource("2_qxria")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport" unique_id=1958605572]
+follow_viewport_enabled = true
 
 [node name="PerPlayerUI" parent="VBoxContainer/HBoxContainer/MarginContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=277790550 instance=ExtResource("4_y4jh7")]
 player = 1

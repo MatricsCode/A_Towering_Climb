@@ -138,6 +138,7 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 	if additional == "WallHit":
 		climb._slide(fall_speed)
 	elif additional == "Land":
+		Signals.shake_screen.emit(1,0.4,0.3, Vector2.DOWN, 0.2)
 		switched.emit(new_state)
 		emit = false
 		current_state = States.OVERIDDEN

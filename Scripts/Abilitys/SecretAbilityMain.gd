@@ -16,5 +16,5 @@ func _check_combinations():
 		if matching_abilities >= combinations_of_abilities.get(itteration).size():
 			_activate_ability(itteration)
 
-func _activate_ability(number : int) -> void:
+@warning_ignore("unused_parameter") func _activate_ability(number : int) -> void:
 	pass
