@@ -104,14 +104,12 @@ func _change_ability(direction : int, player : Player):
 		var current_ability = GlobalScript.MAIN_ABILITIES.keys().get(counter.call(index, GlobalScript.MAIN_ABILITIES.size()-1))
 		player.player_source.main_ability = GlobalScript.MAIN_ABILITIES[current_ability]
 		player._status_effect_update(false, current_ability)
-	
 	elif ability == 0:
 		var all_abilities = GlobalScript.PASS_ABILITIES.values()
 		var index = all_abilities.find(player.player_source.passive_abilities[passive_ability_count])
 		var current_ability = GlobalScript.PASS_ABILITIES.keys().get(counter.call(index, GlobalScript.PASS_ABILITIES.size()-1))
 		player.player_source.passive_abilities[passive_ability_count] = GlobalScript.PASS_ABILITIES[current_ability]
 		player._status_effect_update(false, current_ability)
-	
 	else:
 		var all_sprites = GlobalScript.SPRITES.values()
 		var index = all_sprites.find(player.player_source.sprite_frame)
@@ -119,6 +117,7 @@ func _change_ability(direction : int, player : Player):
 		var current_sprite = GlobalScript.SPRITES.keys().get(index)
 		player.player_source.sprite_frame = GlobalScript.SPRITES[current_sprite]
 		player.player_source.slider_theme = GlobalScript.THEMES[current_sprite]
+		player.player_source.secret_ability = GlobalScript.SECRET_ABILITIES[current_sprite]
 		player._status_effect_update(false, current_sprite)
 	
 	player.update_source.emit()

@@ -70,6 +70,16 @@ text = "Host"
 script = ExtResource("3_14wrn")
 metadata/_custom_type_script = "uid://c8ngd8ierrftp"
 
+[node name="RichTextLabel" type="RichTextLabel" parent="LobbyUI/LobbySelect/LobbiesSelector" unique_id=562148218]
+layout_mode = 2
+bbcode_enabled = true
+text = "[wave amp=50] Please don't press any of the [shake][color=darkgreen]lobby buttons[/color][/shake][color=gray] (the ones below this text)[/color] because they don't work yet :D!
+"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LobbyButtons" type="MarginContainer" parent="LobbyUI/LobbySelect/LobbiesSelector" unique_id=226679175]
 layout_mode = 2
 size_flags_vertical = 3

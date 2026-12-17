@@ -6,8 +6,9 @@ const MAIN_ABILITIES = {"Ram" : preload("uid://b0imh5jcjfvpr"),
 const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
 	"Utility Key" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2"),
 	"Bean Spill" : preload("uid://1pvjkp0rf4rn")}
+
 const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
-	"Climber2" : preload("uid://b7mnofa2oprer"), "Baker" : preload("uid://c4txelvibyrbp"),
+	"Climber 2" : preload("uid://3q77j4jhdxa6"), "Baker" : preload("uid://c4txelvibyrbp"),
 	"Heinrich" : preload("uid://bs1ht27ylibk")}
 const SPRITES = {"Climber" : preload("uid://c2turr7b108g7"),
 	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),
