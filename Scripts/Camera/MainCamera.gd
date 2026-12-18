@@ -53,9 +53,7 @@ func _ready():
 		await Signals.vignette
 		await get_tree().create_timer(1.0).timeout
 		viewing_player = player
-		current_state = States.FOLLOWING_PLAYER
-		
-		cam.zoom = Vector2(0.5,0.5))
+		current_state = States.FOLLOWING_PLAYER)
 		#cam.position = indicator_center.position)
 	
 	
@@ -66,6 +64,7 @@ func _physics_process(_delta):
 			pass
 		States.FOLLOWING_PLAYER:
 			_following_player()
+			cam.position = Vector2.ZERO
 		States.FINISHED:
 			pass
 

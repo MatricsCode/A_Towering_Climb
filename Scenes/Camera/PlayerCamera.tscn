@@ -40,14 +40,14 @@ cam = NodePath("../Camera2D")
 [node name="CamZoom" type="Node" parent="." unique_id=2084451345]
 script = ExtResource("3_jhx53")
 
-[node name="CamMove" type="Node" parent="." unique_id=271486949 node_paths=PackedStringArray("camera_controller", "camera", "indicator_up", "indicator_down", "indicator_left", "indicator_right", "indicator_center")]
+[node name="CamMove" type="Node" parent="." unique_id=271486949 node_paths=PackedStringArray("camera_controller", "indicator_up", "indicator_right", "indicator_left", "indicator_down", "indicator_center", "camera")]
 script = ExtResource("4_jhx53")
 camera_controller = NodePath("..")
-camera = NodePath("../Camera2D")
 indicator_up = NodePath("../Up")
-indicator_down = NodePath("../Down")
-indicator_left = NodePath("../Left")
 indicator_right = NodePath("../Right")
+indicator_left = NodePath("../Left")
+indicator_down = NodePath("../Down")
 indicator_center = NodePath("../Center")
+camera = NodePath("../Camera2D")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
