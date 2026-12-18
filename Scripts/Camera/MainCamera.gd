@@ -60,7 +60,6 @@ func _ready():
 		
 		cam.zoom = Vector2(0.5,0.5)
 		cam.position = indicator_center.position)
-	Signals.shake_screen.connect(_shake)
 	
 
 func _physics_process(_delta):
@@ -179,9 +178,9 @@ func _zoom(zoom_level : float, time : float):
 	tweener.tween_property(cam, "zoom", Vector2(zoom_level,zoom_level), time)
 
 
-func _on_timer_timeout():
-	var count = 0
-	if count >= duration * 100:
-		return
-	else:
-		cam.offset = Vector2(randf_range(intensity*-1,intensity),randf_range(intensity*-1,intensity)) * direction
+#func _on_timer_timeout():
+	#var count = 0
+	#if count >= duration * 100:
+		#return
+	#else:
+		#cam.offset = Vector2(randf_range(intensity*-1,intensity),randf_range(intensity*-1,intensity)) * direction

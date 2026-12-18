@@ -36,8 +36,9 @@ limit_bottom = 326
 [node name="Timer" type="Timer" parent="." unique_id=2099716972]
 wait_time = 0.5
 
-[node name="CamShake" type="Node" parent="." unique_id=223070188]
+[node name="CamShake" type="Node" parent="." unique_id=223070188 node_paths=PackedStringArray("cam")]
 script = ExtResource("2_skdkp")
+cam = NodePath("../Camera2D")
 
 [node name="CamZoom" type="Node" parent="." unique_id=2084451345]
 script = ExtResource("3_jhx53")
