@@ -4,11 +4,9 @@ extends Node2D
 @export var item_node : Node2D
 @export var win_node : Node2D
 
-@export var indicator_up : Node2D
-@export var indicator_down : Node2D
-@export var indicator_left : Node2D
-@export var indicator_right : Node2D
-@export var indicator_center : Node2D
+@export var cam_move : Node
+
+var player_number : int
 
 @onready var cam = $Camera2D
 @onready var timer = $Timer
@@ -46,7 +44,6 @@ func _ready():
 			cam.position = Vector2.ZERO
 			last_state = current_state
 			current_state = States.PAUSED)
-	
 	Signals.lobby_start_game.connect(_start_animation)
 	Signals.lobby_finished_game.connect(func(winner : Player):
 		current_state = States.FINISHED
@@ -58,8 +55,9 @@ func _ready():
 		viewing_player = player
 		current_state = States.FOLLOWING_PLAYER
 		
-		cam.zoom = Vector2(0.5,0.5)
-		cam.position = indicator_center.position)
+		cam.zoom = Vector2(0.5,0.5))
+		#cam.position = indicator_center.position)
+	
 	
 
 func _physics_process(_delta):
@@ -73,6 +71,7 @@ func _physics_process(_delta):
 
 
 func _start_animation():
+	cam_move.is_active = false
 	if player == null:
 		current_state = States.OVERIDDEN
 		return
@@ -103,7 +102,7 @@ func _start_animation():
 	start_anim.set_ease(Tween.EASE_OUT)
 	start_anim.tween_property(self, "position", Vector2(0,0), 2)
 	start_anim.tween_property(cam, "zoom", Vector2(0.5,0.5), 2)
-	start_anim.tween_property(cam, "position", indicator_center.position, 2)
+	#start_anim.tween_property(cam, "position", indicator_center.position, 2)
 	
 	await start_anim.finished
 	
@@ -114,59 +113,17 @@ func _start_animation():
 					#player = finding_player
 	
 	Signals.start_camera_zoom_finished.emit()
+	cam_move.is_active = true
 	current_state = States.FOLLOWING_PLAYER
 func _following_player():
-	if player == null:
-		current_state = States.OVERIDDEN
-		return
-	
-	
-	
 	position = player.position
-	
-	var input_direction = Input.get_vector(player.inputs.Left, 
-		player.inputs.Right, player.inputs.Up, player.inputs.Down)
-	
-	var target_x : float = 0
-	var target_y : float = 0
-	
-	if player.main_vars.other_vars.camera_follow:
-		if input_direction.x == 0:
-			target_x = indicator_center.position.x
-		elif input_direction.x > 0:
-			target_x = indicator_right.position.x
-		elif input_direction.x < 0:
-			target_x = indicator_left.position.x
-		
-		if input_direction.y == 0:
-			target_y = indicator_center.position.y
-		elif input_direction.y > 0:
-			target_y = indicator_down.position.y
-		elif input_direction.y < 0:
-			target_y = indicator_up.position.y
-	else:
-		target_y = indicator_center.position.y
-		target_x = indicator_center.position.x
-	
-	
-	if target_x != cam_x or target_y != cam_y:
-		var cam_movement
-		
-		cam_movement = get_tree().create_tween()
-		cam_movement.set_ease(Tween.EASE_IN_OUT)
-		cam_movement.set_trans(Tween.TRANS_SINE)
-		
-		cam_x = target_x
-		cam_y = target_y
-		
-		cam_movement.tween_property(cam, "position", Vector2(cam_x, cam_y), easing)
 func _finished(winner : Player):
 	var tweener = get_tree().create_tween()
 	tweener.set_parallel()
 	tweener.set_ease(Tween.EASE_OUT)
 	tweener.tween_property(self, "position", winner.position, 0.5)
-	tweener.tween_property(cam, "position", Vector2(indicator_center.position.x,
-		indicator_center.position.y + 50) , 0.5)
+	#tweener.tween_property(cam, "position", Vector2(indicator_center.position.x,
+		#indicator_center.position.y + 50) , 0.5)
 	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 0.5)
 	
 	pass

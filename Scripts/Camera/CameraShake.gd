@@ -17,7 +17,7 @@ func _process(delta):
 
 func _shake_main(player : int, intensity : float, duration : float, direction : Vector2, recession : float):
 	shake_variables["player"] = player
-	shake_variables["intensity"] = intensity / 10
+	shake_variables["intensity"] = intensity *15
 	shake_variables["duration"] = duration
 	shake_variables["direction"] = direction
 	shake_variables["recession"] = recession
@@ -26,7 +26,7 @@ func _shake_main(player : int, intensity : float, duration : float, direction : 
 	is_shaking = true
 
 func _shake_action():
-	var intensity = shake_variables.get("intensity") * 100
+	var intensity = shake_variables.get("intensity")
 	var direction = shake_variables.get("direction")
 	var offset = Vector2(randf_range(intensity*-1,intensity),randf_range(intensity*-1,intensity))
 	offset = offset + direction * 2
@@ -36,7 +36,7 @@ func _shake_calc():
 	shake_count += 0.01
 	_shake_action()
 	
-	if shake_count >= shake_variables.get("intensity") and !stop_shaking:
+	if shake_count >= shake_variables.get("duration") and !stop_shaking:
 		shake_count = 0
 		stop_shaking = true
 	elif shake_count < shake_variables.get("recession") && stop_shaking:

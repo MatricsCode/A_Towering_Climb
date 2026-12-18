@@ -58,6 +58,11 @@ func _ready():
 	camera3 = PLAYER_CAMERA.instantiate()
 	camera4 = PLAYER_CAMERA.instantiate()
 	
+	camera1.player_number = 1
+	camera2.player_number = 2
+	camera3.player_number = 3
+	camera4.player_number = 4
+	
 	viewport_1.add_child(camera1)
 	viewport_2.add_child(camera2)
 	viewport_3.add_child(camera3)

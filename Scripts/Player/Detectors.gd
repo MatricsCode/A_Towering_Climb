@@ -19,7 +19,6 @@ signal half_on_ground(is_true : bool)
 @export var left_edge : RayCast2D
 @export var right_edge : RayCast2D
 
-
 var is_on_roof := false
 var is_on_ground := false
 var is_on_wall := false

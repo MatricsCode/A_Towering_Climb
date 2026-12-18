@@ -138,7 +138,6 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 	if additional == "WallHit":
 		climb._slide(fall_speed)
 	elif additional == "Land":
-		Signals.shake_screen.emit(1,0.4,0.3, Vector2.DOWN, 0.2)
 		switched.emit(new_state)
 		emit = false
 		current_state = States.OVERIDDEN
@@ -146,6 +145,8 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		animations.overide = true
 		sprite.play("land")
 		
+		if crouch_time > 0.13:
+			Signals.shake_screen.emit(1,crouch_time*2,crouch_time, Vector2.DOWN, crouch_time/2)
 		
 		velocity = Vector2.ZERO
 		current_state = States.OVERIDDEN
@@ -166,12 +167,12 @@ func _switch_climb(new_state : States, additional := ""):
 			_switch_timeout(0.1)
 		elif additional == "OnEdge":
 			main_vars.other_vars.can_switch = false
-			position.y -= 78.0
+			position.y -= 75.0
 			position.x += 100 * _get_sprite_rotation()
-			velocity = Vector2.ZERO
+			velocity = Vector2.DOWN
 			current_state = States.OVERIDDEN
 			
-			var crouch_time = 0.1
+			var crouch_time = 0.2
 			animations.overide = true
 			sprite.play("land")
 			
@@ -317,7 +318,6 @@ func _status_effect_update(change_image : bool, data = null):
 			secondary_text.visible = false
 			return
 		secondary_text.text = data
-
 
 
 

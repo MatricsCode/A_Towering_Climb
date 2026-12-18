@@ -47,6 +47,9 @@ func _switch_effects(new_state : int):
 	
 	if current_state == player.States.AIR and new_state == player.States.GROUND:
 		emitters.get("Landing").emitting = true
+	elif current_state == player.States.GROUND and new_state == player.States.AIR and Input.is_action_pressed(player.inputs.get("Jump")):
+		emitters.get("Landing").emitting = true
+	
 	
 	if new_state == player.States.GROUND:
 		emitters.get("Walking").amount = 8

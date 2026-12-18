@@ -3,14 +3,11 @@
 [ext_resource type="Script" uid="uid://osbh2v6gcw0m" path="res://Scripts/Camera/MainCamera.gd" id="1_0jrrr"]
 [ext_resource type="Script" uid="uid://chvbp3yu32x8s" path="res://Scripts/Camera/CameraShake.gd" id="2_skdkp"]
 [ext_resource type="Script" uid="uid://u4ymkrgwo7lc" path="res://Scripts/Camera/CameraZoom.gd" id="3_jhx53"]
+[ext_resource type="Script" uid="uid://vym4ngf14xhn" path="res://Scripts/Camera/CameraMove.gd" id="4_jhx53"]
 
-[node name="CameraControl" type="Node2D" unique_id=445707866 node_paths=PackedStringArray("indicator_up", "indicator_down", "indicator_left", "indicator_right", "indicator_center")]
+[node name="CameraControl" type="Node2D" unique_id=445707866 node_paths=PackedStringArray("cam_move")]
 script = ExtResource("1_0jrrr")
-indicator_up = NodePath("Up")
-indicator_down = NodePath("Down")
-indicator_left = NodePath("Left")
-indicator_right = NodePath("Right")
-indicator_center = NodePath("Center")
+cam_move = NodePath("CamMove")
 
 [node name="Up" type="Node2D" parent="." unique_id=181306014]
 position = Vector2(0, -500)
@@ -42,5 +39,15 @@ cam = NodePath("../Camera2D")
 
 [node name="CamZoom" type="Node" parent="." unique_id=2084451345]
 script = ExtResource("3_jhx53")
+
+[node name="CamMove" type="Node" parent="." unique_id=271486949 node_paths=PackedStringArray("camera_controller", "camera", "indicator_up", "indicator_down", "indicator_left", "indicator_right", "indicator_center")]
+script = ExtResource("4_jhx53")
+camera_controller = NodePath("..")
+camera = NodePath("../Camera2D")
+indicator_up = NodePath("../Up")
+indicator_down = NodePath("../Down")
+indicator_left = NodePath("../Left")
+indicator_right = NodePath("../Right")
+indicator_center = NodePath("../Center")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
