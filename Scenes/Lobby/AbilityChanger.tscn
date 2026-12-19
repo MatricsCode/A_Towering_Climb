@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://bguy4wdeg25k6"]
 
 [ext_resource type="Script" uid="uid://dpdi1y0ri44y8" path="res://Scripts/Lobby/MainAbilitySwitcher.gd" id="1_p5wee"]
-[ext_resource type="Texture2D" uid="uid://bh05v7h6r0rxo" path="res://Art/Markers/GaryIcon.png" id="2_i04tw"]
+[ext_resource type="Texture2D" uid="uid://c3lebd077bfm" path="res://Art/PropArt/GarysEquipment1.png" id="2_p5wee"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(38.422962, 20)
 
 [node name="StaticBody2D" type="Area2D" unique_id=1142489465 node_paths=PackedStringArray("nodes")]
 collision_layer = 0
 script = ExtResource("1_p5wee")
+ability = null
+passive_ability_count = null
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
 "LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
@@ -15,11 +18,11 @@ nodes = {
 }
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=801540246]
-position = Vector2(0, -82)
-texture = ExtResource("2_i04tw")
+position = Vector2(0, -65)
+texture = ExtResource("2_p5wee")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468838920]
-position = Vector2(0, -82)
+position = Vector2(-21, -82)
 scale = Vector2(6.194213, 6.194213)
 shape = SubResource("RectangleShape2D_hqh25")
 

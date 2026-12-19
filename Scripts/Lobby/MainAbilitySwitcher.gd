@@ -2,6 +2,10 @@ extends Area2D
 
 var players = []
 
+const PRIMARY = preload("uid://dd20dxgfl2t1d")
+const SECONDARY = preload("uid://c3lebd077bfm")
+const COSTUMES = preload("uid://bx17w6xvjed5")
+
 const SPRITE_THEME = [preload("uid://d0fl0yg8b5iq2"), preload("uid://c5qlnyqt7qlc3"), 
 	preload("uid://s0cgft0kbrqu")]
 const SECRET_ABILITIES = []
@@ -36,6 +40,13 @@ func _ready():
 		i.visible = true
 	
 	_show_normal_text()
+	
+	if ability == 0:
+		$Sprite2D.texture = PRIMARY
+	elif ability == 1:
+		$Sprite2D.texture = SECONDARY
+	elif ability == 2:
+		$Sprite2D.texture = COSTUMES
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):

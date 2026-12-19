@@ -2,10 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dq4isjhnnnu7x" path="res://Scripts/UI/PerPlayerUI/PerPlayerUIMain.gd" id="1_b8qxu"]
 [ext_resource type="Script" uid="uid://didwpg8kd1v1t" path="res://Scripts/UI/PerPlayerUI/CameraShake.gd" id="1_tnys3"]
-[ext_resource type="Texture2D" uid="uid://cp5ug06icbkxv" path="res://Art/Player/Sweat.png" id="3_h4qqq"]
 
 [sub_resource type="Gradient" id="Gradient_ixqay"]
-offsets = PackedFloat32Array(0.70454544, 1)
+offsets = PackedFloat32Array(0.5188679, 0.6792453)
 colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 0.60784316)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hqh25"]
@@ -47,12 +46,12 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_hqh25")
 
 [node name="TextureRect2" type="TextureRect" parent="CameraShake" unique_id=2073677011]
-modulate = Color(0, 0, 0, 0)
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_h4qqq")
+texture = SubResource("GradientTexture2D_hqh25")
 stretch_mode = 1

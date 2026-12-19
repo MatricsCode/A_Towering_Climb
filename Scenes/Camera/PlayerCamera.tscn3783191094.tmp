@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://n84h7ds41dm6"]
+
+[ext_resource type="Script" uid="uid://osbh2v6gcw0m" path="res://Scripts/Camera/MainCamera.gd" id="1_0jrrr"]
+[ext_resource type="Script" uid="uid://chvbp3yu32x8s" path="res://Scripts/Camera/CameraShake.gd" id="2_skdkp"]
+[ext_resource type="Script" uid="uid://u4ymkrgwo7lc" path="res://Scripts/Camera/CameraZoom.gd" id="3_jhx53"]
+[ext_resource type="Script" uid="uid://vym4ngf14xhn" path="res://Scripts/Camera/CameraMove.gd" id="4_jhx53"]
+
+[node name="CameraControl" type="Node2D" unique_id=445707866 node_paths=PackedStringArray("cam_move")]
+script = ExtResource("1_0jrrr")
+cam_move = NodePath("CamMove")
+
+[node name="Up" type="Node2D" parent="." unique_id=181306014]
+position = Vector2(0, -500)
+
+[node name="Right" type="Node2D" parent="." unique_id=1246239565]
+position = Vector2(300, -200)
+
+[node name="Left" type="Node2D" parent="." unique_id=504431575]
+position = Vector2(-300, -200)
+
+[node name="Down" type="Node2D" parent="." unique_id=1401159899]
+position = Vector2(0, 200)
+
+[node name="Center" type="Node2D" parent="." unique_id=605995402]
+position = Vector2(0, -200)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=243259360]
+ignore_rotation = false
+zoom = Vector2(0.5, 0.5)
+limit_top = -9999994
+limit_bottom = 326
+
+[node name="Timer" type="Timer" parent="." unique_id=2099716972]
+wait_time = 0.5
+
+[node name="CamShake" type="Node" parent="." unique_id=223070188 node_paths=PackedStringArray("camera_controller", "cam")]
+script = ExtResource("2_skdkp")
+camera_controller = NodePath("..")
+cam = NodePath("../Camera2D")
+
+[node name="CamZoom" type="Node" parent="." unique_id=2084451345]
+script = ExtResource("3_jhx53")
+
+[node name="CamMove" type="Node" parent="." unique_id=271486949 node_paths=PackedStringArray("camera_controller", "indicator_up", "indicator_right", "indicator_left", "indicator_down", "indicator_center", "camera")]
+script = ExtResource("4_jhx53")
+camera_controller = NodePath("..")
+indicator_up = NodePath("../Up")
+indicator_right = NodePath("../Right")
+indicator_left = NodePath("../Left")
+indicator_down = NodePath("../Down")
+indicator_center = NodePath("../Center")
+camera = NodePath("../Camera2D")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -33,7 +33,7 @@ enum States {GROUND, AIR, CLIMB, PAUSED, ABILITY, OVERIDDEN, SWITCHING, EMPTY}
 
 ## --- Constants ---
 
-const TERMINAL_VELOCITY := 3200
+const TERMINAL_VELOCITY := 4800
 
 ## --- Variables ---
 var current_state
@@ -105,9 +105,12 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 	
 	await _configure_inputs()
 	
-	current_state = States.AIR
-	start.emit()
-	update_source.emit()
+	if Steam.getSteamID() == player_source.steam_ID:
+		current_state = States.AIR
+		start.emit()
+		update_source.emit()
+	else:
+		current_state = States.EMPTY
 
 func _physics_process(_delta):  ## Runs every physics frames
 	GlobalScript.player_positions.set(self, position)
@@ -145,10 +148,9 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		animations.overide = true
 		sprite.play("land")
 		
-		print(crouch_time)
-		
-		if crouch_time > 0.15:
-			Signals.shake_screen.emit(1,crouch_time,crouch_time, Vector2.DOWN, crouch_time/2)
+		var number = player_source.player_number
+		if crouch_time > 0.3:
+			Signals.shake_screen.emit(number,crouch_time,crouch_time, Vector2.DOWN, crouch_time/2)
 		
 		velocity = Vector2.ZERO
 		current_state = States.OVERIDDEN

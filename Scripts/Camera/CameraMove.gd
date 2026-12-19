@@ -40,9 +40,10 @@ func _process(_delta):
 	if !is_active:
 		return
 	
+	camera.position = lerp(camera.position, Vector2(target_x, target_y), 0.05)
+	
 	if !overidden:
 		_player_controlled()
-		camera.position = lerp(camera.position, Vector2(target_x, target_y), 0.05)
 
 func _block_camera(duration):
 	overidden = true
@@ -69,15 +70,25 @@ func _outside_controlled(input_direction, duration, intensity = 0.0):
 		target_y = indicator_center.position.y
 		target_x = indicator_center.position.x
 	
+	var mult = intensity
 	
-	if target_x != camera.position.x or target_y != camera.position.y:
-		var mult = intensity
-		
-		var cam_movement = get_tree().create_tween()
-		
-		cam_movement.tween_property(camera, "position", Vector2(target_x * mult, target_y * mult), 0.1)
-		await cam_movement.finished
-		overidden = false
+	target_x *= mult
+	target_y *= mult
+	
+	var cam_movement = get_tree().create_tween()
+	cam_movement.tween_property(camera, "position", Vector2(target_x * mult, target_y * mult), 0.3)
+	
+	await get_tree().create_timer(duration).timeout
+	overidden = false
+	
+	#if target_x != camera.position.x or target_y != camera.position.y:
+		#
+		#
+		#var cam_movement = get_tree().create_tween()
+		#
+		#cam_movement.tween_property(camera, "position", Vector2(target_x * mult, target_y * mult), 0.3)
+		#await cam_movement.finished
+		#overidden = false
 func _player_controlled():
 	var input_direction = Input.get_vector(player.inputs.Left, 
 		player.inputs.Right, player.inputs.Up, player.inputs.Down)
@@ -99,14 +110,3 @@ func _player_controlled():
 	else:
 		target_y = indicator_center.position.y
 		target_x = indicator_center.position.x
-	
-	
-	#if target_x != camera.position.x or target_y != camera.position.y:
-		#
-		#
-		#
-		##cam_movement = get_tree().create_tween()
-		##cam_movement.set_ease(Tween.EASE_IN_OUT)
-		##cam_movement.set_trans(Tween.TRANS_SINE)
-		#
-		##cam_movement.tween_property(camera, "position", Vector2(target_x, target_y), 0.8)
