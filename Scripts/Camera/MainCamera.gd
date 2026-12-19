@@ -64,7 +64,6 @@ func _physics_process(_delta):
 			pass
 		States.FOLLOWING_PLAYER:
 			_following_player()
-			cam.position = Vector2.ZERO
 		States.FINISHED:
 			pass
 

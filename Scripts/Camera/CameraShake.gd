@@ -42,5 +42,6 @@ func _shake_calc():
 	elif shake_count < shake_variables.get("recession") && stop_shaking:
 		shake_variables["intensity"] *= 0.8
 	elif shake_count >= shake_variables.get("recession") and stop_shaking:
+		cam.offset = Vector2.ZERO
 		stop_shaking = false
 		is_shaking = false

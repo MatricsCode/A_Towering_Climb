@@ -33,7 +33,7 @@ enum States {GROUND, AIR, CLIMB, PAUSED, ABILITY, OVERIDDEN, SWITCHING, EMPTY}
 
 ## --- Constants ---
 
-const TERMINAL_VELOCITY := 2400
+const TERMINAL_VELOCITY := 3200
 
 ## --- Variables ---
 var current_state
@@ -141,12 +141,14 @@ func _switch_air(new_state : States, additional := "",  fall_speed := 0.0):
 		switched.emit(new_state)
 		emit = false
 		current_state = States.OVERIDDEN
-		var crouch_time = fall_speed / 19200.0
+		var crouch_time = fall_speed / 12800
 		animations.overide = true
 		sprite.play("land")
 		
-		if crouch_time > 0.13:
-			Signals.shake_screen.emit(1,crouch_time*2,crouch_time, Vector2.DOWN, crouch_time/2)
+		print(crouch_time)
+		
+		if crouch_time > 0.15:
+			Signals.shake_screen.emit(1,crouch_time,crouch_time, Vector2.DOWN, crouch_time/2)
 		
 		velocity = Vector2.ZERO
 		current_state = States.OVERIDDEN

@@ -11,13 +11,15 @@ extends Node
 
 @export var camera : Camera2D
 
-
 var is_active := false
 
 var is_next_player := false
 var player : Player = null
 
 var overidden := true
+
+var target_x : float = 0
+var target_y : float = 0
 
 func _ready():
 	Signals.add_player.connect(func(data : Array):
@@ -30,64 +32,24 @@ func _ready():
 			is_active = true
 			overidden = false
 			is_next_player = false)
+	Signals.shake_screen.connect(func(shake_player : int, intensity : float, duration : float, direction : Vector2, recession : float):
+		if shake_player == camera_controller.player_number:
+			_outside_controlled(direction, duration+recession, intensity))
 
 func _process(_delta):
 	if !is_active:
 		return
 	
-	camera.position = Vector2(randi_range(-10,10), randi_range(-10,10))
-	
-	_player_controlled()
+	if !overidden:
+		_player_controlled()
+		camera.position = lerp(camera.position, Vector2(target_x, target_y), 0.05)
 
-#func _block_camera(duration):
-	#overidden = true
-	#await get_tree().create_timer(duration).timeout
-	#overidden = false
-#func _outside_controlled(input_direction, duration):
-	#overidden = true
-	#
-	#var target_x : float = 0
-	#var target_y : float = 0
-	#
-	#if player.main_vars.other_vars.camera_follow:
-		#if input_direction.x == 0:
-			#target_x = indicator_center.position.x
-		#elif input_direction.x > 0:
-			#target_x = indicator_right.position.x
-		#elif input_direction.x < 0:
-			#target_x = indicator_left.position.x
-		#
-		#if input_direction.y == 0:
-			#target_y = indicator_center.position.y
-		#elif input_direction.y > 0:
-			#target_y = indicator_down.position.y
-		#elif input_direction.y < 0:
-			#target_y = indicator_up.position.y
-	#else:
-		#target_y = indicator_center.position.y
-		#target_x = indicator_center.position.x
-	#
-	#
-	#if target_x != cam_x or target_y != cam_y:
-		#var cam_movement
-		#
-		#cam_movement = get_tree().create_tween()
-		#cam_movement.set_ease(Tween.EASE_IN_OUT)
-		#cam_movement.set_trans(Tween.TRANS_SINE)
-		#
-		#cam_x = target_x
-		#cam_y = target_y
-		#
-		#cam_movement.tween_property(camera, "position", Vector2(cam_x, cam_y), duration)
-		#await cam_movement.finished
-		#cam_movement.kill()
-		#overidden = false
-func _player_controlled():
-	var input_direction = Input.get_vector(player.inputs.Left, 
-		player.inputs.Right, player.inputs.Up, player.inputs.Down)
-	
-	var target_x : float = 0
-	var target_y : float = 0
+func _block_camera(duration):
+	overidden = true
+	await get_tree().create_timer(duration).timeout
+	overidden = false
+func _outside_controlled(input_direction, duration, intensity = 0.0):
+	overidden = true
 	
 	if player.main_vars.other_vars.camera_follow:
 		if input_direction.x == 0:
@@ -109,10 +71,42 @@ func _player_controlled():
 	
 	
 	if target_x != camera.position.x or target_y != camera.position.y:
+		var mult = intensity
+		
 		var cam_movement = get_tree().create_tween()
-		cam_movement.set_ease(Tween.EASE_IN_OUT)
-		cam_movement.set_trans(Tween.TRANS_SINE)
 		
-		camera.position = Vector2(target_x, target_y)
+		cam_movement.tween_property(camera, "position", Vector2(target_x * mult, target_y * mult), 0.1)
+		await cam_movement.finished
+		overidden = false
+func _player_controlled():
+	var input_direction = Input.get_vector(player.inputs.Left, 
+		player.inputs.Right, player.inputs.Up, player.inputs.Down)
+	
+	if player.main_vars.other_vars.camera_follow:
+		if input_direction.x == 0:
+			target_x = indicator_center.position.x
+		elif input_direction.x > 0:
+			target_x = indicator_right.position.x
+		elif input_direction.x < 0:
+			target_x = indicator_left.position.x
 		
-		cam_movement.tween_property(camera, "position", Vector2(target_x, target_y), 0.5)
+		if input_direction.y == 0:
+			target_y = indicator_center.position.y
+		elif input_direction.y > 0:
+			target_y = indicator_down.position.y
+		elif input_direction.y < 0:
+			target_y = indicator_up.position.y
+	else:
+		target_y = indicator_center.position.y
+		target_x = indicator_center.position.x
+	
+	
+	#if target_x != camera.position.x or target_y != camera.position.y:
+		#
+		#
+		#
+		##cam_movement = get_tree().create_tween()
+		##cam_movement.set_ease(Tween.EASE_IN_OUT)
+		##cam_movement.set_trans(Tween.TRANS_SINE)
+		#
+		##cam_movement.tween_property(camera, "position", Vector2(target_x, target_y), 0.8)
