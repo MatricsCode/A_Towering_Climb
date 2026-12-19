@@ -30,6 +30,7 @@ func _winner(player : Player):
 	var main_index = GlobalScript.MAIN_ABILITIES.values().find(player.player_source.main_ability)
 	var string = str("Main Ability: ",  GlobalScript.MAIN_ABILITIES.keys().get(main_index))
 	_add_ability_label(string)
+	
 	for ability in player.player_source.passive_abilities:
 		var pass_index = GlobalScript.PASS_ABILITIES.values().find(ability)
 		var pass_string = str("Passive Ability : ", GlobalScript.PASS_ABILITIES.keys().get(pass_index))

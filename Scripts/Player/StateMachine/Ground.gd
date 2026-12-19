@@ -36,8 +36,13 @@ func _physics_process(_delta):
 	else:
 		current = true
 	
+	if detectors.is_on_ground != true:
+		switch.emit(player.States.AIR, "Fall")
+	
 	if Input.is_action_just_pressed(player.inputs.get("Up")) && detectors.is_on_wall:
 		switch.emit(player.States.CLIMB)
+	
+	player.velocity.y = 0.1
 	
 	_ground()
 

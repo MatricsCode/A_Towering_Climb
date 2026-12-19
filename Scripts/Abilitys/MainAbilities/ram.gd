@@ -46,6 +46,10 @@ func _physics_process(_delta):
 	if player.current_state == player.States.ABILITY and !did_switch:
 		return
 	
+	if Input.is_action_just_pressed(player.inputs.Jump) and !flying:
+		_switch_to_state(false, player.States.AIR, "Raming Jump")
+		particle_effects.ability_stop.emit("Walking", "Ram", [])
+	
 	if Input.is_action_pressed(player.inputs.Ability) and !active:
 		_switch_to_state()
 		particle_effects.ability_start.emit("Walking", "Ram", [])

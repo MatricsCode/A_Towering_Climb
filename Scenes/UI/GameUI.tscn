@@ -243,10 +243,10 @@ vignette = NodePath("Vignette")
 [node name="Vignette" type="TextureRect" parent="GameUI" unique_id=1928665089]
 layout_mode = 2
 
-[node name="MiniMap" type="Control" parent="GameUI" unique_id=1002168979 node_paths=PackedStringArray("main_sliders")]
+[node name="MiniMap" type="Control" parent="GameUI" unique_id=1002168979]
+visible = false
 layout_mode = 2
 script = ExtResource("3_intyv")
-main_sliders = NodePath("MarginContainer/HBoxContainer/SlidersMain")
 
 [node name="MarginContainer" type="MarginContainer" parent="GameUI/MiniMap" unique_id=334043408]
 layout_mode = 1
@@ -360,3 +360,4 @@ metadata/_custom_type_script = "uid://c8ngd8ierrftp"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WinMenu" unique_id=1417153111]
 position = Vector2(576, 225)
+speed_scale = 3.0

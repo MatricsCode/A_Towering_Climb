@@ -200,10 +200,7 @@ func _switch_pause(new_state : States, additional := ""):
 	else:
 		pass
 func _switch_ability(new_state : States, additional := ""):
-	if additional == "":
-		pass
-	else:
-		pass
+	var additional_info
 	
 	if additional == "Glide" and new_state == States.GROUND:
 		animations.overide = true
@@ -221,6 +218,9 @@ func _switch_ability(new_state : States, additional := ""):
 	
 	switched.emit(new_state)
 	current_state = new_state
+	
+	if additional == "Raming Jump" and new_state == States.AIR:
+		air._jump()
 
 func _switch_timeout(time : float):
 	main_vars.other_vars.can_switch = false

@@ -55,8 +55,6 @@ func _ready():
 		viewing_player = player
 		current_state = States.FOLLOWING_PLAYER)
 		#cam.position = indicator_center.position)
-	
-	
 
 func _physics_process(_delta):
 	match current_state:
@@ -83,18 +81,6 @@ func _start_animation():
 	cam.zoom = Vector2(0.25,0.25)
 	await get_tree().create_timer(1.5).timeout
 	
-	#start_anim.kill()
-	#start_anim = get_tree().create_tween()
-	#start_anim.set_ease(Tween.EASE_OUT)
-	#start_anim.tween_property(self, "position", Vector2(0,0), 2)
-	#
-	#await get_tree().create_timer(2.2).timeout
-	#start_anim.kill()
-	#start_anim = get_tree().create_tween()
-	#start_anim.set_ease(Tween.EASE_OUT)
-	#start_anim.tween_property(self, "position", Vector2(0,-7000), 2)
-	#
-	#await get_tree().create_timer(2.2).timeout
 	start_anim = get_tree().create_tween()
 	start_anim.set_parallel()
 	start_anim.set_ease(Tween.EASE_OUT)
@@ -104,17 +90,12 @@ func _start_animation():
 	
 	await start_anim.finished
 	
-	#if !get_parent().is_class("Player"):
-		#for finding_player in player_node.get_children():
-			#if finding_player is CharacterBody2D:
-				#if finding_player.player_source.steam_ID == Steam.getSteamID():
-					#player = finding_player
-	
 	Signals.start_camera_zoom_finished.emit()
 	cam_move.is_active = true
 	current_state = States.FOLLOWING_PLAYER
 func _following_player():
-	position = player.position
+	if player != null:
+		position = player.position
 func _finished(winner : Player):
 	var tweener = get_tree().create_tween()
 	tweener.set_parallel()
