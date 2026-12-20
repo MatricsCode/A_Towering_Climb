@@ -3,13 +3,22 @@ extends Ability
 const MAX_SPEED := 4000.0
 
 var ram_speed := 0.0
-var ramming_addition := -100.0
+var ramming_addition := -150.0
 var flying := false
 var fall_speed := 25.0
 var fall_gravity := 10.0
 var fall_increase := 25.0
 
+var timer : Timer
+var can_ram := true
+
 func _ability_ready():
+	timer = Timer.new()
+	timer.wait_time = 2
+	timer.timeout.connect(func(): can_ram = true)
+	add_child(timer)
+	
+	
 	activation_state = player.States.GROUND
 	
 	detectors.on_ground.connect(func(is_true : bool):
@@ -29,6 +38,7 @@ func _ability_ready():
 		if flying:
 			_switch_to_state(false, player.States.AIR, "Ram_Fling")
 			particle_effects.ability_start.emit("Climbing", "Ram", [])
+			_start_timer()
 		elif !flying:
 			flying = true
 			player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
@@ -43,20 +53,19 @@ func _physics_process(_delta):
 	elif player.current_state == activation_state or player.current_state == player.States.ABILITY:
 		current_state = true
 	
+	if !can_ram:
+		return
+	
 	if player.current_state == player.States.ABILITY and !did_switch:
 		return
 	
-	#if Input.is_action_just_pressed(player.inputs.Jump) and !flying:
-		#var speed = ram_speed
-		#_switch_to_state(false, player.States.AIR, "Raming Jump")
-		#particle_effects.ability_stop.emit("Walking", "Ram", [])
-		#player.velocity.x = speed * player._get_sprite_rotation()
-	
-	if Input.is_action_pressed(player.inputs.Jump) and !active:
-		_switch_to_state(false, player.States.AIR, "Raming Jump")
+	if Input.is_action_just_pressed(player.inputs.Jump) and active and did_switch:
+		player.velocity = Vector2(ram_speed * player._get_sprite_rotation(), -100)
+		_switch_to_state(false, player.States.AIR, str("Raming Jump%s" % ram_speed))
 		particle_effects.ability_stop.emit("Walking", "Ram", [])
+		
 	
-	if Input.is_action_pressed(player.inputs.Ability) and !active:
+	if Input.is_action_pressed(player.inputs.Ability) and !active and player.main_vars.other_vars.can_switch:
 		_switch_to_state()
 		particle_effects.ability_start.emit("Walking", "Ram", [])
 	
@@ -89,7 +98,7 @@ func _fall():
 
 func _reset_vars():
 	ram_speed = 0.0
-	ramming_addition = -100.0
+	ramming_addition = -150.0
 	flying = false
 	fall_speed = 25.0
 	fall_gravity = 10.0
@@ -100,3 +109,8 @@ func _reset_ability():
 		_switch_to_state(false, player.States.GROUND, "RamStopped")
 	else:
 		_switch_to_state(false, player.States.AIR, "RamStopped")
+
+func _start_timer():
+	pass
+	#timer.start()
+	#can_ram = false

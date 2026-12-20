@@ -60,6 +60,12 @@ func _physics_process(_delta):
 	elif player.current_state == player.States.AIR:
 		current = true
 	
+	#if detectors.is_on_ground:
+		#switch.emit(player.States.GROUND, "Land", fall_speed)
+		#fall_speed = 25
+		#can_control = true
+		#player.main_vars.other_vars.ability_overide = false
+	
 	if Input.is_action_pressed(player.inputs.Jump) and !coyote_timer.is_stopped():
 		coyote_timer.stop()
 		_jump()

@@ -18,7 +18,7 @@ nodes = {
 }
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=801540246]
-position = Vector2(0, -65)
+position = Vector2(0, -75)
 texture = ExtResource("2_p5wee")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468838920]

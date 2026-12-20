@@ -53,6 +53,9 @@ var inputs = {}
 
 var test_state := 0
 
+var overide_speed = 0
+var overide_count = 0
+
 ## ---- Functions ----
 func _ready(): ## Runns as soon as the player is loaded into the scenes
 	GlobalScript.player_positions.set(self, position)
@@ -113,6 +116,13 @@ func _ready(): ## Runns as soon as the player is loaded into the scenes
 		current_state = States.EMPTY
 
 func _physics_process(_delta):  ## Runs every physics frames
+	if overide_speed != 0 and overide_count < 10:
+		velocity.x = overide_speed * _get_sprite_rotation()
+		overide_count += 1
+	elif overide_speed != 0 && overide_count >= 10:
+		overide_speed = 0
+		overide_count = 0
+	
 	GlobalScript.player_positions.set(self, position)
 	move_and_slide()
 
@@ -217,7 +227,8 @@ func _switch_ability(new_state : States, additional := ""):
 	switched.emit(new_state)
 	current_state = new_state
 	
-	if additional == "Raming Jump" and new_state == States.AIR:
+	if additional.contains("Raming Jump") and new_state == States.AIR:
+		overide_speed = int(additional.split("p").get(1))
 		position.y -= 10
 		air._jump()
 
