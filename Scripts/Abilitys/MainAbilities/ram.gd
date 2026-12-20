@@ -46,7 +46,13 @@ func _physics_process(_delta):
 	if player.current_state == player.States.ABILITY and !did_switch:
 		return
 	
-	if Input.is_action_just_pressed(player.inputs.Jump) and !flying:
+	#if Input.is_action_just_pressed(player.inputs.Jump) and !flying:
+		#var speed = ram_speed
+		#_switch_to_state(false, player.States.AIR, "Raming Jump")
+		#particle_effects.ability_stop.emit("Walking", "Ram", [])
+		#player.velocity.x = speed * player._get_sprite_rotation()
+	
+	if Input.is_action_pressed(player.inputs.Jump) and !active:
 		_switch_to_state(false, player.States.AIR, "Raming Jump")
 		particle_effects.ability_stop.emit("Walking", "Ram", [])
 	

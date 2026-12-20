@@ -11,6 +11,8 @@ var current_state := false
 var active := false
 var did_switch := false
 
+var removing := false
+
 var increased_power : float = 1.0 ## Variable for passive abilities, which can have more than 1 instance
 
 func _ready():
@@ -87,4 +89,5 @@ func _reset_vars():
 	pass
 
 func _remove():
+	removing = true
 	queue_free()

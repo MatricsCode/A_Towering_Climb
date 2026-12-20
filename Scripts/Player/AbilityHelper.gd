@@ -6,7 +6,7 @@ extends Node
 func _ready():
 	player.add_helper.connect(_add_helper)
 
-func _add_helper(helper_script : Script, data := []):
+func _add_helper(helper_script : Script, can_have_multiple : bool, data := []):
 	var helper_ability = Node.new()
 	var has_helper := false
 	
@@ -14,7 +14,7 @@ func _add_helper(helper_script : Script, data := []):
 		if i.get_script() == helper_script:
 			has_helper = true
 	
-	if has_helper:
+	if has_helper && !can_have_multiple:
 		return
 	
 	helper_ability.set_script(helper_script)

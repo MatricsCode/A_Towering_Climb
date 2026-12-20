@@ -1,6 +1,7 @@
 extends Effect
 
 const SCRIPT : Script = preload("uid://clix5xqay4du2")
+const STAT_CHANGER = preload("uid://cqisc4w6kowuw")
 
 
 var reset_vars : Array

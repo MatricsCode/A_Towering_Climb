@@ -22,6 +22,9 @@ func _physics_process(_delta):
 	sprite.position = center_point.global_position
 
 func _winner(player : Player):
+	for i in main_vbox.get_children():
+		i.queue_free()
+	
 	sprite.sprite_frames = player.player_source.sprite_frame
 	sprite.play("walk")
 	sprite.position = center_point.global_position

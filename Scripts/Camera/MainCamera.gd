@@ -101,9 +101,15 @@ func _finished(winner : Player):
 	tweener.set_parallel()
 	tweener.set_ease(Tween.EASE_OUT)
 	tweener.tween_property(self, "position", winner.position, 0.5)
-	#tweener.tween_property(cam, "position", Vector2(indicator_center.position.x,
-		#indicator_center.position.y + 50) , 0.5)
 	tweener.tween_property(cam, "zoom", Vector2(0.4, 0.4), 0.5)
+	
+	await get_tree().create_timer(2).timeout
+	
+	tweener = get_tree().create_tween()
+	tweener.set_parallel()
+	tweener.set_ease(Tween.EASE_OUT)
+	tweener.tween_property(self, "position", Vector2(0,0), 2)
+	tweener.tween_property(cam, "zoom", Vector2(0.5,0.5), 2)
 	
 	pass
 

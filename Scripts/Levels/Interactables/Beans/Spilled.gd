@@ -38,4 +38,4 @@ func _player_entered(_player : Player):
 func _slip_player_entered(player : Player):
 	if !active:
 		return
-	player.add_helper.emit(preload("uid://divido06nj2lw"), [2500, 100, 3])
+	player.add_helper.emit(preload("uid://divido06nj2lw"), false, [2500, 100, 3])

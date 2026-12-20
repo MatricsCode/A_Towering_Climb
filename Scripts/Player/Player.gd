@@ -200,8 +200,6 @@ func _switch_pause(new_state : States, additional := ""):
 	else:
 		pass
 func _switch_ability(new_state : States, additional := ""):
-	var additional_info
-	
 	if additional == "Glide" and new_state == States.GROUND:
 		animations.overide = true
 		sprite.play("land")
@@ -220,6 +218,7 @@ func _switch_ability(new_state : States, additional := ""):
 	current_state = new_state
 	
 	if additional == "Raming Jump" and new_state == States.AIR:
+		position.y -= 10
 		air._jump()
 
 func _switch_timeout(time : float):
@@ -269,6 +268,7 @@ func _change_main_vars(variable : String, new_value : Variant):
 				return
 	
 	main_vars_reset[count] = new_value
+	
 	
 	change_main_vars.emit()
 

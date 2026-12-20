@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b4n076qartmlm" path="res://Art/Tilemap/Finish7.png" id="12_u2wfh"]
 [ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="13_pk7kb"]
 [ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="14_1v33s"]
+[ext_resource type="PackedScene" uid="uid://b1w4s0sy1gxwq" path="res://Scenes/Elements/Props/Signs.tscn" id="15_c6iqe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6nvb"]
 size = Vector2(8198, 10)
@@ -305,3 +306,22 @@ position = Vector2(-2330, -407)
 
 [node name="Beans3" parent="." unique_id=1416814750 instance=ExtResource("14_1v33s")]
 position = Vector2(-3276, -407)
+
+[node name="Node" type="Node" parent="." unique_id=1136612812]
+
+[node name="AnimatedSprite2D" parent="Node" unique_id=493638911 instance=ExtResource("15_c6iqe")]
+position = Vector2(929, -897)
+animation = &"Right"
+
+[node name="AnimatedSprite2D4" parent="Node" unique_id=1709942991 instance=ExtResource("15_c6iqe")]
+position = Vector2(-1817, -580)
+animation = &"Left"
+
+[node name="AnimatedSprite2D2" parent="Node" unique_id=469180756 instance=ExtResource("15_c6iqe")]
+position = Vector2(1600, -1725)
+rotation = 1.5707964
+animation = &"Left"
+
+[node name="AnimatedSprite2D3" parent="Node" unique_id=1299224889 instance=ExtResource("15_c6iqe")]
+position = Vector2(1833, -2492)
+animation = &"UpRight"

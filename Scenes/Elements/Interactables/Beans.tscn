@@ -133,10 +133,11 @@ scale_min = 0.25
 scale_max = 0.5
 scale_curve = SubResource("CurveTexture_aghgu")
 
-[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "area", "sprite")]
+[node name="Beans" type="Node2D" unique_id=446458985 node_paths=PackedStringArray("collected_VFX", "effects", "area", "sprite")]
 script = ExtResource("1_vmle7")
 collected_VFX = NodePath("Collected")
 activators = Array[Script]([ExtResource("2_wsh7b"), ExtResource("3_3i5gf"), ExtResource("4_kggwm")])
+effects = [NodePath("Eaten"), NodePath("Spilled"), NodePath("Projectile")]
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"

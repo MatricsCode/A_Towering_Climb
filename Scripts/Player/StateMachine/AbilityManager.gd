@@ -106,4 +106,5 @@ func _sort_abilities():
 		current_ability_nodes.remove_at(i)
 	
 	for node in kill_list:
-		node.queue_free()
+		if !node.removing:
+			node._remove()
