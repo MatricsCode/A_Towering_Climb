@@ -59,21 +59,21 @@ func _ready():
 			button_pressed.play())
 
 
-func _input(event):
-	var text = event.as_text()
-	
-	if text.length() > 1 or text == debug_inputs_last:
-		return
-	debug_inputs_last = text
-	debug_inputs = str(debug_inputs, text)
-	
-	if !debug_unlock.contains(debug_inputs):
-		debug_inputs_last = ""
-		debug_inputs = ""
-		return
-	elif debug_unlock == debug_inputs && can_debug:
-		debug = !debug
-		Signals.debug.emit(debug)
+#func _input(event):
+	#var text = event.as_text()
+	#
+	#if text.length() > 1 or text == debug_inputs_last:
+		#return
+	#debug_inputs_last = text
+	#debug_inputs = str(debug_inputs, text)
+	#
+	#if !debug_unlock.contains(debug_inputs):
+		#debug_inputs_last = ""
+		#debug_inputs = ""
+		#return
+	#elif debug_unlock == debug_inputs && can_debug:
+		#debug = !debug
+		#Signals.debug.emit(debug)
 
 
 
