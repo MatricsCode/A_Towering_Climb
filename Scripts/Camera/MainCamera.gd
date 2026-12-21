@@ -14,10 +14,6 @@ var player_number : int
 enum States {STARTING_ANIMATION, FOLLOWING_PLAYER, FINISHED, PAUSED, OVERIDDEN}
 var current_state := States.OVERIDDEN
 
-var bouncing_time = 0
-
-var easing :float = 1.0
-
 var cam_x : float = 0
 var cam_y : float = 0
 
@@ -27,13 +23,11 @@ var viewing_player : Player = null
 var move_time : float = 2
 var zoom_time : float = 3
 
-var finish_tweener : Tween
-var finish_tweener2 : Tween
-var finish_tweener3 : Tween
-
 var last_state 
 
 var stop_shaking := false
+
+var animation_playing := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -55,13 +49,17 @@ func _ready():
 		viewing_player = player
 		current_state = States.FOLLOWING_PLAYER)
 		#cam.position = indicator_center.position)
+	
 
 func _physics_process(_delta):
 	match current_state:
 		States.STARTING_ANIMATION:
 			pass
+		
 		States.FOLLOWING_PLAYER:
-			_following_player()
+			if player != null:
+				position = player.position
+		
 		States.FINISHED:
 			pass
 
@@ -86,16 +84,12 @@ func _start_animation():
 	start_anim.set_ease(Tween.EASE_OUT)
 	start_anim.tween_property(self, "position", Vector2(0,0), 2)
 	start_anim.tween_property(cam, "zoom", Vector2(0.5,0.5), 2)
-	#start_anim.tween_property(cam, "position", indicator_center.position, 2)
 	
 	await start_anim.finished
 	
 	Signals.start_camera_zoom_finished.emit()
 	cam_move.is_active = true
 	current_state = States.FOLLOWING_PLAYER
-func _following_player():
-	if player != null:
-		position = player.position
 func _finished(winner : Player):
 	var tweener = get_tree().create_tween()
 	tweener.set_parallel()
@@ -118,11 +112,3 @@ func _zoom(zoom_level : float, time : float):
 	tweener.set_ease(Tween.EASE_OUT)
 	
 	tweener.tween_property(cam, "zoom", Vector2(zoom_level,zoom_level), time)
-
-
-#func _on_timer_timeout():
-	#var count = 0
-	#if count >= duration * 100:
-		#return
-	#else:
-		#cam.offset = Vector2(randf_range(intensity*-1,intensity),randf_range(intensity*-1,intensity)) * direction

@@ -60,7 +60,7 @@ func _physics_process(_delta):
 		return
 	
 	if Input.is_action_just_pressed(player.inputs.Jump) and active and did_switch:
-		player.velocity = Vector2(ram_speed * player._get_sprite_rotation(), -100)
+		player.velocity = Vector2(ram_speed * player._get_sprite_rotation() * 2, -100)
 		_switch_to_state(false, player.States.AIR, str("Raming Jump%s" % ram_speed))
 		particle_effects.ability_stop.emit("Walking", "Ram", [])
 		

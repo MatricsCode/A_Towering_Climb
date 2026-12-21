@@ -13,6 +13,9 @@ func _ready():
 	shake_timer.timeout.connect(_shake_timeout)
 
 func _process(delta):
+	if camera_controller.animation_playing:
+		return
+	
 	if is_shaking:
 		_shake_action()
 		

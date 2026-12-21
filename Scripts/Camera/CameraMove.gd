@@ -2,7 +2,6 @@ extends Node
 
 @export var camera_controller : Node2D
 
-
 @export var indicator_up : Node2D
 @export var indicator_right : Node2D
 @export var indicator_left : Node2D
@@ -37,7 +36,7 @@ func _ready():
 			_outside_controlled(direction, duration+recession, intensity))
 
 func _process(_delta):
-	if !is_active:
+	if !is_active or camera_controller.animation_playing:
 		return
 	
 	camera.position = lerp(camera.position, Vector2(target_x, target_y), 0.05)
@@ -80,18 +79,10 @@ func _outside_controlled(input_direction, duration, intensity = 0.0):
 	
 	await get_tree().create_timer(duration).timeout
 	overidden = false
-	
-	#if target_x != camera.position.x or target_y != camera.position.y:
-		#
-		#
-		#var cam_movement = get_tree().create_tween()
-		#
-		#cam_movement.tween_property(camera, "position", Vector2(target_x * mult, target_y * mult), 0.3)
-		#await cam_movement.finished
-		#overidden = false
 func _player_controlled():
 	var input_direction = Input.get_vector(player.inputs.Left, 
-		player.inputs.Right, player.inputs.Up, player.inputs.Down)
+		player.inputs.Right, player.inputs.Up, 
+		player.inputs.Down)
 	
 	if player.main_vars.other_vars.camera_follow:
 		if input_direction.x == 0:
