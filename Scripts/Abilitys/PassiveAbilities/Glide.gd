@@ -1,6 +1,6 @@
 extends Ability
 
-var min_gliding_speed = 500
+var min_gliding_speed = 1000
 
 func _ability_ready():
 	activation_state = player.States.AIR
