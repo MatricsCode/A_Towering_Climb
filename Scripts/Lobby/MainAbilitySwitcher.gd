@@ -23,8 +23,6 @@ func _ready():
 		queue_free()
 	
 	body_entered.connect(func(body : Player):
-		body.main_vars.other_vars.ability_overide = true
-		body.reset_abilities.emit()
 		if body.player_source.steam_ID == Steam.getSteamID():
 			local_players_present[body.player_source.player_number] = body
 		players.append(body)

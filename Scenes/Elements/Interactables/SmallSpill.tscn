@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://biwyn4ai61hwm"]
+
+[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="1_jmj33"]
+[ext_resource type="Script" uid="uid://cwjxxmomkfymq" path="res://Scripts/Levels/Interactables/SmallSpill/SmallSpill.gd" id="1_l15su"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(112, 20)
+
+[sub_resource type="Animation" id="Animation_l15su"]
+resource_name = "Banana"
+
+[sub_resource type="Animation" id="Animation_m3lcx"]
+resource_name = "Beans"
+
+[sub_resource type="Animation" id="Animation_rm4ea"]
+resource_name = "LiquidDrum"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aegrh"]
+_data = {
+&"Banana": SubResource("Animation_l15su"),
+&"Beans": SubResource("Animation_m3lcx"),
+&"LiquidDrum": SubResource("Animation_rm4ea")
+}
+
+[node name="Node2D" type="Node2D" unique_id=238179353 node_paths=PackedStringArray("area")]
+script = ExtResource("1_l15su")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=814190514]
+position = Vector2(0, -18)
+scale = Vector2(1.03125, 0.21875003)
+texture = ExtResource("1_jmj33")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1192987978]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=708931559]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1650692131]
+libraries/ = SubResource("AnimationLibrary_aegrh")

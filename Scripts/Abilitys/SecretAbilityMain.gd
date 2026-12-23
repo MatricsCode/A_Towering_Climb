@@ -2,6 +2,7 @@ extends Ability
 class_name SecretAbility
 
 var combinations_of_abilities : Dictionary[int, Array]
+var abilities : Array[Node]
 var particle_positions : Dictionary[String, Vector2] = {"Walking" : Vector2.ZERO,
 	"Jumping" : Vector2.ZERO, "Climbing" : Vector2.ZERO}
 

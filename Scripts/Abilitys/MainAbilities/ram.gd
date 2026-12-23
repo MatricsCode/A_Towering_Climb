@@ -1,6 +1,6 @@
 extends Ability
 
-const MAX_SPEED := 4000.0
+var MAX_SPEED := 4000.0
 
 var ram_speed := 0.0
 var ramming_addition := -150.0
@@ -17,7 +17,7 @@ func _ability_ready():
 	timer.wait_time = 2
 	timer.timeout.connect(func(): can_ram = true)
 	add_child(timer)
-	
+
 	
 	activation_state = player.States.GROUND
 	
@@ -40,9 +40,13 @@ func _ability_ready():
 			particle_effects.ability_start.emit("Climbing", "Ram", [])
 			_start_timer()
 		elif !flying:
-			flying = true
-			player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
-			fall_speed = ram_speed * -0.6)
+			if ramming_addition > 0:
+				Signals.shake_screen.emit(player.player_source.player_number, ram_speed/8000.0, ram_speed/16000, Vector2(player._get_sprite_rotation(), 0), ram_speed/8000)
+				flying = true
+				player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
+				fall_speed = ram_speed * -0.6
+			else:
+				_switch_to_state(false, player.States.GROUND, "Ram"))
 
 func _physics_process(_delta):
 	if (player.current_state != activation_state and player.current_state != player.States.ABILITY 

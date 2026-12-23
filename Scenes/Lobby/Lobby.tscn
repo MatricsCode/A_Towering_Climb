@@ -68,8 +68,6 @@ shape = SubResource("RectangleShape2D_t6nvb")
 
 [node name="Passive_Abilities1" parent="." unique_id=1142489465 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-979, 0)
-ability = 0
-passive_ability_count = 0
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
 "LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
@@ -78,7 +76,6 @@ nodes = {
 
 [node name="Passive_Abilities2" parent="." unique_id=1386939753 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-651, 0)
-ability = 0
 passive_ability_count = 1
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
@@ -89,7 +86,6 @@ nodes = {
 [node name="Main_Abilities" parent="." unique_id=1023322715 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-1433, 0)
 ability = 1
-passive_ability_count = 0
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
 "LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
@@ -99,7 +95,6 @@ nodes = {
 [node name="Costumes" parent="." unique_id=504689651 node_paths=PackedStringArray("nodes") instance=ExtResource("2_t6nvb")]
 position = Vector2(-261, 0)
 ability = 2
-passive_ability_count = 0
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
 "LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),

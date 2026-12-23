@@ -89,6 +89,7 @@ func _start_emitting(emitter : String, ability : String, data : Array = []):
 			emitters.get("Climbing").speed_scale = 3
 	if ability == "Sandwich Throw":
 		emitters.get(emitter).texture = data[0]
+	if ability == "MultiJump": pass
 func _stop_emitting(emitter : String, _ability : String, _data : Array = []):
 	emitters.get(emitter).emitting = false
 	emitters.get(emitter).speed_scale = 1.0

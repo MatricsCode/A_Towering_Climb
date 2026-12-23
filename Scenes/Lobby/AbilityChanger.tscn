@@ -9,8 +9,6 @@ size = Vector2(38.422962, 20)
 [node name="StaticBody2D" type="Area2D" unique_id=1142489465 node_paths=PackedStringArray("nodes")]
 collision_layer = 0
 script = ExtResource("1_p5wee")
-ability = null
-passive_ability_count = null
 nodes = {
 "AbilitiesText": NodePath("UI/VBoxContainer/RichTextLabel"),
 "LeftText": NodePath("UI/VBoxContainer/HBoxContainer/MarginContainer/RichTextLabel"),
