@@ -1,28 +1,32 @@
 extends HelperScript
 
 func _helper_ready():
+	process_data.append_array(data)
+	
 	player.main_vars.other_vars.can_switch = false
 	player.main_vars.other_vars.ability_overide = true
 	
 	player.reset_abilities.emit()
 	player.current_state = player.States.OVERIDDEN
 	
-	if data.size() <= 3:
-		data.append(player._get_sprite_rotation())
-	
 	player.velocity.y = 0
-	player.velocity.x = data.get(3) * data.get(0)
+	player.velocity.x = player._get_sprite_rotation() * process_data.get(0)
 	
 	nodes.get("sprite").play("land")
 	nodes.get("detector").half_on_ground.connect(_on_ground)
 	nodes.get("detector").on_ground.connect(_air_check)
 	nodes.get("detector").on_wall.connect(_on_wall)
+	
+	if process_data.size() <= 3:
+		
+		var rotation = player._get_sprite_rotation()
+		process_data.append(rotation)
 
 func _physics_process(_delta):
-	player.velocity.x -= data.get(1) * data.get(3)
+	player.velocity.x -= process_data.get(1) * process_data.get(3) if process_data.size() > 3 else process_data.get(1) * player._get_sprite_rotation()
 	
-	if (player.velocity.x < data.get(3) && data.get(3) == 1 or
-		 player.velocity.x > data.get(3) && data.get(3) == -1):
+	if (player.velocity.x < process_data.get(3) && process_data.get(3) == 1 or
+		 player.velocity.x > process_data.get(3) && process_data.get(3) == -1):
 		_switch_back()
 
 func _on_ground(is_true : bool):

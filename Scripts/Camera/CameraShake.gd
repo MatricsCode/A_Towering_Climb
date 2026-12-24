@@ -12,7 +12,7 @@ func _ready():
 	Signals.shake_screen.connect(_shake_main)
 	shake_timer.timeout.connect(_shake_timeout)
 
-func _process(delta):
+func _process(_delta):
 	if camera_controller.animation_playing:
 		return
 	

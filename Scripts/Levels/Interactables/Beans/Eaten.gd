@@ -14,11 +14,11 @@ func _player_entered(player : Player):
 	
 	nodes.get("collected").emitting = true
 	
-	if count >= all_count:
+	if count >= all_count && count != 0:
 		interactable.sprite.visible = false
 	
 	await nodes.get("collected").finished
 	
-	if count >= all_count:
+	if count >= all_count && count != 0:
 		interactable.queue_free()
 	

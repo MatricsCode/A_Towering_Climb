@@ -7,8 +7,8 @@ func _ready():
 	Signals.add_player.connect(spawn)
 
 func _spawn_player(data : Array):
-	push_error("Current lead is in the _spawn_players function of the player spawner.")
-	
+	#push_error("Current lead is in the _spawn_players function of the player spawner.")
+	#
 	var player_source = PlayerSource.new()
 	
 	var text = str(Steam.getPersonaName(), "_", data[1]) if data[1] != 1 else str(Steam.getPersonaName())

@@ -313,7 +313,7 @@ position = Vector2(-1817, -580)
 animation = &"Left"
 
 [node name="AnimatedSprite2D2" parent="Node" unique_id=469180756 instance=ExtResource("15_c6iqe")]
-position = Vector2(1600, -1725)
+position = Vector2(1617, -1725)
 rotation = 1.5707964
 animation = &"Left"
 

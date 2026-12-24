@@ -18,6 +18,7 @@ func _player_entered(player : Player):
 		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
 	
 	if trigger_effects.keys().find(1) == -1:
+		print("Is deleting")
 		collected_VFX.finished.connect(queue_free)
 
 func _turn_invisible():

@@ -14,9 +14,9 @@ func _ability_ready():
 	add_child(timer)
 	#timer.start()
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if Input.is_action_just_pressed("Dev1"):
 		_timeout()
 
 func _timeout():
-	Signals.spawn_projectile.emit([BANANA_PEEL, player.position, player._get_sprite_rotation(), 0, ["BananaSpill"]])
+	Signals.spawn_projectile.emit([BANANA_PEEL, player.position, player._get_sprite_rotation(), 0, ["Banana Peel"]])
