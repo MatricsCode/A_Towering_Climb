@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://qcca3v04ibwv" path="res://Scenes/Elements/Interactables/LiquidDrum.tscn" id="6_xgxfi"]
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="7_5f3p6"]
 [ext_resource type="PackedScene" uid="uid://dp06o4fd4o2h" path="res://Scenes/Elements/Interactables/Beans.tscn" id="8_h67vo"]
+[ext_resource type="PackedScene" uid="uid://nhk2hgqvuaj4" path="res://Scenes/Elements/Props/ButtonDoor.tscn" id="9_f24vf"]
 [ext_resource type="PackedScene" uid="uid://b1w4s0sy1gxwq" path="res://Scenes/Elements/Props/Signs.tscn" id="9_n3c06"]
+[ext_resource type="PackedScene" uid="uid://ctjuwwgm558fj" path="res://Scenes/Elements/Props/Button.tscn" id="10_f24vf"]
 
 [sub_resource type="Curve2D" id="Curve2D_271wk"]
 _data = {
@@ -70,7 +72,7 @@ loop = false
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_6vyp6"), SubResource("SegmentShape2D_g8eh1"), SubResource("SegmentShape2D_3io6c"), SubResource("SegmentShape2D_fqgfk"), SubResource("SegmentShape2D_g81nq"), SubResource("SegmentShape2D_nulab")])
 
 [node name="InteractablesSpawner" parent="." unique_id=1668000553 instance=ExtResource("5_xgxfi")]
-interactables = Array[PackedScene]([ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("6_xgxfi"), ExtResource("6_xgxfi"), ExtResource("2_4dpyx"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo")])
+interactables = Array[PackedScene]([ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("6_xgxfi"), ExtResource("6_xgxfi"), ExtResource("2_4dpyx"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("10_f24vf"), ExtResource("9_f24vf")])
 data = Array[Dictionary]([{
 "Position": Vector2(-1635, -480),
 "WallType": "Brick"
@@ -96,6 +98,10 @@ data = Array[Dictionary]([{
 "Position": Vector2(-1836, -3267)
 }, {
 "Position": Vector2(821, -4968)
+}, {
+"Position": Vector2(-537, -322)
+}, {
+"Position": Vector2(784, -720)
 }])
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1942207447]
@@ -150,5 +156,5 @@ position = Vector2(3044, -5357)
 rotation = -1.5707964
 animation = &"Stop"
 
-[node name="Node2D" type="Node2D" parent="." unique_id=282858305]
-position = Vector2(-1116, -2487)
+[node name="Node2D" type="Node2D" parent="." unique_id=882559199]
+position = Vector2(-537, -322)

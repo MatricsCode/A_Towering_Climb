@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://nhk2hgqvuaj4"]
+
+[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="1_hqfdi"]
+[ext_resource type="Script" uid="uid://dtbtynf1411i5" path="res://Scripts/Levels/Interactables/Button/ButtonDoor.gd" id="1_kqmn7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(46, 230)
+
+[node name="ButtonDoor" type="Node2D" unique_id=1908100663]
+script = ExtResource("1_kqmn7")
+metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408568062]
+position = Vector2(0, -119.5)
+scale = Vector2(0.421875, 1.8515625)
+texture = ExtResource("1_hqfdi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=509881643]
+position = Vector2(0, -115)
+shape = SubResource("RectangleShape2D_hqh25")
