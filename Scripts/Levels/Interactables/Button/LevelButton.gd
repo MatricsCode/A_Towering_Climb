@@ -7,6 +7,7 @@ var pressed = false
 
 func _interactable_ready() -> void:
 	position = data.get("Position")
+	_stick_to_ground()
 	
 	
 	area.body_entered.connect(_player_entered)
@@ -14,11 +15,13 @@ func _interactable_ready() -> void:
 		area.body_exited.connect(_player_exited)
 
 func _player_entered(body : Player) -> void:
-	sprite.play("pressed")
-	just_pressed.emit(body)
-	pressed = true
+	if !pressed:
+		sprite.play("pressed")
+		just_pressed.emit(body)
+		pressed = true
 
 func _player_exited(body : Player) -> void:
-	sprite.play("default")
-	just_exited.emit(body)
-	pressed = false
+	if pressed:
+		sprite.play("default")
+		just_exited.emit(body)
+		pressed = false

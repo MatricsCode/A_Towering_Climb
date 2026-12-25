@@ -72,7 +72,7 @@ loop = false
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_6vyp6"), SubResource("SegmentShape2D_g8eh1"), SubResource("SegmentShape2D_3io6c"), SubResource("SegmentShape2D_fqgfk"), SubResource("SegmentShape2D_g81nq"), SubResource("SegmentShape2D_nulab")])
 
 [node name="InteractablesSpawner" parent="." unique_id=1668000553 instance=ExtResource("5_xgxfi")]
-interactables = Array[PackedScene]([ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("6_xgxfi"), ExtResource("6_xgxfi"), ExtResource("2_4dpyx"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("10_f24vf"), ExtResource("9_f24vf")])
+interactables = Array[PackedScene]([ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("4_iixi8"), ExtResource("6_xgxfi"), ExtResource("6_xgxfi"), ExtResource("2_4dpyx"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("8_h67vo"), ExtResource("10_f24vf"), ExtResource("10_f24vf"), ExtResource("9_f24vf")])
 data = Array[Dictionary]([{
 "Position": Vector2(-1635, -480),
 "WallType": "Brick"
@@ -102,8 +102,11 @@ data = Array[Dictionary]([{
 "Permanent": true,
 "Position": Vector2(-537, -322)
 }, {
-"Position": Vector2(819, -726),
-"Target": [10]
+"Permanent": true,
+"Position": Vector2(746, -746)
+}, {
+"Position": Vector2(1256, -746),
+"Target": [10, 11]
 }])
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1942207447]
@@ -159,4 +162,4 @@ rotation = -1.5707964
 animation = &"Stop"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=882559199]
-position = Vector2(819, -726)
+position = Vector2(1256, -746)
