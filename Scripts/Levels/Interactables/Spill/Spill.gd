@@ -18,9 +18,16 @@ func _ready():
 	await get_tree().create_timer(0.1).timeout
 	if $RayCast2D.is_colliding():
 		position = $RayCast2D.get_collision_point()
+	animation.play(data.get(0))
 	
 	area.body_entered.connect(_player_entered)
+	
+	if data.get(0) == "Banana Peel":
+		var timer = Timer.new()
+		add_child(timer)
+		timer.timeout.connect(queue_free)
+		timer.wait_time = randf_range(5,25)
+		timer.start()
 
 func _player_entered(body : Player):
-	body.add_helper.emit(SLIP_DATA.get(data.get(0)).get(0), false, SLIP_DATA.get(data.get(0)).get(1))
- 
+	body.add_helper.emit(SLIP_DATA.get(data.get(0)).get(0), false, SLIP_DATA.get(data.get(0)).get(1)) 

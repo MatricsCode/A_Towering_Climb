@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://1pvjkp0rf4rn" path="res://Scripts/Abilitys/PassiveAbilities/BeanSpill.gd" id="3_3i5gf"]
 [ext_resource type="Script" uid="uid://43xq3swqbxdi" path="res://Scripts/Abilitys/MainAbilities/BeanThrow.gd" id="4_kggwm"]
 [ext_resource type="Shader" uid="uid://snp71tjtu5u5" path="res://Components/Shaders/Circle.gdshader" id="5_kggwm"]
-[ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Beans/Beans-sheet.png" id="6_cdgv2"]
+[ext_resource type="Texture2D" uid="uid://dltkjgxhpd0tm" path="res://Art/Interactables/Beans/Beans-sheet.png" id="6_cdgv2"]
 [ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="7_3i5gf"]
 [ext_resource type="Script" uid="uid://dnmg5xdc8i5qc" path="res://Scripts/Levels/Interactables/Beans/Eaten.gd" id="7_k0rx5"]
 [ext_resource type="Script" uid="uid://ds7yl1dce34hu" path="res://Scripts/Levels/Interactables/Beans/Spilled.gd" id="8_0ws4o"]

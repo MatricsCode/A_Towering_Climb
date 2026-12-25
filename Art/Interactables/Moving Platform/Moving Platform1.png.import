@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7ouqnqymspnj"
-path="res://.godot/imported/Industrial Drum4.png-237e8af10f51c69daac436ee58ffc8f0.ctex"
+uid="uid://dk8sbxpfm2u3e"
+path="res://.godot/imported/Moving Platform1.png-5d353b81a880afe6ddc2fc81f8cbe2a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Liquid Drum/Industrial Drum4.png"
-dest_files=["res://.godot/imported/Industrial Drum4.png-237e8af10f51c69daac436ee58ffc8f0.ctex"]
+source_file="res://Art/Interactables/Moving Platform/Moving Platform1.png"
+dest_files=["res://.godot/imported/Moving Platform1.png-5d353b81a880afe6ddc2fc81f8cbe2a9.ctex"]
 
 [params]
 

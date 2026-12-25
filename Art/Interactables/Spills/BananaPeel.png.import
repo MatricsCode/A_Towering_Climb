@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn5fnuhqtrrx8"
-path="res://.godot/imported/Industrial Drum2.png-ba2d0154ebcf1e7c10d047d34d4b2347.ctex"
+uid="uid://4fbpd7gnq1at"
+path="res://.godot/imported/BananaPeel.png-3e3132ba9ecc31d7a37bd7fcaaed5017.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Liquid Drum/Industrial Drum2.png"
-dest_files=["res://.godot/imported/Industrial Drum2.png-ba2d0154ebcf1e7c10d047d34d4b2347.ctex"]
+source_file="res://Art/Interactables/Spills/BananaPeel.png"
+dest_files=["res://.godot/imported/BananaPeel.png-3e3132ba9ecc31d7a37bd7fcaaed5017.ctex"]
 
 [params]
 

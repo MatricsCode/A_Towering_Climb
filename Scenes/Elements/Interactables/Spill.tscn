@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://biwyn4ai61hwm"]
 
 [ext_resource type="Script" uid="uid://cwjxxmomkfymq" path="res://Scripts/Levels/Interactables/Spill/Spill.gd" id="1_3c7cu"]
-[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="2_mh7vw"]
+[ext_resource type="Texture2D" uid="uid://cwwdbeturt22m" path="res://Art/Markers/Beans.png" id="3_mh7vw"]
+[ext_resource type="Texture2D" uid="uid://4fbpd7gnq1at" path="res://Art/Interactables/Spills/BananaPeel.png" id="3_u43lj"]
+[ext_resource type="Texture2D" uid="uid://dnkw8e5bhrkib" path="res://Art/Markers/Drum.png" id="4_dwtdr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
-size = Vector2(46, 20)
 
 [sub_resource type="Animation" id="Animation_l15su"]
 resource_name = "Banana"
@@ -16,8 +17,8 @@ tracks/0/path = NodePath("Sprite2D:scale:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 0.71875006, -0.1, 0, 0.1, 0),
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 1, -0.050000004, -0.166665, 0, 0),
 "times": PackedFloat32Array(0, 0.3)
 }
 tracks/1/type = "bezier"
@@ -27,76 +28,66 @@ tracks/1/path = NodePath("Sprite2D:scale:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 0.21875003, -0.1, 0, 0.1, 0),
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 1, -0.050000004, -0.166665, 0, 0),
 "times": PackedFloat32Array(0, 0.3)
 }
-tracks/2/type = "bezier"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Area2D/CollisionShape2D:scale:x")
+tracks/2/path = NodePath("Sprite2D:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 1, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0, 0.3)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_u43lj")]
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Area2D/CollisionShape2D:scale:y")
+tracks/3/path = NodePath("Sprite2D:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1e-05, -0.1, 0, 0.1, 0, 1, -0.1, 0, 0.1, 0),
+"points": PackedFloat32Array(-1.5707964, -0.1, 0, 0.1, 0, 0, -0.1, 0, 0.1, 0),
 "times": PackedFloat32Array(0, 0.3)
 }
-tracks/4/type = "value"
+tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:texture")
+tracks/4/path = NodePath("Sprite2D:position:x")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_mh7vw")]
+"handle_modes": PackedInt32Array(2, 0, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.02777778, -1.5000001, 0, 0, 0, 0.1, 0, 0, -0.022222225, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:rotation")
+tracks/5/path = NodePath("Sprite2D:position:y")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(-1.5707964, -0.1, 0, 0.1, 0, 0, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0, 0.3)
+"handle_modes": PackedInt32Array(2, 0, 2),
+"points": PackedFloat32Array(-48, 0, 0, 0.02777778, 1.3333335, -40, -0.08588002, -48, 0.09420596, -97, -80, -0.022222225, 6.6666665, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667, 0.3)
 }
-tracks/6/type = "bezier"
+tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Sprite2D:position:x")
+tracks/6/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"handle_modes": PackedInt32Array(2, 0, 0),
-"points": PackedFloat32Array(0, 0, 0, 0.02777778, -1.5000001, 0, 0, 0, 0.1, 0, 0, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0, 0.16666667, 0.3)
-}
-tracks/7/type = "bezier"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Sprite2D:position:y")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"handle_modes": PackedInt32Array(2, 0, 0),
-"points": PackedFloat32Array(-48, 0, 0, 0.02777778, 1.3333335, -40, -0.08588002, -48, 0.11411999, 30, 0, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0, 0.16666667, 0.3)
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(120, 40)]
 }
 
 [sub_resource type="Animation" id="Animation_m3lcx"]
@@ -124,7 +115,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(0.42187506, 0.21875003)]
+"values": [Vector2(1e-05, 1e-05), Vector2(0.76666677, 0.2857146)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -137,6 +128,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(46, 20)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_mh7vw")]
 }
 
 [sub_resource type="Animation" id="Animation_rm4ea"]
@@ -164,7 +167,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(1.9531249, 0.109375186)]
+"values": [Vector2(1e-05, 1e-05), Vector2(8.113, 0.333)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -178,6 +181,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(-1.9073486e-06, 1.1444092e-05), Vector2(-1.9073486e-06, 1.1444092e-05)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_dwtdr")]
+}
 
 [sub_resource type="Animation" id="Animation_aegrh"]
 length = 0.001
@@ -188,8 +203,8 @@ tracks/0/path = NodePath("Sprite2D:scale:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1.03125, -0.1, 0, 0.1, 0),
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.1, 0, 0.1, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
@@ -199,112 +214,102 @@ tracks/1/path = NodePath("Sprite2D:scale:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0.21875003, -0.1, 0, 0.1, 0),
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.1, 0, 0.1, 0),
 "times": PackedFloat32Array(0)
 }
-tracks/2/type = "bezier"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Area2D/CollisionShape2D:scale:x")
+tracks/2/path = NodePath("Sprite2D:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Area2D/CollisionShape2D:scale:y")
+tracks/3/path = NodePath("Sprite2D:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1, -0.1, 0, 0.1, 0),
+"points": PackedFloat32Array(0, -0.1, 0, 0.1, 0),
 "times": PackedFloat32Array(0)
 }
-tracks/4/type = "value"
+tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:texture")
+tracks/4/path = NodePath("Sprite2D:position:x")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_mh7vw")]
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.00016666668, -3.1789145e-07, -1.9073486e-06, -0.00016666668, -5.1666665, 0, 0),
+"times": PackedFloat32Array(0, 0.001)
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:rotation")
+tracks/5/path = NodePath("Sprite2D:position:y")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.1, 0, 0.1, 0),
-"times": PackedFloat32Array(0)
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.00016666668, 1.9073486e-06, 1.1444092e-05, -0.00016666668, -8.000003, 0, 0),
+"times": PackedFloat32Array(0, 0.001)
 }
-tracks/6/type = "bezier"
+tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Sprite2D:position:x")
+tracks/6/path = NodePath("Sprite2D:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"handle_modes": PackedInt32Array(0, 2),
-"points": PackedFloat32Array(-31, -0.1, 0, 0.1, 0, -1.9073486e-06, -0.00016666668, -5.1666665, 0, 0),
-"times": PackedFloat32Array(0, 0.001)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
-tracks/7/type = "bezier"
+tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Sprite2D:position:y")
+tracks/7/path = NodePath("Sprite2D:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"handle_modes": PackedInt32Array(0, 2),
-"points": PackedFloat32Array(-48.000004, -0.1, 0, 0.1, 0, 1.1444092e-05, -0.00016666668, -8.000003, 0, 0),
-"times": PackedFloat32Array(0, 0.001)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Sprite2D:position")
+tracks/8/path = NodePath("Area2D/CollisionShape2D:shape:size")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1.9073486e-06, 1.1444092e-05)]
+"values": [Vector2(20, 20)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Sprite2D:scale")
+tracks/9/path = NodePath("Area2D/CollisionShape2D:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1.03125, 0.21875003)]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(46, 20)]
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_x2g0v"]
@@ -373,9 +378,6 @@ area = NodePath("Area2D")
 animation = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=814190514]
-position = Vector2(-1.9073486e-06, 1.1444092e-05)
-scale = Vector2(1.03125, 0.21875003)
-texture = ExtResource("2_mh7vw")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1192987978]
 

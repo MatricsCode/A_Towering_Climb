@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dltkjgxhpd0tm"
-path="res://.godot/imported/Beans-sheet.png-6e7309a2e0b905f1011610daaaa06148.ctex"
+uid="uid://bn5fnuhqtrrx8"
+path="res://.godot/imported/Industrial Drum2.png-a29c643902e2f2f45d092a4780f2fd4c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Beans/Beans-sheet.png"
-dest_files=["res://.godot/imported/Beans-sheet.png-6e7309a2e0b905f1011610daaaa06148.ctex"]
+source_file="res://Art/Interactables/Liquid Drum/Industrial Drum2.png"
+dest_files=["res://.godot/imported/Industrial Drum2.png-a29c643902e2f2f45d092a4780f2fd4c.ctex"]
 
 [params]
 

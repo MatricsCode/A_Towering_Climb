@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk8sbxpfm2u3e"
-path="res://.godot/imported/Moving Platform1.png-be26b374f090d80b29bf6c3e6f02f44d.ctex"
+uid="uid://dng3lsxxhco41"
+path="res://.godot/imported/Moving Platform.png-21d6127923a7f60464eb72fe48fdb11e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Moving Platform/Moving Platform1.png"
-dest_files=["res://.godot/imported/Moving Platform1.png-be26b374f090d80b29bf6c3e6f02f44d.ctex"]
+source_file="res://Art/Interactables/Moving Platform/Moving Platform.png"
+dest_files=["res://.godot/imported/Moving Platform.png-21d6127923a7f60464eb72fe48fdb11e.ctex"]
 
 [params]
 
