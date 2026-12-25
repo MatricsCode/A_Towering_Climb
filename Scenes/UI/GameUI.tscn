@@ -18,6 +18,10 @@ theme = ExtResource("3_fe2yh")
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 0
 script = ExtResource("3_intyv")
 main_sliders = NodePath("HBoxContainer/SlidersMain")
 
@@ -25,7 +29,7 @@ main_sliders = NodePath("HBoxContainer/SlidersMain")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_constants/separation = 60
+theme_override_constants/separation = 30
 
 [node name="SlidersMain" type="Control" parent="MiniMap/HBoxContainer" unique_id=2016167181]
 layout_mode = 2

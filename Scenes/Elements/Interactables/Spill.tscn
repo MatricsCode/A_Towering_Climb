@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://biwyn4ai61hwm"]
 
-[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="1_jmj33"]
-[ext_resource type="Script" uid="uid://cwjxxmomkfymq" path="res://Scripts/Levels/Interactables/SmallSpill/SmallSpill.gd" id="1_l15su"]
+[ext_resource type="Script" uid="uid://cwjxxmomkfymq" path="res://Scripts/Levels/Interactables/Spill/Spill.gd" id="1_3c7cu"]
+[ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="2_mh7vw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
-size = Vector2(86, 20)
+size = Vector2(46, 20)
 
 [sub_resource type="Animation" id="Animation_l15su"]
 resource_name = "Banana"
@@ -63,7 +63,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_jmj33")]
+"values": [ExtResource("2_mh7vw")]
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -101,9 +101,83 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_m3lcx"]
 resource_name = "Beans"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1.9073486e-06, 1.1444092e-05), Vector2(-1.9073486e-06, 1.1444092e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(0.42187506, 0.21875003)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(46, 20)]
+}
 
 [sub_resource type="Animation" id="Animation_rm4ea"]
 resource_name = "LiquidDrum"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(248, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.9531249, 0.109375186)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1.9073486e-06, 1.1444092e-05), Vector2(-1.9073486e-06, 1.1444092e-05)]
+}
 
 [sub_resource type="Animation" id="Animation_aegrh"]
 length = 0.001
@@ -161,7 +235,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_jmj33")]
+"values": [ExtResource("2_mh7vw")]
 }
 tracks/5/type = "bezier"
 tracks/5/imported = false
@@ -195,6 +269,42 @@ tracks/7/keys = {
 "handle_modes": PackedInt32Array(0, 2),
 "points": PackedFloat32Array(-48.000004, -0.1, 0, 0.1, 0, 1.1444092e-05, -0.00016666668, -8.000003, 0, 0),
 "times": PackedFloat32Array(0, 0.001)
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1.9073486e-06, 1.1444092e-05)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sprite2D:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.03125, 0.21875003)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Area2D/CollisionShape2D:shape:size")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(46, 20)]
 }
 
 [sub_resource type="Animation" id="Animation_x2g0v"]
@@ -258,14 +368,14 @@ _data = {
 }
 
 [node name="Spill" type="Node2D" unique_id=238179353 node_paths=PackedStringArray("area", "animation")]
-script = ExtResource("1_l15su")
+script = ExtResource("1_3c7cu")
 area = NodePath("Area2D")
 animation = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=814190514]
-position = Vector2(-31, -48.000004)
+position = Vector2(-1.9073486e-06, 1.1444092e-05)
 scale = Vector2(1.03125, 0.21875003)
-texture = ExtResource("1_jmj33")
+texture = ExtResource("2_mh7vw")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1192987978]
 

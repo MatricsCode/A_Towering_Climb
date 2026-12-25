@@ -13,6 +13,8 @@ func _ready():
 		players_present.append(body)
 		local_players_present[body.player_source.player_number] = body
 		
+		body.main_vars.other_vars.ability_overide = true
+		
 		_get_inputs())
 	body_exited.connect(func(body):
 		body.main_vars.other_vars.ability_overide = false

@@ -40,12 +40,12 @@ func _ready():
 		fall_speed = 25
 		can_control = true
 		player.main_vars.other_vars.ability_overide = false)
-	detectors.on_roof.connect(func(is_true : bool):
-		if !current or !is_true:
-			return
-		can_control = false
-		fall_speed = -25
-		player.main_vars.other_vars.ability_overide = true)
+	#detectors.on_roof.connect(func(is_true : bool):
+		#if !current or !is_true:
+			#return
+		#can_control = false
+		#fall_speed = -25
+		#player.main_vars.other_vars.ability_overide = true)
 	
 	coyote_timer = Timer.new()
 	

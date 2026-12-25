@@ -25,8 +25,8 @@ func _physics_process(_delta):
 		_update()
 
 func _start():
-	while GlobalScript.level_height == 0:
-		await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.5).timeout
+	
 	
 	for i in GlobalScript.player_positions.keys():
 		var slider = _base_slider(players)
