@@ -49,3 +49,5 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=981679693]
 position = Vector2(0, -35)
 shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1461946007]

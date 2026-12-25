@@ -46,6 +46,10 @@ func _ready():
 		#can_control = false
 		#fall_speed = -25
 		#player.main_vars.other_vars.ability_overide = true)
+	detectors.on_roof.connect(func(is_true : bool):
+		if !is_true:
+			return
+		player.velocity.y = 0)
 	
 	coyote_timer = Timer.new()
 	

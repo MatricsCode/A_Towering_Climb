@@ -10,12 +10,14 @@ func _interactable_ready() -> void:
 	_stick_to_ground()
 	
 	
+	
 	area.body_entered.connect(_player_entered)
 	if !data.get("Permanent"):
 		area.body_exited.connect(_player_exited)
 
 func _player_entered(body : Player) -> void:
 	if !pressed:
+		Signals.play_audio.emit(2)
 		sprite.play("pressed")
 		just_pressed.emit(body)
 		pressed = true
