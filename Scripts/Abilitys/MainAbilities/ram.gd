@@ -3,7 +3,7 @@ extends Ability
 var MAX_SPEED := 4000.0
 
 var ram_speed := 0.0
-var ramming_addition := -150.0
+var ramming_addition := -100.0
 var flying := false
 var fall_speed := 25.0
 var fall_gravity := 10.0
@@ -84,7 +84,7 @@ func _physics_process(_delta):
 
 func _ram():
 	ram_speed += ramming_addition
-	ramming_addition += 25
+	ramming_addition += 15
 	
 	ram_speed = clamp(ram_speed, -MAX_SPEED, MAX_SPEED)
 	
