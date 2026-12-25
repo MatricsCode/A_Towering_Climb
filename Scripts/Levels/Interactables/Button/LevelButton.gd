@@ -1,12 +1,24 @@
 extends Interactable
 
 signal just_pressed(body : Player)
+signal just_exited(body : Player)
 
 var pressed = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	area.body_entered.connect(_pressed)
-func _pressed(body : Player):
+func _interactable_ready() -> void:
+	position = data.get("Position")
+	
+	
+	area.body_entered.connect(_player_entered)
+	if !data.get("Permanent"):
+		area.body_exited.connect(_player_exited)
+
+func _player_entered(body : Player) -> void:
+	sprite.play("pressed")
 	just_pressed.emit(body)
 	pressed = true
+
+func _player_exited(body : Player) -> void:
+	sprite.play("default")
+	just_exited.emit(body)
+	pressed = false

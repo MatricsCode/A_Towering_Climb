@@ -1,21 +1,37 @@
 [gd_scene format=3 uid="uid://ctjuwwgm558fj"]
 
 [ext_resource type="Script" uid="uid://buna00ct6rgr5" path="res://Scripts/Levels/Interactables/Button/LevelButton.gd" id="1_ikin4"]
-[ext_resource type="Texture2D" uid="uid://4fbpd7gnq1at" path="res://Art/Interactables/Spills/BananaPeel.png" id="2_wvmgg"]
+[ext_resource type="Texture2D" uid="uid://dvvq7f0vgriih" path="res://Art/Interactables/Buttons/Buttons.png" id="2_wvmgg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhj78"]
+atlas = ExtResource("2_wvmgg")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lb3gv"]
+atlas = ExtResource("2_wvmgg")
+region = Rect2(160, 0, 160, 160)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ikin4"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_wvmgg")
+"texture": SubResource("AtlasTexture_bhj78")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lb3gv")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
-size = Vector2(122, 17)
+size = Vector2(100, 50)
 
 [node name="Button" type="Node2D" unique_id=1374277415 node_paths=PackedStringArray("area", "sprite")]
 script = ExtResource("1_ikin4")
@@ -24,13 +40,12 @@ sprite = NodePath("Sprite2D")
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=78580814]
-position = Vector2(0, -18)
-scale = Vector2(1, 0.2109375)
+position = Vector2(0, -80)
 sprite_frames = SubResource("SpriteFrames_ikin4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=780475284]
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=981679693]
-position = Vector2(0, -9)
+position = Vector2(0, -35)
 shape = SubResource("RectangleShape2D_hqh25")

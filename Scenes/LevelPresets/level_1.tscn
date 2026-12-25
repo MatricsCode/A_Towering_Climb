@@ -99,9 +99,11 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(821, -4968)
 }, {
+"Permanent": true,
 "Position": Vector2(-537, -322)
 }, {
-"Position": Vector2(784, -720)
+"Position": Vector2(819, -726),
+"Target": [10]
 }])
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1942207447]
@@ -157,4 +159,4 @@ rotation = -1.5707964
 animation = &"Stop"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=882559199]
-position = Vector2(-537, -322)
+position = Vector2(819, -726)
