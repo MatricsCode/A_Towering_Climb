@@ -212,7 +212,9 @@ func _switch_ability(new_state : States, additional := ""):
 		
 		_reset_main_vars()
 	elif additional == "Glide" and new_state == States.CLIMB:
-		climb._can_jump(0.2)
+		climb.can_jump = false
+		await get_tree().create_timer(0.1).timeout
+		climb.can_jump = true
 	
 	switched.emit(new_state)
 	current_state = new_state

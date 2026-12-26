@@ -46,10 +46,9 @@ func _ability_ready():
 				player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
 				fall_speed = ram_speed * -0.6
 			else:
-				player.main_vars.other_vars["ability_overide"] = true
-				_switch_to_state(false, player.States.GROUND, "Ram")
-				await get_tree().create_timer(0.1).timeout
-				player.main_vars.other_vars["ability_overide"] = false)
+				flying = true
+				player.velocity.x = ram_speed * -1.5 * player._get_sprite_rotation()
+				fall_speed = ram_speed * 1.5)
 	
 	player.start_ability.connect(func(ability : Script, data : Array):
 		if ability == get_script() && data.get(0) == "Fly":

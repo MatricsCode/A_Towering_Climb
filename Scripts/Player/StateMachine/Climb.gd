@@ -68,7 +68,7 @@ func _climb():
 	
 	## All of the different ways of exiting the current state go here
 	
-	if Input.is_action_pressed(player.inputs.Jump) and can_jump:
+	if Input.is_action_just_pressed(player.inputs.Jump) and can_jump:
 		switch.emit(player.States.AIR, "Jump")
 
 func _slide(fall_speed):

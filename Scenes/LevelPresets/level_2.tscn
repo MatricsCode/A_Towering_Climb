@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c04puj7j1jrp"]
+[gd_scene format=4 uid="uid://c04puj7j1jrp"]
 
 [ext_resource type="TileSet" uid="uid://cxjreg6tirxq3" path="res://Components/Tileset.tres" id="1_7qxk6"]
 [ext_resource type="PackedScene" uid="uid://bqn3jg2ms8eig" path="res://Scenes/LevelPresets/Spawners/InteractablesSpawner.tscn" id="3_oylv5"]
@@ -15,6 +15,7 @@ position = Vector2(0, -6799)
 top_level = true
 z_index = 1
 position = Vector2(320, 0)
+tile_map_data = PackedByteArray("AADz//D/AAACAAAAAADz//H/AAAAAAEAAADz//L/AAAAAAEAAADz//P/AAAAAAEAAADz//T/AAAAAAEAAADz//X/AAAAAAEAAADz//b/AAAAAAEAAADz//f/AAAAAAEAAADz//j/AAAAAAEAAADz//n/AAAAAAEAAADz//r/AAAAAAEAAADz//v/AAAAAAEAAADz//z/AAAAAAEAAADz//3/AAAAAAEAAADz//7/AAAAAAEAAADz////AAAAAAEAAADs//D/AAABAAAAAADt//D/AAABAAAAAADu//D/AAABAAAAAADv//D/AAABAAAAAADw//D/AAABAAAAAADx//D/AAABAAAAAADy//D/AAABAAAAAADq//D/AAABAAAAAADr//D/AAABAAAAAADj//D/AAAAAAAAAADk//D/AAABAAAAAADl//D/AAABAAAAAADm//D/AAABAAAAAADn//D/AAABAAAAAADo//D/AAABAAAAAADp//D/AAABAAAAAADj//7/AAAAAAEAAADj//3/AAAAAAEAAADj//z/AAAAAAEAAADj//v/AAAAAAEAAADj//r/AAAAAAEAAADj//n/AAAAAAEAAADj//j/AAAAAAEAAADj//f/AAAAAAEAAADj//b/AAAAAAEAAADj//X/AAAAAAEAAADj//T/AAAAAAEAAADj//P/AAAAAAEAAADj//L/AAAAAAEAAADj//H/AAAAAAEAAADj////AAAAAAEAAAA=")
 tile_set = ExtResource("1_7qxk6")
 
 [node name="InteractablesSpawner" parent="." unique_id=3570902 instance=ExtResource("3_oylv5")]
