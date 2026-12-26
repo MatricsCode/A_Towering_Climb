@@ -40,13 +40,16 @@ func _ability_ready():
 			particle_effects.ability_start.emit("Climbing", "Ram", [])
 			_start_timer()
 		elif !flying:
-			if ramming_addition > 0:
+			if ram_speed > 0:
 				Signals.shake_screen.emit(player.player_source.player_number, ram_speed/8000.0, ram_speed/16000, Vector2(player._get_sprite_rotation(), 0), ram_speed/8000)
 				flying = true
 				player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
 				fall_speed = ram_speed * -0.6
 			else:
-				_switch_to_state(false, player.States.GROUND, "Ram"))
+				player.main_vars.other_vars["ability_overide"] = true
+				_switch_to_state(false, player.States.GROUND, "Ram")
+				await get_tree().create_timer(0.1).timeout
+				player.main_vars.other_vars["ability_overide"] = false)
 	
 	player.start_ability.connect(func(ability : Script, data : Array):
 		if ability == get_script() && data.get(0) == "Fly":

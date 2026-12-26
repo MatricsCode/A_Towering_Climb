@@ -79,7 +79,7 @@ func _ready():
 	while !nodes.get("ray_cast").is_colliding():
 		await get_tree().create_timer(0.1).timeout
 	position = nodes.get("ray_cast").get_collision_point()
-	position.y -= 40
+	position.y -= 30
 	
 	flying_vars["speed"] = randf_range(10,30)
 	flying_vars["degrees"] = randf_range(10,30)
