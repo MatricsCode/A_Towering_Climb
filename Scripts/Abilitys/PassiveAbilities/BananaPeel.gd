@@ -4,8 +4,8 @@ const BANANA_PEEL = preload("uid://biwyn4ai61hwm")
 
 var timer : Timer
 
-var min_time = 1
-var max_time = 3
+var min_time = 10
+var max_time = 30
 
 var waiting = false
 

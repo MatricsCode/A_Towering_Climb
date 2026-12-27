@@ -3,11 +3,12 @@ extends HelperScript
 var current_stats : Array
 
 func _helper_ready():
-	nodes.set("timer", Timer.new())
-	add_child(nodes.get("timer"))
-	nodes.get("timer").wait_time = data.get(0)
-	nodes.get("timer").start()
-	nodes.get("timer").timeout.connect(_finished)
+	if data.get(0) is int or data.get(0) is float:
+		nodes.set("timer", Timer.new())
+		add_child(nodes.get("timer"))
+		nodes.get("timer").wait_time = data.get(0)
+		nodes.get("timer").start()
+		nodes.get("timer").timeout.connect(_finished)
 	
 	var count = 0
 	

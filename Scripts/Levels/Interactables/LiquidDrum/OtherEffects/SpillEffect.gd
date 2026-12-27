@@ -8,7 +8,7 @@ var spilled = false
 func _effect_ready():
 	nodes.get("sprite").animation_finished.connect(func():
 		if nodes.get("sprite").animation == "Emptying":
-			nodes.get("sprite").play("Full")
+			nodes.get("sprite").play("Empty")
 			spilled = true
 			Signals.spawn_projectile.emit([SPILL, interactable.position, 0.0, 0.0, ["Liquid Drum"]]))
 			
