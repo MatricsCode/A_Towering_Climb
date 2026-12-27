@@ -390,6 +390,7 @@ area = NodePath("Area2D")
 animation = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=814190514]
+z_index = 10
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1192987978]
 

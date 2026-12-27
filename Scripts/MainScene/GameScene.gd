@@ -4,10 +4,7 @@ const PLAYER = preload("uid://c2kbb3vdndd4g")
 const LOBBY = preload("uid://cefq6hcwel7wc")
 const CAMERA = preload("uid://n84h7ds41dm6")
 
-var levels = [preload("uid://bb64cr50jmhs8")]  #preload("uid://cn8yrub2tv3vi")] 
-#[preload("uid://bb64cr50jmhs8"),
-#preload("uid://c04puj7j1jrp"),
-#preload("uid://cn8yrub2tv3vi"),]
+var levels = [ preload("uid://c04puj7j1jrp")]#[preload("uid://bb64cr50jmhs8"), preload("uid://c04puj7j1jrp")]
 
 var lobby : Node2D
 var level : Node2D

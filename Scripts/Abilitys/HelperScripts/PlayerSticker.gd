@@ -24,7 +24,6 @@ func _set_player_variables():
 	if active == false:
 		return
 	
-	
 	var to_change : Dictionary = data.get(1)
 	for dict : Dictionary in player.main_vars.values():
 		for variable_name in dict.keys():
