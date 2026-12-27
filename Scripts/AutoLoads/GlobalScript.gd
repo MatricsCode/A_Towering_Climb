@@ -6,7 +6,7 @@ const MAIN_ABILITIES = {"Ram" : preload("uid://64rhdyokmrk"),
 const PASS_ABILITIES = {"Glide" : preload("uid://cponxnrjprbnu"),
 	"Utility Key" : preload("uid://cx4jckeql12mb"), "Eating Beans" : preload("uid://clix5xqay4du2"),
 	"Bean Spill" : preload("uid://1pvjkp0rf4rn"), "Multi Jump" : preload("uid://t2ada3fb8vts"),
-	"Banana Peel" : preload("uid://cwr65tthifp3p")}
+	"Banana Peel" : preload("uid://cwr65tthifp3p"), "Sabotage" : preload("uid://cawm3m03tc686")}
 
 const SECRET_ABILITIES = {"Climber" : preload("uid://3q77j4jhdxa6"),
 	"Climber 2" : preload("uid://3q77j4jhdxa6"), "Baker" : preload("uid://c4txelvibyrbp"),
@@ -58,6 +58,27 @@ func _ready():
 			button_exited.play()
 		elif audio == 2:
 			button_pressed.play())
+
+func _dissect_input_text(input_text : String) -> String:
+	if input_text.containsn("InputEventKey"):
+		var temp_array = input_text.split("(")
+		input_text = temp_array.get(1)
+		temp_array = input_text.split(")")
+		input_text = temp_array.get(0)
+		temp_array = input_text.split(",")
+		input_text = temp_array.get(0)
+	
+	elif input_text.containsn("InputEventJoypadButton"):
+		var temp_array = input_text.split("=")
+		input_text = temp_array.get(1)
+		temp_array = input_text.split(",")
+		input_text = temp_array.get(0)
+		input_text = str("JoyPad Button : ", input_text)
+	
+	elif input_text.containsn("InputEventJoypadMotion"):
+		input_text = "Help :D"
+	
+	return input_text 
 
 
 #func _input(event):

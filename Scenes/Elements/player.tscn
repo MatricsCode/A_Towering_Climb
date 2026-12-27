@@ -108,14 +108,14 @@ alpha_curve = SubResource("CurveTexture_dh1om")
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.490156, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
+[sub_resource type="CurveTexture" id="CurveTexture_bqfh7"]
 curve = SubResource("Curve_wkbfl")
 
 [sub_resource type="Gradient" id="Gradient_dh1om"]
 offsets = PackedFloat32Array(0.2987805, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.40832946, 0.40832946, 0.40832946, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_dh1om"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3tep3"]
 gradient = SubResource("Gradient_dh1om")
 
 [sub_resource type="Curve" id="Curve_h4ha0"]
@@ -123,14 +123,14 @@ _limits = [-200.0, 200.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.39814818, -24), -933.1194, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_fqgfk"]
+[sub_resource type="CurveTexture" id="CurveTexture_6i7us"]
 curve = SubResource("Curve_h4ha0")
 
 [sub_resource type="Curve" id="Curve_awn1x"]
 _data = [Vector2(0, 0.39325845), 0.0, 0.6702007, 0, 0, Vector2(0.21468928, 0.971223), 0.0, 0.0, 0, 0, Vector2(0.978166, 0.04494381), -0.43282017, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_hqh25"]
+[sub_resource type="CurveTexture" id="CurveTexture_l33wi"]
 curve = SubResource("Curve_awn1x")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_er752"]
@@ -141,12 +141,19 @@ initial_velocity_max = 403.06
 gravity = Vector3(0, 1000, 0)
 linear_accel_min = 11.5999975
 linear_accel_max = 30.389997
-linear_accel_curve = SubResource("CurveTexture_fqgfk")
+linear_accel_curve = SubResource("CurveTexture_6i7us")
 scale_min = 0.25
 scale_max = 0.5
-scale_curve = SubResource("CurveTexture_hqh25")
-color_ramp = SubResource("GradientTexture1D_dh1om")
-alpha_curve = SubResource("CurveTexture_aghgu")
+scale_curve = SubResource("CurveTexture_l33wi")
+color_ramp = SubResource("GradientTexture1D_3tep3")
+alpha_curve = SubResource("CurveTexture_bqfh7")
+
+[sub_resource type="Curve" id="Curve_7cf3t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.490156, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
+curve = SubResource("Curve_7cf3t")
 
 [sub_resource type="Gradient" id="Gradient_wkbfl"]
 offsets = PackedFloat32Array(0, 0.63414633, 1)
@@ -154,6 +161,21 @@ colors = PackedColorArray(1, 1, 1, 0.6039216, 0.5254902, 0.5254902, 0.5254902, 1
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_h4ha0"]
 gradient = SubResource("Gradient_wkbfl")
+
+[sub_resource type="Curve" id="Curve_piia1"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.39814818, -24), -933.1194, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fqgfk"]
+curve = SubResource("Curve_piia1")
+
+[sub_resource type="Curve" id="Curve_ro66l"]
+_data = [Vector2(0, 0.39325845), 0.0, 0.6702007, 0, 0, Vector2(0.21468928, 0.971223), 0.0, 0.0, 0, 0, Vector2(0.978166, 0.04494381), -0.43282017, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hqh25"]
+curve = SubResource("Curve_ro66l")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ojo2w"]
 particle_flag_disable_z = true

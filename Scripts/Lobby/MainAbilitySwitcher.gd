@@ -161,7 +161,7 @@ func _show_interactables():
 		
 		var interact_text = InputMap.action_get_events(player_inputs.inputs.get("Interact"))
 		for i in interact_text:
-			inputs.get(inputs.size()-1).append(_dissect_input_text(str(i)))
+			inputs.get(inputs.size()-1).append(GlobalScript._dissect_input_text(str(i)))
 	
 	var final_text = ""
 	
@@ -193,9 +193,9 @@ func _show_inputs():
 		var player_right_array = []
 		
 		for i in player_left_input:
-			player_left_array.append(_dissect_input_text(str(i)))
+			player_left_array.append(GlobalScript._dissect_input_text(str(i)))
 		for i in player_right_input:
-			player_right_array.append(_dissect_input_text(str(i)))
+			player_right_array.append(GlobalScript._dissect_input_text(str(i)))
 		
 		for text in player_left_array:
 			var temp_text = ""
@@ -211,24 +211,3 @@ func _show_inputs():
 	
 	nodes.get("LeftText").text = final_left_text
 	nodes.get("RightText").text = final_right_text
-
-func _dissect_input_text(input_text : String) -> String:
-	if input_text.containsn("InputEventKey"):
-		var temp_array = input_text.split("(")
-		input_text = temp_array.get(1)
-		temp_array = input_text.split(")")
-		input_text = temp_array.get(0)
-		temp_array = input_text.split(",")
-		input_text = temp_array.get(0)
-	
-	elif input_text.containsn("InputEventJoypadButton"):
-		var temp_array = input_text.split("=")
-		input_text = temp_array.get(1)
-		temp_array = input_text.split(",")
-		input_text = temp_array.get(0)
-		input_text = str("JoyPad Button : ", input_text)
-	
-	elif input_text.containsn("InputEventJoypadMotion"):
-		input_text = "Help :D"
-	
-	return input_text 

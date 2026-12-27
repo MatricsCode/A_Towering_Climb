@@ -11,6 +11,10 @@ var emitters = {}
 var current_state : int = 0
 
 func _ready():
+	Signals.lobby_start_game.connect(func():
+		for i in emitters.values(): 
+			i.emitting = false)
+	
 	for i in get_children():
 		emitters[i.name] = i
 	

@@ -109,7 +109,7 @@ metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 position = Vector2(0, -240)
 sprite_frames = SubResource("SpriteFrames_hqh25")
 animation = &"closed"
-frame_progress = 0.3228351
+frame_progress = 0.39099208
 speed_scale = 3.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=994235714]
