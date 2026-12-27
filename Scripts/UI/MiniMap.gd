@@ -25,7 +25,7 @@ func _physics_process(_delta):
 		_update()
 
 func _start():
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1).timeout
 	
 	
 	for i in GlobalScript.player_positions.keys():

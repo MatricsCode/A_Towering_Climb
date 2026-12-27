@@ -94,6 +94,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="LobbyButtonContainer" type="VBoxContainer" parent="LobbyUI/LobbySelect/LobbiesSelector/LobbyButtons/ScrollContainer/MarginContainer" unique_id=1715497551]
+custom_maximum_size = Vector2(-1, 1152)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

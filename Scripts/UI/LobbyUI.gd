@@ -70,8 +70,6 @@ func _lobby_match_list(lobbies : Array):
 		button.visible = false
 		#button.disabled = true
 func _search_request(new_text : String):
-	#var lobby_id = new_text.substr(2,-1)
-	
 	if new_text == "":
 		
 		for i in lobby_list.get_children():
