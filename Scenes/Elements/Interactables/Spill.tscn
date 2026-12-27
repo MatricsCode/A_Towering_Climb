@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cwjxxmomkfymq" path="res://Scripts/Levels/Interactables/Spill/Spill.gd" id="1_3c7cu"]
 [ext_resource type="Texture2D" uid="uid://cwwdbeturt22m" path="res://Art/Markers/Beans.png" id="3_mh7vw"]
 [ext_resource type="Texture2D" uid="uid://4fbpd7gnq1at" path="res://Art/Interactables/Spills/BananaPeel.png" id="3_u43lj"]
-[ext_resource type="Texture2D" uid="uid://dnkw8e5bhrkib" path="res://Art/Markers/Drum.png" id="4_dwtdr"]
+[ext_resource type="Texture2D" uid="uid://b372qq52681xf" path="res://Art/Interactables/Spills/LiquidDrum.png" id="4_dwtdr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 
@@ -167,7 +167,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(8.113, 0.333)]
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -179,7 +179,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-1.9073486e-06, 8.005023), Vector2(-1.9073486e-06, -8.005)]
+"values": [Vector2(-1.9073486e-06, 8.005023), Vector2(-1.9073486e-06, -25)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
