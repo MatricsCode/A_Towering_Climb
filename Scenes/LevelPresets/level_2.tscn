@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dbd4mefv24ifl" path="res://Scenes/LevelPresets/Spawners/BirdSpawner.tscn" id="7_fphuk"]
 [ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="7_ufqt7"]
 [ext_resource type="PackedScene" uid="uid://nhk2hgqvuaj4" path="res://Scenes/Elements/Props/ButtonDoor.tscn" id="8_mnvrw"]
+[ext_resource type="PackedScene" uid="uid://ctjuwwgm558fj" path="res://Scenes/Elements/Props/Button.tscn" id="9_p24dy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_72ur5"]
 size = Vector2(7186, 10)
@@ -88,7 +89,7 @@ rotation = -2.7438645
 loop = false
 
 [node name="InteractablesSpawner" parent="." unique_id=3570902 instance=ExtResource("3_oylv5")]
-interactables = Array[PackedScene]([ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("5_ij6cs"), ExtResource("6_jqrpm"), ExtResource("7_ufqt7"), ExtResource("7_ufqt7"), ExtResource("8_mnvrw"), null])
+interactables = Array[PackedScene]([ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("4_3eo0m"), ExtResource("5_ij6cs"), ExtResource("6_jqrpm"), ExtResource("7_ufqt7"), ExtResource("7_ufqt7"), ExtResource("8_mnvrw"), ExtResource("9_p24dy")])
 data = Array[Dictionary]([{
 "Position": Vector2(-1307, -1344)
 }, {
@@ -114,7 +115,9 @@ data = Array[Dictionary]([{
 "Target": NodePath("../Path2D2/PathFollow2D")
 }, {
 "Position": Vector2(-2845, -3847)
-}, {}])
+}, {
+"Position": Vector2(1982, -4642)
+}])
 
 [node name="BirdSpawner" parent="." unique_id=1832230826 instance=ExtResource("7_fphuk")]
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_aghgu"), SubResource("SegmentShape2D_6cwvm"), SubResource("SegmentShape2D_3io6c"), SubResource("SegmentShape2D_jvvu4"), SubResource("SegmentShape2D_3eo0m")])
@@ -181,4 +184,4 @@ position = Vector2(1758, -4802)
 animation = &"UpRight"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1200863908]
-position = Vector2(-2845, -3847)
+position = Vector2(1982, -4642)

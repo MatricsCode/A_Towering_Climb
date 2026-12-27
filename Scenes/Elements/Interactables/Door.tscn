@@ -1,3 +1,119 @@
 [gd_scene format=3 uid="uid://ddgqxadjqxw3q"]
 
-[node name="Door" type="Node2D" unique_id=1056304097]
+[ext_resource type="Texture2D" uid="uid://bxkn6xor1hvo6" path="res://Art/Tilemap/Door.png" id="1_656ms"]
+[ext_resource type="Script" uid="uid://b438efmunrmpk" path="res://Scripts/Levels/Interactables/Door/DoorMain.gd" id="1_mmspy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmspy"]
+atlas = ExtResource("1_656ms")
+region = Rect2(0, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4bel"]
+atlas = ExtResource("1_656ms")
+region = Rect2(1920, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulu6m"]
+atlas = ExtResource("1_656ms")
+region = Rect2(1280, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2dpi"]
+atlas = ExtResource("1_656ms")
+region = Rect2(640, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y84f3"]
+atlas = ExtResource("1_656ms")
+region = Rect2(0, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ur07"]
+atlas = ExtResource("1_656ms")
+region = Rect2(1920, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06na3"]
+atlas = ExtResource("1_656ms")
+region = Rect2(0, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op5xd"]
+atlas = ExtResource("1_656ms")
+region = Rect2(640, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bf6d"]
+atlas = ExtResource("1_656ms")
+region = Rect2(1280, 0, 640, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tst1"]
+atlas = ExtResource("1_656ms")
+region = Rect2(1920, 0, 640, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmspy")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4bel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulu6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2dpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y84f3")
+}],
+"loop": 1,
+"name": &"closing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ur07")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06na3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op5xd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bf6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tst1")
+}],
+"loop": 1,
+"name": &"opening",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(180, 240)
+
+[node name="Door" type="Node2D" unique_id=2014776325 node_paths=PackedStringArray("area", "sprite")]
+script = ExtResource("1_mmspy")
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1663087295]
+position = Vector2(0, -240)
+sprite_frames = SubResource("SpriteFrames_hqh25")
+animation = &"closed"
+frame_progress = 0.3228351
+speed_scale = 3.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=994235714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1263313189]
+position = Vector2(0, -120)
+shape = SubResource("RectangleShape2D_hqh25")
