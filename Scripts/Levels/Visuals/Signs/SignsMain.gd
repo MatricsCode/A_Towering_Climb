@@ -8,3 +8,4 @@ func _ready():
 	
 	if ray_cast_2d.is_colliding():
 		position.y = ray_cast_2d.get_collision_point().y - 160.0
+		position.x = ray_cast_2d.get_collision_point().x
