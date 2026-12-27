@@ -16,13 +16,13 @@ func _effect_ready():
 				#_stick_player(i))
 
 func _player_entered(player : Player):
-	#if spilled: _stick_player(player)
-	if !spilled:#else: 
+	if spilled: Signals.spawn_projectile.emit([SPILL, interactable.position, 0.0, 0.0, ["Liquid Drum"]]) #_stick_player(player)
+	else: 
 		nodes.get("sprite").speed_scale = count
 		nodes.get("sprite").play("Emptying")
 #func _player_exited(player : Player):
 	#if spilled: _unstick_player(player)
-#
+
 #func _stick_player(player : Player):
 	#var stop_vars = func():
 		#player.current_state = player.States.GROUND

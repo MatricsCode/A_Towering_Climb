@@ -3,7 +3,7 @@ extends Node2D
 signal player_exited(body)
 
 var SLIP_DATA : Dictionary = {"Banana Peel" : [preload("uid://divido06nj2lw"), [1000, 25, 5]], 
-	"Liquid Drum" : [preload("uid://c81q6uhqxyje7"), [self, {"Speed" : 20}]],
+	"Liquid Drum" : [preload("uid://c81q6uhqxyje7"), [self, {"speed" : 20}]],
 	"Beans" : [preload("uid://divido06nj2lw"), [2500, 100, 3]]}
 
 @export var area : Area2D
@@ -33,7 +33,7 @@ func _ready():
 		timer.start()
 	
 	if data.get(0) == "Liquid Drum":
-		SLIP_DATA.get("Liquid Drum").get(1).set(data.get(1))
+		SLIP_DATA.get("Liquid Drum").get(1).set(2, data.get(1))
 
 func _player_entered(body : Player):
 	body.add_helper.emit(SLIP_DATA.get(data.get(0)).get(0), false, SLIP_DATA.get(data.get(0)).get(1))
