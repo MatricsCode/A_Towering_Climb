@@ -22,6 +22,7 @@ func _player_entered(entered_player : Player):
 		player.main_vars.other_vars.ability_overide = true
 		player.reset_abilities.emit()
 		player = entered_player
+		player.z_index = 6
 
 func _moving_player():
 	path_follower.progress += interactable.speed
@@ -36,6 +37,7 @@ func _moving_player():
 		current_state = States.MOVING_BACK
 		for player in players:
 			player.current_state = player.States.AIR
+			player.z_index = 3
 		players.clear()
 func _moving_back():
 	path_follower.progress -= interactable.speed
