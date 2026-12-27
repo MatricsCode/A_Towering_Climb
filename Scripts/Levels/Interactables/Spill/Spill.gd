@@ -35,6 +35,11 @@ func _ready():
 	
 	if data.get(0) == "Liquid Drum":
 		SLIP_DATA.get("Liquid Drum").get(1).set(2, data.get(1))
+	
+	Signals.lobby_start_game.connect(func():
+		if data.get(0) == "Banana Peel":
+			queue_free())
+
 
 func _player_entered(body : Player):
 	body.add_helper.emit(SLIP_DATA.get(data.get(0)).get(0), false, SLIP_DATA.get(data.get(0)).get(1))
