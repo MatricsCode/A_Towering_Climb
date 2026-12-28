@@ -23,6 +23,9 @@ func _player_entered(entered_player : Player):
 		player.reset_abilities.emit()
 		player = entered_player
 		player.z_index = 6
+func _player_exited(exited_player : Player):
+	players.erase(exited_player)
+	exited_player.z_index = 3
 
 func _moving_player():
 	path_follower.progress += interactable.speed

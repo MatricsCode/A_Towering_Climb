@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cawm3m03tc686" path="res://Scripts/Abilitys/PassiveAbilities/Sabotage.gd" id="3_pw3bb"]
 [ext_resource type="Script" uid="uid://cgxdpol5r18ut" path="res://Scripts/Levels/Interactables/MovingPlatform/Move.gd" id="4_x6g27"]
 [ext_resource type="Script" uid="uid://c0kdv1qcdhwet" path="res://Scripts/Levels/Interactables/MovingPlatform/Sabotage.gd" id="5_j17fn"]
-[ext_resource type="Texture2D" uid="uid://ctpfthq40ekb" path="res://Art/ParticleEffect.png" id="8_wue8i"]
+[ext_resource type="Texture2D" uid="uid://cp5ug06icbkxv" path="res://Art/Player/Sweat.png" id="8_wue8i"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
 animations = [{
@@ -36,49 +36,29 @@ properties/0/path = NodePath(".:position1")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
+[sub_resource type="Gradient" id="Gradient_wue8i"]
+offsets = PackedFloat32Array(0.15510204, 0.48979592, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0.5176471, 0.25490198, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7cf3t"]
+gradient = SubResource("Gradient_wue8i")
+
 [sub_resource type="Curve" id="Curve_7cf3t"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.490156, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
-curve = SubResource("Curve_7cf3t")
-
-[sub_resource type="Gradient" id="Gradient_jyq6q"]
-offsets = PackedFloat32Array(0.2987805, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.40832946, 0.40832946, 0.40832946, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_dh1om"]
-gradient = SubResource("Gradient_jyq6q")
-
-[sub_resource type="Curve" id="Curve_piia1"]
-_limits = [-200.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.39814818, -24), -933.1194, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_fqgfk"]
-curve = SubResource("Curve_piia1")
-
-[sub_resource type="Curve" id="Curve_ro66l"]
-_data = [Vector2(0, 0.39325845), 0.0, 0.6702007, 0, 0, Vector2(0.21468928, 0.971223), 0.0, 0.0, 0, 0, Vector2(0.978166, 0.04494381), -0.43282017, 0.0, 0, 0]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4870849, 1.5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_hqh25"]
-curve = SubResource("Curve_ro66l")
+[sub_resource type="CurveTexture" id="CurveTexture_wue8i"]
+curve = SubResource("Curve_7cf3t")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_guv2m"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqh25"]
 particle_flag_disable_z = true
-direction = Vector3(0, -5000, 0)
-initial_velocity_min = 253.06
-initial_velocity_max = 403.06
-gravity = Vector3(0, 1000, 0)
-linear_accel_min = 11.5999975
-linear_accel_max = 30.389997
-linear_accel_curve = SubResource("CurveTexture_fqgfk")
-scale_min = 0.25
-scale_max = 0.5
-scale_curve = SubResource("CurveTexture_hqh25")
-color_ramp = SubResource("GradientTexture1D_dh1om")
-alpha_curve = SubResource("CurveTexture_aghgu")
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 207.12
+gravity = Vector3(0, 98, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_wue8i")
+color_ramp = SubResource("GradientTexture1D_7cf3t")
 
 [node name="MovingPlatform" type="Node2D" unique_id=18037344 node_paths=PackedStringArray("effects", "area", "sprite")]
 z_index = 10
@@ -124,15 +104,28 @@ script = ExtResource("5_j17fn")
 interactable = NodePath("..")
 nodes = {
 "area": NodePath("../Area2D"),
+"move_effect": NodePath("../Move"),
 "progressbar": NodePath("../ProgressBar"),
 "sprite": NodePath("../AnimatedSprite2D")
 }
 
-[node name="Landing" type="GPUParticles2D" parent="." unique_id=494986414]
-position = Vector2(0, -80)
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1902517206]
+position = Vector2(124, -122)
 emitting = false
-amount = 16
+amount = 2
 texture = ExtResource("8_wue8i")
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_guv2m")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=2130102919]
+position = Vector2(-112, -26.999996)
+rotation = 3.3975618
+emitting = false
+amount = 4
+texture = ExtResource("8_wue8i")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")

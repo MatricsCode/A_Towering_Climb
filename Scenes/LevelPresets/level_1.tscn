@@ -18,6 +18,18 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="Curve2D" id="Curve2D_nmvp2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 539, -1451, 476.54855, 643.2346, -476.54855, -643.2346, -594, -1855, 215.65613, 335.9087, -215.65613, -335.9087, -1261, -2699, 0, 0, 0, 0, -2612, -1134)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_jbcfv"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 539, -1451, 476.54855, 643.2346, -476.54855, -643.2346, -594, -1855, -41.21219, 305.32913, 41.21219, -305.32913, -922, -3290, 0, 0, 0, 0, -92, -5715)
+}
+point_count = 4
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_hqh25"]
 a = Vector2(-2389, -481)
 b = Vector2(-1728, -481)
@@ -64,12 +76,30 @@ tile_set = ExtResource("1_tlcug")
 position = Vector2(6917, -6169)
 level_height = 6169.0
 
-[node name="Path2D" type="Path2D" parent="." unique_id=1187482877]
+[node name="Paths" type="Node2D" parent="." unique_id=618964554]
+
+[node name="Path2D" type="Path2D" parent="Paths" unique_id=1187482877]
 curve = SubResource("Curve2D_271wk")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1367160408]
+[node name="PathFollow2D" type="PathFollow2D" parent="Paths/Path2D" unique_id=1367160408]
 position = Vector2(539, -1451)
 rotation = -0.17041267
+loop = false
+
+[node name="Path2D2" type="Path2D" parent="Paths" unique_id=1207725909]
+curve = SubResource("Curve2D_nmvp2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Paths/Path2D2" unique_id=26282971]
+position = Vector2(539, -1451)
+rotation = 2.7921154
+loop = false
+
+[node name="Path2D3" type="Path2D" parent="Paths" unique_id=2057015068]
+curve = SubResource("Curve2D_jbcfv")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Paths/Path2D3" unique_id=1490922339]
+position = Vector2(539, -1451)
+rotation = 2.7921154
 loop = false
 
 [node name="BirdSpawner" parent="." unique_id=760831414 instance=ExtResource("7_5f3p6")]
@@ -94,9 +124,10 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(1439, -4999)
 }, {
+"AlternativePaths": [],
 "Position": Vector2(511, -1470),
 "Speed": 26.0,
-"Target": NodePath("../Path2D/PathFollow2D")
+"Target": NodePath("../Paths/Path2D/PathFollow2D")
 }, {
 "Position": Vector2(-1252, -1248)
 }, {

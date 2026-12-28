@@ -3,12 +3,18 @@ extends Interactable
 var speed := 50
 var path_follow : NodePath
 var target : PathFollow2D
+var alternate_paths : Array[PathFollow2D] = []
 
 func _interactable_ready() -> void:
 	position = data.get("Position")
 	speed = data.get("Speed")
 	path_follow = data.get("Target")
 	target = get_parent().get_node(path_follow)
+	
+	var node_path : Array = data.get("AlternativePaths")
+	
+	for i in node_path:
+		alternate_paths.append(get_parent().get_node(i))
 	
 	_stick_to_ground()
 
