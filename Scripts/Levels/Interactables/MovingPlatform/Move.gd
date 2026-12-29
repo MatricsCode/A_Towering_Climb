@@ -11,6 +11,8 @@ var current_state := States.WAITING
 var players : Array[Player]
 var checking_players : Array[Player]
 
+var moving_back : bool = false
+
 func _effect_ready():
 	await get_tree().create_timer(0.1).timeout
 	path_follower = interactable.target
@@ -60,6 +62,7 @@ func _physics_process(_delta):
 
 func _add_player(entered_player : Player):
 	players.append(entered_player)
+	checking_players.erase(entered_player)
 	
 	current_state = States.MOVING_PLAYER
 	
