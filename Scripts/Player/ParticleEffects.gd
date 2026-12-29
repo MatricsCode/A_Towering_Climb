@@ -43,7 +43,8 @@ func _climbing_effects():
 func _paused_effects():
 	pass
 func _overidden_effects():
-	pass
+	for i in emitters.values():
+		i.emitting = false
 
 func _switch_effects(new_state : int):
 	for i in emitters.values():
@@ -75,6 +76,9 @@ func _physics_process(_delta):
 		_air_effects()
 	elif current_state == player.States.CLIMB:
 		_climbing_effects()
+	
+	if player.current_state == player.States.OVERIDDEN:
+		_overidden_effects()
 
 func _start_emitting(emitter : String, ability : String, data : Array = []):
 	emitters.get(emitter).emitting = true

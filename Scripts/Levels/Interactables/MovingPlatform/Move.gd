@@ -13,6 +13,7 @@ func _effect_ready():
 	path_follower = interactable.target
 
 func _trigger(entered_player : Player):
+	active = true
 	players.append(entered_player)
 	
 	current_state = States.MOVING_PLAYER
@@ -49,8 +50,12 @@ func _moving_back():
 	if path_follower.progress_ratio == 0:
 		process_mode = PROCESS_MODE_DISABLED
 		current_state = States.WAITING
+		active = false
 
 func _physics_process(_delta):
+	if !active:
+		set_process_mode(PROCESS_MODE_DISABLED)
+	
 	if current_state == States.MOVING_PLAYER:
 		_moving_player()
 	elif current_state == States.MOVING_BACK:

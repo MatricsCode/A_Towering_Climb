@@ -56,6 +56,7 @@ func _process(_delta):
 		_editing_player(local_players_present.get(3))
 	
 	for player in editing_players:
+		player.sprite.play("idle")
 		player.position = position
 		player.velocity = Vector2.ZERO
 		player.current_state = player.States.OVERIDDEN
@@ -72,6 +73,7 @@ func _editing_player(player : Player):
 		player.main_vars.get("other_vars").set("can_switch", true)
 		player.main_vars.get("other_vars").set("camera_follow", true)
 		player._status_effect_update(false, "")
+		player.main_vars.other_vars.ability_overide = true
 	else:
 		editing_players.append(player)
 		player.main_vars.get("other_vars").set("can_switch", false)
@@ -94,6 +96,7 @@ func _editing_player(player : Player):
 			player._status_effect_update(false, GlobalScript.SPRITES.keys()[index])
 		
 		player.main_vars.get("other_vars").set("camera_follow", false)
+		player.main_vars.other_vars.ability_overide = false
 	
 	_show_interactables()
 	_show_inputs()

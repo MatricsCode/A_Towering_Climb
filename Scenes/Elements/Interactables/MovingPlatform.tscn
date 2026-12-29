@@ -99,9 +99,10 @@ nodes = {
 "sprite": NodePath("../AnimatedSprite2D")
 }
 
-[node name="Sabotage" type="Node" parent="." unique_id=2132335387 node_paths=PackedStringArray("emitters", "interactable", "nodes")]
+[node name="Sabotage" type="Node" parent="." unique_id=2132335387 node_paths=PackedStringArray("emitters", "move_effect", "interactable", "nodes")]
 script = ExtResource("5_j17fn")
 emitters = [NodePath("../GPUParticles2D"), NodePath("../GPUParticles2D3"), NodePath("../GPUParticles2D4"), NodePath("../GPUParticles2D5"), NodePath("../GPUParticles2D2"), NodePath("../GPUParticles2D6")]
+move_effect = NodePath("../Move")
 interactable = NodePath("..")
 nodes = {
 "area": NodePath("../Area2D"),

@@ -5,7 +5,7 @@ class_name Effect
 @export var nodes : Dictionary[String, Node] = {"sprite" : null, "area" : null}
 
 var all_count : float = 0
-var active = false
+var active : bool = false
 var count : float = 0
 
 func _ready():

@@ -1,6 +1,7 @@
 extends Effect
 
 @export var emitters : Array[GPUParticles2D] = []
+@export var move_effect : Effect
 
 var players : Array[Player] = []
 var interaction_inputs : Array[String] = []
@@ -16,13 +17,9 @@ func _effect_ready():
 	nodes.get("timer").wait_time = wait_time
 
 func _trigger(player : Player):
-	if nodes.get("timer").is_stopped():
-		return
-	
-	print(active)
-	
 	if players.is_empty():
-		nodes.get("timer").start()
+		if move_effect.active:
+			nodes.get("timer").start()
 		tweener = get_tree().create_tween()
 		tweener.tween_property(nodes.get("progressbar"), "value", 100, wait_time)
 		nodes.get("progressbar").visible = true
@@ -32,6 +29,9 @@ func _trigger(player : Player):
 func _player_exited(player : Player):
 	if !players.has(player):
 		return
+	
+	if move_effect.active:
+		_sabotage_worked()
 	
 	players.erase(player)
 	
