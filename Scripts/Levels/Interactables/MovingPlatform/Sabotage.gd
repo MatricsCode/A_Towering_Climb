@@ -10,6 +10,8 @@ var wait_time = 2
 
 var was_moving : bool = true
 
+var working : bool = false
+
 func _effect_ready():
 	nodes.set("timer", Timer.new())
 	add_child(nodes.get("timer"))
@@ -27,6 +29,8 @@ func _trigger(player : Player):
 		tweener = get_tree().create_tween()
 		tweener.tween_property(nodes.get("progressbar"), "value", 100, wait_time)
 		nodes.get("progressbar").visible = true
+	
+	active = true
 	
 	players.append(player)
 	nodes.get("sprite").play("interactable")
@@ -49,6 +53,11 @@ func _player_exited(player : Player):
 	set_process_mode(PROCESS_MODE_DISABLED)
 
 func _sabotage_worked():
+	if !active or !working:
+		return
+	
+	working = false
+	
 	var emitter_active = false
 	
 	for i in emitters:

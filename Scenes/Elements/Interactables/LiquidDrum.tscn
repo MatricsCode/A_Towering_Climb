@@ -145,7 +145,7 @@ interactable = NodePath("..")
 nodes = {
 "area": NodePath("../Area2D"),
 "progressbar": NodePath("../ProgressBar"),
-"spill_effect": NodePath("."),
+"spill_effect": NodePath("../SpillEffect"),
 "sprite": NodePath("../Sprite")
 }
 metadata/_custom_type_script = "uid://c3tn80405xpof"

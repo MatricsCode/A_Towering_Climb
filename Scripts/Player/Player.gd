@@ -260,7 +260,7 @@ func _change_main_vars(variable : String, new_value : Variant):
 	var count := 0
 	var found := false
 	
-	for dict : Dictionary in main_vars:
+	for dict : Dictionary in main_vars.values():
 		if found:
 			return
 		

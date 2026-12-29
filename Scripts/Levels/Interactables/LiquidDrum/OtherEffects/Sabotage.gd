@@ -7,6 +7,8 @@ var tweener
 
 var wait_time = 2
 
+var working = true
+
 func _effect_ready():
 	nodes.set("timer", Timer.new())
 	add_child(nodes.get("timer"))
@@ -16,6 +18,8 @@ func _effect_ready():
 func _trigger(player : Player):
 	if !nodes.get("sprite").animation == "Full":
 		return
+	
+	active = true
 	
 	if players.is_empty():
 		nodes.get("timer").start()
@@ -29,6 +33,11 @@ func _player_entered(_player : Player):
 	if !nodes.get("sprite").animation == "Full":
 		return
 func _player_exited(player : Player):
+	if !active or !working:
+		return
+	
+	working = false
+	
 	players.erase(player)
 	
 	if players.is_empty():
@@ -41,6 +50,11 @@ func _player_exited(player : Player):
 	set_process_mode(PROCESS_MODE_DISABLED)
 
 func _sabotage_worked():
+	if !active && working:
+		return
+	
+	working = false
+	
 	var emitter_active = false
 	
 	for i in emitters:
@@ -55,6 +69,6 @@ func _sabotage_worked():
 	if emitter_active:
 		emitters.get(randi_range(0, emitters.size()-1)).emitting = true
 	
-	nodes.get("sprite")
+	nodes.get("spill_effect").working = false
 	nodes.get("sprite").play("Full")
 	nodes.get("progressbar").visible = false
