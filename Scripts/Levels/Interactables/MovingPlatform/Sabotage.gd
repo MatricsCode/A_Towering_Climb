@@ -1,7 +1,6 @@
 extends Effect
 
 @export var emitters : Array[GPUParticles2D] = []
-@export var move_effect : Effect
 
 var players : Array[Player] = []
 var interaction_inputs : Array[String] = []
@@ -10,16 +9,22 @@ var tweener
 
 var wait_time = 2
 
+var was_moving : bool = true
+
 func _effect_ready():
 	nodes.set("timer", Timer.new())
 	add_child(nodes.get("timer"))
 	nodes.get("timer").timeout.connect(_sabotage_worked)
 	nodes.get("timer").wait_time = wait_time
+	
+	nodes.get("move_effect").finished_moving.connect(func():
+		if was_moving:
+			_sabotage_worked()
+			was_moving = false)
 
 func _trigger(player : Player):
 	if players.is_empty():
-		if move_effect.active:
-			nodes.get("timer").start()
+		nodes.get("timer").start()
 		tweener = get_tree().create_tween()
 		tweener.tween_property(nodes.get("progressbar"), "value", 100, wait_time)
 		nodes.get("progressbar").visible = true
@@ -30,7 +35,7 @@ func _player_exited(player : Player):
 	if !players.has(player):
 		return
 	
-	if move_effect.active:
+	if nodes.get("move_effect").active:
 		_sabotage_worked()
 	
 	players.erase(player)
@@ -59,6 +64,9 @@ func _sabotage_worked():
 	if emitter_active:
 		emitters.get(randi_range(0, emitters.size()-1)).emitting = true
 	
-	nodes.get("move_effect").path_follower = interactable.alternate_paths.get(randi_range(0, interactable.alternate_paths.size()-1))
+	if !nodes.get("move_effect").active:
+		nodes.get("move_effect").path_follower = interactable.alternate_paths.get(randi_range(0, interactable.alternate_paths.size()-1))
+	else:
+		was_moving = true
 	nodes.get("sprite").play("default")
 	nodes.get("progressbar").visible = false
