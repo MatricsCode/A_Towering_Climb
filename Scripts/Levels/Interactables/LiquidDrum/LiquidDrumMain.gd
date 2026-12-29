@@ -13,3 +13,4 @@ func _player_entered(body : Player):
 	for i in trigger_effects.keys():
 		effects.get(i).set_process_mode(PROCESS_MODE_INHERIT)
 		effects.get(i).count = trigger_effects.get(i)
+		effects.get(i)._trigger(body)

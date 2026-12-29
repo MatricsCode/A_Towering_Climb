@@ -9,6 +9,20 @@
 [ext_resource type="Script" uid="uid://c0kdv1qcdhwet" path="res://Scripts/Levels/Interactables/MovingPlatform/Sabotage.gd" id="5_j17fn"]
 [ext_resource type="Texture2D" uid="uid://cp5ug06icbkxv" path="res://Art/Player/Sweat.png" id="8_wue8i"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wue8i"]
+bg_color = Color(0.24477637, 0.24477643, 0.24477634, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7cf3t"]
+bg_color = Color(0, 0.7254902, 0.23529412, 0.6156863)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
 animations = [{
 "frames": [{
@@ -48,7 +62,7 @@ _limits = [0.0, 1.5, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4870849, 1.5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_wue8i"]
+[sub_resource type="CurveTexture" id="CurveTexture_jyq6q"]
 curve = SubResource("Curve_7cf3t")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqh25"]
@@ -57,7 +71,7 @@ direction = Vector3(0, 0, 0)
 initial_velocity_max = 207.12
 gravity = Vector3(0, 98, 0)
 scale_min = 0.5
-scale_curve = SubResource("CurveTexture_wue8i")
+scale_curve = SubResource("CurveTexture_jyq6q")
 color_ramp = SubResource("GradientTexture1D_7cf3t")
 
 [node name="MovingPlatform" type="Node2D" unique_id=18037344 node_paths=PackedStringArray("effects", "area", "sprite")]
@@ -74,6 +88,8 @@ offset_left = -80.0
 offset_top = -290.0
 offset_right = 80.0
 offset_bottom = -263.0
+theme_override_styles/background = SubResource("StyleBoxFlat_wue8i")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7cf3t")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023657875]
 position = Vector2(0, -105)

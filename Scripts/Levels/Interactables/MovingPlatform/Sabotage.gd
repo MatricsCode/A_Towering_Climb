@@ -3,7 +3,6 @@ extends Effect
 @export var emitters : Array[GPUParticles2D] = []
 
 var players : Array[Player] = []
-var interaction_inputs : Array[String] = []
 
 var tweener
 

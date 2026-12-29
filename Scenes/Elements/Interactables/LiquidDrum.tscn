@@ -4,9 +4,12 @@
 [ext_resource type="Script" uid="uid://cx4jckeql12mb" path="res://Scripts/Abilitys/PassiveAbilities/UtilityKey.gd" id="2_61h7m"]
 [ext_resource type="Texture2D" uid="uid://7ouqnqymspnj" path="res://Art/Interactables/Liquid Drum/Industrial Drum4.png" id="2_da04d"]
 [ext_resource type="Texture2D" uid="uid://b05n87ae7e08t" path="res://Art/Interactables/Liquid Drum/Industrial Drum1.png" id="2_l6euv"]
+[ext_resource type="Script" uid="uid://cawm3m03tc686" path="res://Scripts/Abilitys/PassiveAbilities/Sabotage.gd" id="3_amrus"]
 [ext_resource type="Texture2D" uid="uid://bn5fnuhqtrrx8" path="res://Art/Interactables/Liquid Drum/Industrial Drum2.png" id="3_da04d"]
 [ext_resource type="Texture2D" uid="uid://6rhj6bm2oipt" path="res://Art/Interactables/Liquid Drum/Industrial Drum3.png" id="4_kexb0"]
 [ext_resource type="Script" uid="uid://b24vat3e0ihhp" path="res://Scripts/Levels/Interactables/LiquidDrum/OtherEffects/SpillEffect.gd" id="7_3ppat"]
+[ext_resource type="Texture2D" uid="uid://cp5ug06icbkxv" path="res://Art/Player/Sweat.png" id="8_61h7m"]
+[ext_resource type="Script" uid="uid://dasbdrswwx4l0" path="res://Scripts/Levels/Interactables/LiquidDrum/OtherEffects/Sabotage.gd" id="8_vnk8v"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jon1u"]
 animations = [{
@@ -60,25 +63,63 @@ animations = [{
 "texture": ExtResource("3_da04d")
 }],
 "loop": 1,
-"name": &"Interactable",
+"name": &"interactable",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3yqq0"]
 size = Vector2(274.7362, 40)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amrus"]
+bg_color = Color(0.24477637, 0.24477643, 0.24477634, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caio4"]
+bg_color = Color(0, 0.7254902, 0.23529412, 0.6156863)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Gradient" id="Gradient_vnk8v"]
+offsets = PackedFloat32Array(0.09865471, 0.1838565, 0.40807176, 0.8116592, 1)
+colors = PackedColorArray(1, 0.34509805, 0, 1, 0, 0.34509805, 0, 1, 0, 0.61960787, 0, 1, 0, 0.21176471, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6cwvm"]
+gradient = SubResource("Gradient_vnk8v")
+
+[sub_resource type="Curve" id="Curve_amrus"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.8802793, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aghgu"]
+curve = SubResource("Curve_amrus")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqh25"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 76.659996
+initial_velocity_max = 205.58
+gravity = Vector3(0, 250, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_aghgu")
+color_ramp = SubResource("GradientTexture1D_6cwvm")
+
 [node name="Liquid Drum" type="Node2D" unique_id=160526860 node_paths=PackedStringArray("effects", "area", "sprite")]
 scale = Vector2(1.0046, 0.996686)
 script = ExtResource("1_xwc7i")
-activators = Array[Script]([ExtResource("2_61h7m")])
-effects = [NodePath("SpillEffect")]
+activators = Array[Script]([ExtResource("2_61h7m"), ExtResource("3_amrus")])
+effects = [NodePath("SpillEffect"), NodePath("Sabotage")]
 area = NodePath("Area2D")
 sprite = NodePath("Sprite")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=102988255]
 position = Vector2(-144.336, -299.99417)
 sprite_frames = SubResource("SpriteFrames_jon1u")
-animation = &"Empty"
+animation = &"interactable"
 centered = false
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2098234586]
@@ -96,3 +137,78 @@ nodes = {
 "area": NodePath("../Area2D"),
 "sprite": NodePath("../Sprite")
 }
+
+[node name="Sabotage" type="Node" parent="." unique_id=1827123697 node_paths=PackedStringArray("emitters", "interactable", "nodes")]
+script = ExtResource("8_vnk8v")
+emitters = [NodePath("../GPUParticles2D"), NodePath("../GPUParticles2D2"), NodePath("../GPUParticles2D3"), NodePath("../GPUParticles2D4"), NodePath("../GPUParticles2D5"), NodePath("../GPUParticles2D6")]
+interactable = NodePath("..")
+nodes = {
+"area": NodePath("../Area2D"),
+"progressbar": NodePath("../ProgressBar"),
+"spill_effect": NodePath("."),
+"sprite": NodePath("../Sprite")
+}
+metadata/_custom_type_script = "uid://c3tn80405xpof"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1242843421]
+visible = false
+offset_left = -64.70237
+offset_top = -359.19037
+offset_right = 68.68403
+offset_bottom = -332.19037
+theme_override_styles/background = SubResource("StyleBoxFlat_amrus")
+theme_override_styles/fill = SubResource("StyleBoxFlat_caio4")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=334713690]
+position = Vector2(97.55126, -223.74149)
+rotation = 0.001393073
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=582537628]
+position = Vector2(-93.56957, -193.64174)
+rotation = -2.8842304
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="." unique_id=1818299750]
+position = Vector2(-37.826004, -271.90106)
+rotation = -6.8786306
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="." unique_id=422468044]
+position = Vector2(113.478, -148.49213)
+rotation = -6.544985
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D5" type="GPUParticles2D" parent="." unique_id=289382267]
+position = Vector2(115, -65.21615)
+rotation = 5.6182165
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D6" type="GPUParticles2D" parent="." unique_id=524045131]
+position = Vector2(-71.67032, -71.23607)
+rotation = 5.408841
+emitting = false
+amount = 4
+texture = ExtResource("8_61h7m")
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
