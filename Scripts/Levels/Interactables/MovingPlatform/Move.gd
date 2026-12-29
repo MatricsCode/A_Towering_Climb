@@ -12,7 +12,7 @@ func _effect_ready():
 	await get_tree().create_timer(0.1).timeout
 	path_follower = interactable.target
 
-func _player_entered(entered_player : Player):
+func _trigger(entered_player : Player):
 	players.append(entered_player)
 	
 	current_state = States.MOVING_PLAYER

@@ -21,5 +21,8 @@ func _player_entered(_player : Player):
 func _player_exited(_player : Player):
 	pass
 
+func _trigger(_player : Player):
+	pass
+
 func _is_active():
 	pass

@@ -99,8 +99,9 @@ nodes = {
 "sprite": NodePath("../AnimatedSprite2D")
 }
 
-[node name="Sabotage" type="Node" parent="." unique_id=2132335387 node_paths=PackedStringArray("interactable", "nodes")]
+[node name="Sabotage" type="Node" parent="." unique_id=2132335387 node_paths=PackedStringArray("emitters", "interactable", "nodes")]
 script = ExtResource("5_j17fn")
+emitters = [NodePath("../GPUParticles2D"), NodePath("../GPUParticles2D3"), NodePath("../GPUParticles2D4"), NodePath("../GPUParticles2D5"), NodePath("../GPUParticles2D2"), NodePath("../GPUParticles2D6")]
 interactable = NodePath("..")
 nodes = {
 "area": NodePath("../Area2D"),
@@ -111,6 +112,7 @@ nodes = {
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1902517206]
 position = Vector2(124, -122)
+rotation = 0.001393073
 emitting = false
 amount = 2
 texture = ExtResource("8_wue8i")
@@ -121,7 +123,51 @@ process_material = SubResource("ParticleProcessMaterial_hqh25")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=2130102919]
 position = Vector2(-112, -26.999996)
-rotation = 3.3975618
+rotation = -2.8842304
+emitting = false
+amount = 4
+texture = ExtResource("8_wue8i")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="." unique_id=1716372998]
+position = Vector2(-117, -122)
+rotation = -2.4975677
+emitting = false
+amount = 2
+texture = ExtResource("8_wue8i")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="." unique_id=1598130380]
+position = Vector2(17, -47)
+rotation = -1.1655047
+emitting = false
+amount = 2
+texture = ExtResource("8_wue8i")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D5" type="GPUParticles2D" parent="." unique_id=1202842929]
+position = Vector2(115, -47)
+rotation = 0.5317656
+emitting = false
+amount = 2
+texture = ExtResource("8_wue8i")
+lifetime = 0.5
+explosiveness = 0.54
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_hqh25")
+
+[node name="GPUParticles2D6" type="GPUParticles2D" parent="." unique_id=936442631]
+position = Vector2(-16, -85)
+rotation = 2.9242246
 emitting = false
 amount = 4
 texture = ExtResource("8_wue8i")

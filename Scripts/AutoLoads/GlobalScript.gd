@@ -15,7 +15,7 @@ const SPRITES = {"Climber" : preload("uid://c2turr7b108g7"),
 	"Climber 2" : preload("uid://cfoxbudysmmgk"), "Baker" : preload("uid://bl7fd60qs8x7s"),
 	"Heinrich" : preload("uid://chuyvy5hcxxdr")}
 const THEMES = {"Climber" : preload("uid://bdjgx5pmdia66"),
-	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://bvbtl0crw1lud"),
+	"Climber 2" : preload("uid://bn3yhpfpiel2i"), "Baker" : preload("uid://d0fl0yg8b5iq2"),
 	"Heinrich" : preload("uid://c5yirep6kr13i")}
 
 @export var button_hover : AudioStreamPlayer

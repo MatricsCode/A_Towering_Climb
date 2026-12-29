@@ -144,7 +144,7 @@ position = Vector2(-1571, -1445)
 animation = &"Up"
 
 [node name="AnimatedSprite2D6" parent="Signs" unique_id=333842088 instance=ExtResource("5_jvvu4")]
-position = Vector2(-771, -2660)
+position = Vector2(-771, -2647)
 animation = &"Up"
 
 [node name="AnimatedSprite2D7" parent="Signs" unique_id=1981618072 instance=ExtResource("5_jvvu4")]
