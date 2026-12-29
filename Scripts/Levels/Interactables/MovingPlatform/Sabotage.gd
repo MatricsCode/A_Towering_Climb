@@ -16,6 +16,11 @@ func _effect_ready():
 	nodes.get("timer").wait_time = wait_time
 
 func _trigger(player : Player):
+	if nodes.get("timer").is_stopped():
+		return
+	
+	print(active)
+	
 	if players.is_empty():
 		nodes.get("timer").start()
 		tweener = get_tree().create_tween()
@@ -25,6 +30,9 @@ func _trigger(player : Player):
 	players.append(player)
 	nodes.get("sprite").play("interactable")
 func _player_exited(player : Player):
+	if !players.has(player):
+		return
+	
 	players.erase(player)
 	
 	if players.is_empty():
