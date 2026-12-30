@@ -13,8 +13,8 @@ func _ready():
 	quit_button.pressed.connect(func():
 		get_tree().quit())
 	
-	Signals.debug.connect(func(is_debug):
-		visible = is_debug
+	#Signals.debug.connect(func(is_debug):
+		#visible = is_debug
 		
 		#var text1 = str(character_selector.players.get(0).main_ability).split(":")
 		#text1 = text1[1]

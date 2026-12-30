@@ -28,6 +28,9 @@ var data : Dictionary
 var players := []
 
 func _ready() -> void:
+	if data.has("Rotation"):
+		rotation_degrees = data.get("Rotation")
+	
 	if auto_setup_area:
 		area.body_entered.connect(func(body : Node):
 			if !body.is_class("CharacterBody2D"):
