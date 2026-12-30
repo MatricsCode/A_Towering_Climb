@@ -10,7 +10,7 @@ var wait_time = 2
 
 var was_moving : bool = true
 
-var working : bool = false
+var working : bool = true
 
 func _effect_ready():
 	nodes.set("timer", Timer.new())
@@ -24,6 +24,9 @@ func _effect_ready():
 			was_moving = false)
 
 func _trigger(player : Player):
+	if !working:
+		return
+	
 	if players.is_empty():
 		nodes.get("timer").start()
 		tweener = get_tree().create_tween()

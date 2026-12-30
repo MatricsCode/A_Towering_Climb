@@ -76,5 +76,9 @@ func turn():
 	elif player.velocity.x < 0:
 		sprite.flip_h = true
 
+func _reset_vars():
+	current_state = false
+	active = false
+	did_switch = false
 func _reset_ability():
 	pass

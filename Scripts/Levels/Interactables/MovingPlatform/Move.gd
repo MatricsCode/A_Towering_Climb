@@ -52,7 +52,7 @@ func _moving_back():
 
 func _physics_process(_delta):
 	for i in checking_players:
-		if i.velocity.x == 0:
+		if i.velocity.x == 0 && i.current_state == i.States.GROUND:
 			_add_player(i)
 	
 	if current_state == States.MOVING_PLAYER:

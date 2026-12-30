@@ -50,7 +50,7 @@ func _player_exited(player : Player):
 	set_process_mode(PROCESS_MODE_DISABLED)
 
 func _sabotage_worked():
-	if !active && working:
+	if !active or !working:
 		return
 	
 	working = false
