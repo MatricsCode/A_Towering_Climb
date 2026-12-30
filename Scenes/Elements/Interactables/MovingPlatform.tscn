@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://cawm3m03tc686" path="res://Scripts/Abilitys/PassiveAbilities/Sabotage.gd" id="3_pw3bb"]
 [ext_resource type="Script" uid="uid://cgxdpol5r18ut" path="res://Scripts/Levels/Interactables/MovingPlatform/Move.gd" id="4_x6g27"]
 [ext_resource type="Script" uid="uid://c0kdv1qcdhwet" path="res://Scripts/Levels/Interactables/MovingPlatform/Sabotage.gd" id="5_j17fn"]
+[ext_resource type="Texture2D" uid="uid://05fwe5nx00gw" path="res://Art/Interactables/Moving Platform/MovingPlatformWires.png" id="6_7cf3t"]
+[ext_resource type="Shader" uid="uid://cjeoyqp1deg8r" path="res://Components/Shaders/FadeShader.gdshader" id="6_jyq6q"]
 [ext_resource type="Texture2D" uid="uid://cp5ug06icbkxv" path="res://Art/Player/Sweat.png" id="8_wue8i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wue8i"]
@@ -36,6 +38,36 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_k4gqk")
+}],
+"loop": 1,
+"name": &"interactable",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7cf3t"]
+shader = ExtResource("6_jyq6q")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyq6q"]
+atlas = ExtResource("6_7cf3t")
+region = Rect2(320, 0, 320, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_piia1"]
+atlas = ExtResource("6_7cf3t")
+region = Rect2(0, 0, 320, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aghgu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyq6q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_piia1")
 }],
 "loop": 1,
 "name": &"interactable",
@@ -75,7 +107,7 @@ scale_curve = SubResource("CurveTexture_jyq6q")
 color_ramp = SubResource("GradientTexture1D_7cf3t")
 
 [node name="MovingPlatform" type="Node2D" unique_id=18037344 node_paths=PackedStringArray("effects", "area", "sprite")]
-z_index = 10
+z_index = 2
 script = ExtResource("1_qioah")
 activators = Array[Script]([ExtResource("2_tix0t"), ExtResource("3_pw3bb")])
 effects = [NodePath("Move"), NodePath("Sabotage")]
@@ -94,6 +126,12 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_7cf3t")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023657875]
 position = Vector2(0, -105)
 sprite_frames = SubResource("SpriteFrames_hqh25")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=563833377]
+material = SubResource("ShaderMaterial_7cf3t")
+position = Vector2(0, -1241.5005)
+scale = Vector2(1, 205.29993)
+sprite_frames = SubResource("SpriteFrames_aghgu")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2080228681]
 position = Vector2(0, -80)
@@ -123,7 +161,8 @@ nodes = {
 "area": NodePath("../Area2D"),
 "move_effect": NodePath("../Move"),
 "progressbar": NodePath("../ProgressBar"),
-"sprite": NodePath("../AnimatedSprite2D")
+"sprite": NodePath("../AnimatedSprite2D"),
+"sprite2": NodePath("../AnimatedSprite2D2")
 }
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1902517206]

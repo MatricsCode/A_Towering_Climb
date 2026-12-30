@@ -37,6 +37,7 @@ func _trigger(player : Player):
 	
 	players.append(player)
 	nodes.get("sprite").play("interactable")
+	nodes.get("sprite2").play("interactable")
 func _player_exited(player : Player):
 	if !players.has(player):
 		return
@@ -48,6 +49,7 @@ func _player_exited(player : Player):
 	
 	if players.is_empty():
 		nodes.get("sprite").play("default")
+		nodes.get("sprite2").play("default")
 		nodes.get("timer").stop()
 		tweener.kill()
 		nodes.get("progressbar").value = 0
@@ -80,4 +82,5 @@ func _sabotage_worked():
 	else:
 		was_moving = true
 	nodes.get("sprite").play("default")
+	nodes.get("sprite2").play("default")
 	nodes.get("progressbar").visible = false

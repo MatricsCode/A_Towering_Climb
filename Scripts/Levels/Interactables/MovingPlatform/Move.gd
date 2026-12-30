@@ -71,4 +71,4 @@ func _add_player(entered_player : Player):
 		player.main_vars.other_vars.ability_overide = true
 		player.reset_abilities.emit()
 		player = entered_player
-		player.z_index = 6
+		player.z_index = 1
