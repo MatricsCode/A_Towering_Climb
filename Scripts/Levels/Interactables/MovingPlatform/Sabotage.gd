@@ -19,7 +19,7 @@ func _effect_ready():
 	nodes.get("timer").wait_time = wait_time
 	
 	nodes.get("move_effect").finished_moving.connect(func():
-		if was_moving:
+		if was_moving && active:
 			nodes.get("move_effect").path_follower = interactable.alternate_paths.get(randi_range(0, interactable.alternate_paths.size()-1))
 			was_moving = false)
 
@@ -41,7 +41,7 @@ func _player_exited(player : Player):
 	if !players.has(player):
 		return
 	
-	if nodes.get("move_effect").active:
+	if nodes.get("move_effect").active && nodes.get("move_effect").current_state != nodes.get("move_effect").States.WAITING:
 		_sabotage_worked()
 	
 	players.erase(player)
