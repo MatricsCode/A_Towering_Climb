@@ -80,9 +80,9 @@ func _outside_controlled(input_direction, duration, intensity = 0.0):
 	await get_tree().create_timer(duration).timeout
 	overidden = false
 func _player_controlled():
-	var input_direction = Input.get_vector(player.inputs.Left, 
-		player.inputs.Right, player.inputs.Up, 
-		player.inputs.Down)
+	var input_direction = Input.get_vector(camera_controller.inputs.Left, 
+		camera_controller.inputs.Right, camera_controller.inputs.Up, 
+		camera_controller.inputs.Down)
 	
 	if player.main_vars.other_vars.camera_follow:
 		if input_direction.x == 0:

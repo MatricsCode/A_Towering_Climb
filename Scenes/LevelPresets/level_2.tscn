@@ -137,12 +137,12 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(-178, -6982)
 }, {
-"AlternativePaths": [NodePath("../Paths/SabotagePath1"), NodePath("../Paths/SabotagePath2"), NodePath("../Paths/SabotagePath3"), NodePath("../Paths/SabotagePath4")],
+"AlternativePaths": [NodePath("../Paths/SabotagePath1/PathFollow2D"), NodePath("../Paths/SabotagePath2/PathFollow2D"), NodePath("../Paths/SabotagePath3/PathFollow2D"), NodePath("../Paths/SabotagePath4/PathFollow2D")],
 "Position": Vector2(1689, -660),
 "Speed": 25,
 "Target": NodePath("../Paths/NormPath1/PathFollow2D")
 }, {
-"AlternativePaths": [NodePath("../Paths/SabotagePath2_1"), NodePath("../Paths/SabotagePath2_2"), NodePath("../Paths/SabotagePath2_3")],
+"AlternativePaths": [NodePath("../Paths/SabotagePath2_1/PathFollow2D"), NodePath("../Paths/SabotagePath2_2/PathFollow2D"), NodePath("../Paths/SabotagePath2_3/PathFollow2D")],
 "Position": Vector2(2160, -4089),
 "Speed": 30,
 "Target": NodePath("../Paths/NormPath2/PathFollow2D")

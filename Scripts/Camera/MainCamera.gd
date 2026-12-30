@@ -29,6 +29,8 @@ var stop_shaking := false
 
 var animation_playing := false
 
+var inputs := {}
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	current_state = States.OVERIDDEN
@@ -50,6 +52,7 @@ func _ready():
 		current_state = States.FOLLOWING_PLAYER)
 		#cam.position = indicator_center.position)
 	
+	_configure_inputs()
 
 func _physics_process(_delta):
 	match current_state:
@@ -112,3 +115,19 @@ func _zoom(zoom_level : float, time : float):
 	tweener.set_ease(Tween.EASE_OUT)
 	
 	tweener.tween_property(cam, "zoom", Vector2(zoom_level,zoom_level), time)
+
+func _configure_inputs():
+	var all_inputs = InputMap.get_actions()
+	var search_for = str("P", player_number, "_")
+	
+	var current_inputs = []
+	
+	for input in all_inputs:
+		if input.contains(search_for):
+			current_inputs.append(input)
+	
+	for input in current_inputs:
+		var current_input = input.split("_")
+		inputs[current_input[1]] = input
+	
+	return true
