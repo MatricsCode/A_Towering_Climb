@@ -11,8 +11,11 @@ func _effect_ready():
 		if nodes.get("sprite").animation == "Emptying" && working:
 			nodes.get("sprite").play("Empty")
 			spilled = true
-			Signals.spawn_projectile.emit([SPILL, interactable.position, 0.0, 0.0, ["Liquid Drum"]]))
-			
+			Signals.spawn_projectile.emit([SPILL, interactable.position, 0.0, 0.0, ["Liquid Drum"]])
+		elif nodes.get("sprite").animation == "Emptying" && !working:
+			nodes.get("sprite").play("Empty")
+			spilled = true)
+		
 			#for i in interactable.players:
 				#_stick_player(i))
 
@@ -22,4 +25,5 @@ func _trigger(player : Player):
 		nodes.get("sprite").play("Emptying")
 	elif !spilled && !working:
 		player._change_main_vars("speed", 200)
-		nodes.get("sprite").play("Empty")
+		nodes.get("sprite").play("Emptying")
+		nodes.get("sprite").speed_scale = 3

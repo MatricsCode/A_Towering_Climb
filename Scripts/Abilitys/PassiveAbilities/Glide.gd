@@ -86,5 +86,6 @@ func _reset_vars():
 	active = false
 	did_switch = false
 func _reset_ability():
-	_switch_to_state(false, player.States.AIR, "Glide")
-	reset_ability = true
+	if active:
+		_switch_to_state(false, player.States.AIR, "Glide")
+		reset_ability = true

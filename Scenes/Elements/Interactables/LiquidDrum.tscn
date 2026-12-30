@@ -119,7 +119,7 @@ sprite = NodePath("Sprite")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=102988255]
 position = Vector2(-144.336, -299.99417)
 sprite_frames = SubResource("SpriteFrames_jon1u")
-animation = &"interactable"
+animation = &"Full"
 centered = false
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2098234586]

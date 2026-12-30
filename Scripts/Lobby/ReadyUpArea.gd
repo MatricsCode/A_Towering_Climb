@@ -42,7 +42,7 @@ func _physics_process(_delta):
 		_make_ready(local_players_present.get(4))
 
 func _make_ready(player : Player):
-	#if !Networking.ready_players.get(player) == true:
+	if !Networking.ready_players.get(player) == true:
 		player._status_effect_update(true, TEST)
 		Networking._send_data(player, true)
 

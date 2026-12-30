@@ -20,7 +20,7 @@ func _effect_ready():
 	
 	nodes.get("move_effect").finished_moving.connect(func():
 		if was_moving:
-			_sabotage_worked()
+			nodes.get("move_effect").path_follower = interactable.alternate_paths.get(randi_range(0, interactable.alternate_paths.size()-1))
 			was_moving = false)
 
 func _trigger(player : Player):

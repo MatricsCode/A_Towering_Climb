@@ -43,7 +43,7 @@ func _ability_ready():
 			if ram_speed > 0:
 				Signals.shake_screen.emit(player.player_source.player_number, ram_speed/8000.0, ram_speed/16000, Vector2(player._get_sprite_rotation(), 0), ram_speed/8000)
 				flying = true
-				player.velocity.x = ram_speed * -0.45 * player._get_sprite_rotation()
+				player.velocity.x = (ram_speed * -0.45 + 25) * player._get_sprite_rotation() 
 				fall_speed = ram_speed * -0.6
 			else:
 				flying = true
