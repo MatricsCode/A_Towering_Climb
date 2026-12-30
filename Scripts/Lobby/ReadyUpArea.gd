@@ -14,6 +14,7 @@ func _ready():
 		local_players_present[body.player_source.player_number] = body
 		
 		body.main_vars.other_vars.ability_overide = true
+		body.reset_abilities.emit()
 		
 		_get_inputs())
 	body_exited.connect(func(body):

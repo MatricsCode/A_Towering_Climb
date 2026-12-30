@@ -2,10 +2,16 @@ extends Ability
 
 var min_gliding_speed = 500
 
+var reset_ability := false
+
 func _ability_ready():
 	activation_state = player.States.AIR
 	
 	detectors.on_ground.connect(func(is_true : bool):
+		if is_true && reset_ability:
+			reset_ability = false
+			return
+		
 		if !is_true or !active:
 			return
 		active = false
@@ -19,8 +25,8 @@ func _ability_ready():
 		_switch_to_state(false, player.States.CLIMB, "Glide"))
 
 func _physics_process(_delta):
-	if (player.current_state != activation_state && player.current_state != player.States.ABILITY 
-		or player.main_vars.other_vars.ability_overide):
+	if (player.current_state != activation_state && player.current_state != player.States.ABILITY
+		or player.main_vars.other_vars.ability_overide or reset_ability):
 		current_state = false
 		_reset_vars()
 		return
@@ -39,7 +45,6 @@ func _physics_process(_delta):
 	
 	if active:
 		_glide()
-
 
 func _glide():
 	_air_movement()
@@ -81,4 +86,5 @@ func _reset_vars():
 	active = false
 	did_switch = false
 func _reset_ability():
-	pass
+	_switch_to_state(false, player.States.AIR, "Glide")
+	reset_ability = true
