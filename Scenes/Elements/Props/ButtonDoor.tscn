@@ -114,8 +114,10 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(46, 230)
 
-[node name="ButtonDoor" type="Node2D" unique_id=1908100663]
+[node name="ButtonDoor" type="Node2D" unique_id=1908100663 node_paths=PackedStringArray("anim_player", "collision_body")]
 script = ExtResource("1_kqmn7")
+anim_player = NodePath("AnimationPlayer")
+collision_body = NodePath("StaticBody2D")
 auto_setup_area = false
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 

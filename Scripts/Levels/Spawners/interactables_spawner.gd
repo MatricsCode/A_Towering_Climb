@@ -6,7 +6,7 @@ extends MultiplayerSpawner
 func _ready():
 	spawn_function = _spawning
 	
-	for i in interactables.size()-1:
+	for i in interactables.size():
 		spawn(i)
 		get_child(i)._interactable_ready()
 

@@ -28,6 +28,9 @@ var data : Dictionary
 var players := []
 
 func _ready() -> void:
+	
+	if data.has("Position"):
+		position = data.get("Position")
 	if data.has("Rotation"):
 		rotation_degrees = data.get("Rotation")
 	

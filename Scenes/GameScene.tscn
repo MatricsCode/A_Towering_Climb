@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ya3pjcvr6pbw" path="res://Scripts/MainScene/GameScene.gd" id="1_lohlh"]
 [ext_resource type="Script" uid="uid://c3jom7j8ma0bi" path="res://Scripts/MainScene/TextPopup.gd" id="3_3mbwn"]
+[ext_resource type="Script" uid="uid://be2ahm6ibu18r" path="res://Scripts/Levels/Visuals/Car/CarSpawner.gd" id="3_lohlh"]
 [ext_resource type="PackedScene" uid="uid://bbp13fc5trd3u" path="res://Scenes/LevelPresets/Spawners/ProjectileSpawner.tscn" id="4_jwv4s"]
 [ext_resource type="Script" uid="uid://dty20bc2y8b1p" path="res://Scripts/MainScene/PlayerSpawner.gd" id="4_lohlh"]
 
@@ -15,6 +16,9 @@ script = ExtResource("3_3mbwn")
 [node name="Obstacles" type="Node2D" parent="." unique_id=1923602623]
 
 [node name="POI" type="Node2D" parent="." unique_id=1937250899]
+
+[node name="CarSpawner" type="Node2D" parent="." unique_id=1408500972]
+script = ExtResource("3_lohlh")
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=1671365010]
 spawn_path = NodePath("..")

@@ -1,7 +1,9 @@
 extends Interactable
 
-@export var buttons : Array
+@export var anim_player : AnimationPlayer
+@export var collision_body : StaticBody2D
 
+var buttons : Array
 var all_buttons_active : Array[bool]
 
 var active := false
@@ -9,6 +11,13 @@ var inverse := false
 
 # Called when the node enters the scene tree for the first time.
 func _interactable_ready() -> void:
+	if data.has("Inverse"):
+		inverse = data.get("Inverse")
+		if inverse:
+			anim_player.play("OpenDoor")
+	if data.has("Rotation"):
+		collision_body.set_collision_layer_value(2, true)
+	
 	for i in data.get("Target"):
 		all_buttons_active.append(false)
 		var button = get_parent().get_child(i)
@@ -18,17 +27,13 @@ func _interactable_ready() -> void:
 			all_buttons_active.erase(false)
 			all_buttons_active.append(true)
 			if !all_buttons_active.has(false) && !inverse:
-				$AnimationPlayer.play("OpenDoor")
+				anim_player.play("OpenDoor")
 			elif !all_buttons_active.has(false) && inverse:
-				$AnimationPlayer.play("OpenDoor"))
+				anim_player.play_backwards("OpenDoor"))
 		button.just_exited.connect(func(_body : Player):
 			all_buttons_active.erase(false)
 			all_buttons_active.append(true)
 			if !all_buttons_active.has(false) && !inverse:
-				$AnimationPlayer.play_backwards("OpenDoor")
+				anim_player.play_backwards("OpenDoor")
 			elif !all_buttons_active.has(false) && inverse:
-				$AnimationPlayer.play("OpenDoor"))
-	
-	position = data.get("Position")
-	if data.has("inverse"):
-		inverse = data.get("inverse")
+				anim_player.play("OpenDoor"))

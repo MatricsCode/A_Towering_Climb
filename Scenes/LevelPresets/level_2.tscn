@@ -166,7 +166,7 @@ data = Array[Dictionary]([{
 "Inverse": true,
 "Position": Vector2(-5278, -7468),
 "Rotation": 90.0,
-"Target": [10]
+"Target": [11]
 }])
 
 [node name="BirdSpawner" parent="." unique_id=1832230826 instance=ExtResource("7_fphuk")]
@@ -316,6 +316,3 @@ curve = SubResource("Curve2D_cy1sy")
 position = Vector2(2160, -4090)
 rotation = -1.9908323
 loop = false
-
-[node name="Node2D" type="Node2D" parent="." unique_id=873446151]
-position = Vector2(-5278, -7468)
