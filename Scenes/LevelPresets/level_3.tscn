@@ -75,6 +75,7 @@ data = Array[Dictionary]([{
 "Position": Vector2(-1051, -31)
 }, {
 "Acceleration": 20.0,
+"Active_Time": 5.0,
 "Max_Speed": 500.0,
 "Position": Vector2(-1777, -31),
 "Target": [0],
