@@ -91,8 +91,11 @@ size = Vector2(446, 532)
 
 [node name="Interactable" type="Node2D" unique_id=1163191582 node_paths=PackedStringArray("area", "sprite")]
 script = ExtResource("1_wye6e")
+activators = null
+links = null
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
+auto_setup_area = null
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1945456546]

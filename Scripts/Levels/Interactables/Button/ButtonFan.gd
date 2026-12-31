@@ -44,15 +44,6 @@ func _interactable_ready() -> void:
 				active = true
 				sprite.play("working")
 				activation_timer.start())
-		button.just_exited.connect(func(_body : Player):
-			if all_buttons_active.has(false):
-				area.body_entered.disconnect(_add_player)
-				area.body_exited.disconnect(_remove_player)
-			
-			all_buttons_active.erase(true)
-			all_buttons_active.append(false)
-			active = false
-			sprite.play("default"))
 	
 	var collision : CollisionShape2D = area.get_child(0)
 	collision.position.y = (vertical_offset / 2) * -1
@@ -89,9 +80,9 @@ func _remove_player(player : Player):
 	player.current_state = player.States.AIR
 
 func _timeout():
-	active = false
 	area.body_entered.disconnect(_add_player)
 	area.body_exited.disconnect(_remove_player)
 	for player in players:
 		_remove_player(player)
+	active = false
 	sprite.play("default")

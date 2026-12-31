@@ -11,6 +11,8 @@ var inverse := false
 
 # Called when the node enters the scene tree for the first time.
 func _interactable_ready() -> void:
+	_stick_to_ground()
+	
 	if data.has("Inverse"):
 		inverse = data.get("Inverse")
 		if inverse:
