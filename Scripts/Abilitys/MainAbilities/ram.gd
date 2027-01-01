@@ -28,6 +28,8 @@ func _ability_ready():
 		if flying and is_true:
 			_switch_to_state(false, player.States.GROUND, "Ram_Fling")
 		elif !flying and !is_true:
+			await get_tree().create_timer(0.05).timeout
+			
 			player.velocity.x = 50 * player._get_sprite_rotation()
 			_switch_to_state(false, player.States.AIR, "Ram")
 			particle_effects.ability_stop.emit("Walking", "Ram", []))

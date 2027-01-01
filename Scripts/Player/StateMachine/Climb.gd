@@ -78,7 +78,7 @@ func _slide(fall_speed):
 	
 	var tweener = get_tree().create_tween()
 	var time = fall_speed / 13200.0
-	time = clamp(time, 0.1, 1)
+	time = clamp(time, 0.01, 1)
 	tweener.tween_property(player, "velocity", Vector2.ZERO, time)
 	
 	_can_jump(time*3)
