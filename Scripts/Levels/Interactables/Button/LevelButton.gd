@@ -9,8 +9,6 @@ func _interactable_ready() -> void:
 	position = data.get("Position")
 	_stick_to_ground()
 	
-	
-	
 	area.body_entered.connect(_player_entered)
 	if !data.get("Permanent"):
 		area.body_exited.connect(_player_exited)

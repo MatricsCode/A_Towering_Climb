@@ -8,6 +8,7 @@ var active := false
 var active_time : float = -1.0
 
 var vertical_offset : float = 0.0
+var horizontal_size : float = 446.0
 var acceleration : float = 0.0
 var max_speed : float = 0.0
 
@@ -16,12 +17,12 @@ var inputs : Dictionary[Player, Array] = {}
 var activation_timer : Timer
 
 func _interactable_ready() -> void:
-	print(data.get("Active_Time"))
 	
 	active_time = data.get("Active_Time", -1.0)
-	vertical_offset = data.get("Vertical_Offset") if data.get("Vertical_Offset") > 0 else data.get("Vertical_Offset") * -1
+	vertical_offset = data.get("VerticalOffset") if data.get("VerticalOffset") > 0 else data.get("VerticalOffset") * -1
+	horizontal_size = data.get("HorizontalSize", 446.0)
 	acceleration = data.get("Acceleration", 20.0)
-	max_speed = data.get("Max_Speed", 20.0)
+	max_speed = data.get("MaxSpeed", 1500.0)
 	
 	if active_time != -1.0:
 		activation_timer = Timer.new()
@@ -48,6 +49,7 @@ func _interactable_ready() -> void:
 	var collision : CollisionShape2D = area.get_child(0)
 	collision.position.y = (vertical_offset / 2) * -1
 	collision.shape.size.y = vertical_offset
+	collision.shape.size.x = horizontal_size
 
 func _process(_delta):
 	if !active:

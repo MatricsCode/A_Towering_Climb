@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://deffkwaj6jy8s" path="res://Scenes/Elements/Interactables/MovingPlatform.tscn" id="6_71yra"]
 [ext_resource type="PackedScene" uid="uid://bqn3jg2ms8eig" path="res://Scenes/LevelPresets/Spawners/InteractablesSpawner.tscn" id="6_vpldq"]
 [ext_resource type="PackedScene" uid="uid://j0ml6gtwkiec" path="res://Scenes/Elements/Interactables/Blockade.tscn" id="6_yj2yc"]
+[ext_resource type="PackedScene" uid="uid://ctjuwwgm558fj" path="res://Scenes/Elements/Props/Button.tscn" id="8_71yra"]
+[ext_resource type="PackedScene" uid="uid://nhk2hgqvuaj4" path="res://Scenes/Elements/Props/ButtonDoor.tscn" id="9_wwgmd"]
+[ext_resource type="PackedScene" uid="uid://xf3s44ciakfa" path="res://Scenes/Elements/Props/ButtonFan.tscn" id="10_q2n7u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nbwsh"]
 size = Vector2(7186, 10)
@@ -163,7 +166,7 @@ rotation = -1.6145588
 spawn_positions = Array[SegmentShape2D]([SubResource("SegmentShape2D_giuo4"), SubResource("SegmentShape2D_71yra"), SubResource("SegmentShape2D_q2n7u"), SubResource("SegmentShape2D_wwgmd"), SubResource("SegmentShape2D_2rqo3"), SubResource("SegmentShape2D_xxv6q"), SubResource("SegmentShape2D_2tq8s"), SubResource("SegmentShape2D_hqh25"), SubResource("SegmentShape2D_4t77u")])
 
 [node name="InteractablesSpawner" parent="." unique_id=1668000553 instance=ExtResource("6_vpldq")]
-interactables = Array[PackedScene]([ExtResource("5_yj2yc"), ExtResource("5_yj2yc"), ExtResource("6_71yra"), ExtResource("6_71yra"), ExtResource("6_yj2yc"), ExtResource("6_yj2yc"), ExtResource("6_yj2yc")])
+interactables = Array[PackedScene]([ExtResource("5_yj2yc"), ExtResource("5_yj2yc"), ExtResource("6_71yra"), ExtResource("6_71yra"), ExtResource("6_yj2yc"), ExtResource("6_yj2yc"), ExtResource("6_yj2yc"), ExtResource("8_71yra"), ExtResource("8_71yra"), ExtResource("8_71yra"), ExtResource("9_wwgmd"), ExtResource("9_wwgmd"), ExtResource("10_q2n7u")])
 data = Array[Dictionary]([{
 "Position": Vector2(-1537, -3367)
 }, {
@@ -187,7 +190,31 @@ data = Array[Dictionary]([{
 }, {
 "Position": Vector2(2314, -3367),
 "WallType": "Brick"
+}, {
+"Permanent": true,
+"Position": Vector2(-990, -5673),
+"Rotation": 180.0
+}, {
+"Permanent": true,
+"Position": Vector2(6161, -3294),
+"Rotation": 0.0
+}, {
+"Permanent": true,
+"Position": Vector2(1102, -2897),
+"Rotation": 0.0
+}, {
+"Inverted": false,
+"Position": Vector2(-1365, -4484),
+"Target": [7]
+}, {
+"Inverted": false,
+"Position": Vector2(836, -2165),
+"Target": [8]
+}, {
+"Acceleration": 50.0,
+"HorizontalSize": 960.0,
+"MaxSpeed": 2000.0,
+"Position": Vector2(6755, -2578),
+"Target": [9],
+"VerticalOffset": -3324.0
 }])
-
-[node name="Node2D" type="Node2D" parent="." unique_id=1051768017]
-position = Vector2(4383, -4738)
