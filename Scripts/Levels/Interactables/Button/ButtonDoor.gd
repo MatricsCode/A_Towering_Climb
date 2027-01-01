@@ -10,7 +10,7 @@ var active := false
 var inverse := false
 
 var is_closing := false
-var can_close := false
+var can_close := true
 
 # Called when the node enters the scene tree for the first time.
 func _interactable_ready() -> void:
@@ -36,7 +36,7 @@ func _interactable_ready() -> void:
 					anim_player.play("OpenDoor")
 			elif !all_buttons_active.has(false) && inverse:
 				if can_close:
-					anim_player.play_backwards("OpenDoor")
+					anim_player.play("CloseDoor")
 				else:
 					is_closing = true)
 		button.just_exited.connect(func(_body : Player):
@@ -45,7 +45,7 @@ func _interactable_ready() -> void:
 			
 			if !all_buttons_active.has(false) && !inverse:
 				if can_close:
-					anim_player.play_backwards("OpenDoor")
+					anim_player.play("CloseDoor")
 				else:
 					is_closing = true
 			elif !all_buttons_active.has(false) && inverse:
@@ -60,5 +60,5 @@ func _interactable_ready() -> void:
 			can_close = true
 			
 			if is_closing:
-				anim_player.play_backwards("OpenDoor")
-				is_closing = false)
+				anim_player.play("CloseDoor")
+				is_closing = false

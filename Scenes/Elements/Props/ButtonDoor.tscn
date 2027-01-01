@@ -3,110 +3,165 @@
 [ext_resource type="Texture2D" uid="uid://bjlscvq7o16m2" path="res://icon.svg" id="1_hqfdi"]
 [ext_resource type="Script" uid="uid://dtbtynf1411i5" path="res://Scripts/Levels/Interactables/Button/ButtonDoor.gd" id="1_kqmn7"]
 
-[sub_resource type="Animation" id="Animation_kqmn7"]
-resource_name = "OpenDoor"
+[sub_resource type="Animation" id="Animation_1hfd1"]
+resource_name = "CloseDoor"
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("StaticBody2D/CollisionShape2D:shape:size")
-tracks/0/interp = 0
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.98),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(46, 230), Vector2(46, 9)]
+"values": [Vector2(0, -227), Vector2(0, -119.5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/CollisionShape2D:position")
-tracks/1/interp = 0
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.98),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -115), Vector2(0, -225.5)]
+"values": [Vector2(0.421875, 0.17187515), Vector2(0.421875, 1.8515625)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:position")
-tracks/2/interp = 1
+tracks/2/path = NodePath("StaticBody2D/CollisionShape2D:shape:size")
+tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.019999996),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -119.5), Vector2(0, -227)]
+"values": [Vector2(46, 0), Vector2(46, 230)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:scale")
-tracks/3/interp = 1
+tracks/3/path = NodePath("StaticBody2D/CollisionShape2D:position")
+tracks/3/interp = 0
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.019999996),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -230), Vector2(0, -115)]
+}
+
+[sub_resource type="Animation" id="Animation_kqmn7"]
+resource_name = "OpenDoor"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -119.5), Vector2(0, -227)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.421875, 1.8515625), Vector2(0.421875, 0.17187515)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StaticBody2D/CollisionShape2D:shape:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(46, 230), Vector2(46, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StaticBody2D/CollisionShape2D:position")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -115), Vector2(0, -230)]
+}
 
 [sub_resource type="Animation" id="Animation_kka0a"]
 length = 0.001
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("StaticBody2D/CollisionShape2D:shape:size")
+tracks/0/path = NodePath("Sprite2D:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(46, 230)]
+"values": [Vector2(0, -119.5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/CollisionShape2D:position")
+tracks/1/path = NodePath("Sprite2D:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -115)]
+"values": [Vector2(0.421875, 1.8515625)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/path = NodePath("StaticBody2D/CollisionShape2D:shape:size")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -119.5)]
+"values": [Vector2(46, 230)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/path = NodePath("StaticBody2D/CollisionShape2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.421875, 1.8515625)]
+"values": [Vector2(0, -115)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1hfd1"]
 _data = {
+&"CloseDoor": SubResource("Animation_1hfd1"),
 &"OpenDoor": SubResource("Animation_kqmn7"),
 &"RESET": SubResource("Animation_kka0a")
 }
@@ -121,6 +176,8 @@ size = Vector2(46, 230)
 script = ExtResource("1_kqmn7")
 anim_player = NodePath("AnimationPlayer")
 collision_body = NodePath("StaticBody2D")
+activators = null
+links = null
 area = NodePath("Area2D")
 auto_setup_area = false
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
@@ -142,6 +199,7 @@ position = Vector2(0, -115)
 shape = SubResource("RectangleShape2D_hqh25")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1959382109]
+visible = false
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1734385295]
 position = Vector2(0, -115)

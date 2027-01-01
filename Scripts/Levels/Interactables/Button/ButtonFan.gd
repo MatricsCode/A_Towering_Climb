@@ -44,7 +44,8 @@ func _interactable_ready() -> void:
 				area.body_exited.connect(_remove_player)
 				active = true
 				sprite.play("working")
-				activation_timer.start())
+				if active_time != -1.0:
+					activation_timer.start())
 	
 	var collision : CollisionShape2D = area.get_child(0)
 	collision.position.y = (vertical_offset / 2) * -1
