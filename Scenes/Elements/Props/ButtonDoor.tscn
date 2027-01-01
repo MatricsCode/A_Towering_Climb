@@ -114,10 +114,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(46, 230)
 
-[node name="ButtonDoor" type="Node2D" unique_id=1908100663 node_paths=PackedStringArray("anim_player", "collision_body")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqmn7"]
+size = Vector2(46, 230)
+
+[node name="ButtonDoor" type="Node2D" unique_id=1908100663 node_paths=PackedStringArray("anim_player", "collision_body", "area")]
 script = ExtResource("1_kqmn7")
 anim_player = NodePath("AnimationPlayer")
 collision_body = NodePath("StaticBody2D")
+area = NodePath("Area2D")
 auto_setup_area = false
 metadata/_custom_type_script = "uid://c3pd3dg0vshs0"
 
@@ -136,3 +140,20 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=509881643]
 position = Vector2(0, -115)
 shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1959382109]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1734385295]
+position = Vector2(0, -115)
+shape = SubResource("RectangleShape2D_kqmn7")
+
+[node name="Label" type="Label" parent="." unique_id=1135338318]
+z_index = 100
+z_as_relative = false
+offset_left = -110.0
+offset_top = -281.0
+offset_right = 117.0
+offset_bottom = -258.0
+text = "I am DOOR, keeper of secrets"
+horizontal_alignment = 1
+vertical_alignment = 1
