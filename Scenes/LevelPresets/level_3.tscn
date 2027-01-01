@@ -198,7 +198,7 @@ data = Array[Dictionary]([{
 "Rotation": 0.0
 }, {
 "Inverse": true,
-"Position": Vector2(-574, -74),
+"Position": Vector2(-899, -4735),
 "Rotation": -90.0,
 "Target": [7]
 }, {
@@ -216,6 +216,3 @@ data = Array[Dictionary]([{
 "Target": [8],
 "VerticalOffset": -3324.0
 }])
-
-[node name="Node2D" type="Node2D" parent="." unique_id=37606327]
-position = Vector2(-574, -74)

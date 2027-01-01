@@ -61,4 +61,4 @@ func _interactable_ready() -> void:
 			
 			if is_closing:
 				anim_player.play("CloseDoor")
-				is_closing = false
+				is_closing = false)
