@@ -51,7 +51,6 @@ extends Node2D
 ## Part 5 is extra data (which is also stored in an array)
 @warning_ignore("unused_signal") signal spawn_projectile(data : Array)
 
-
 @warning_ignore("unused_signal") signal vignette(trans_time : float, wait_time : float)
 @warning_ignore("unused_signal") signal camera_zoom(camera : int, zoom_level : float, time : float)
 @warning_ignore("unused_signal") signal text_popup(text : String, text_position : Vector2)
